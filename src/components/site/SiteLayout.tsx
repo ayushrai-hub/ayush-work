@@ -6,7 +6,8 @@
  * field. When the URL has `?agent=1`, <main> renders AgentView (the route's Markdown twin)
  * instead of the matched page via <Outlet />. The page area sits inside an ErrorBoundary keyed on
  * the URL, so a page that throws (or a lazy chunk that fails to load) leaves the header and footer
- * in place, and navigating elsewhere recovers.
+ * in place, and navigating elsewhere recovers. The shell itself has no background, so the dotted
+ * grid painted on `body` stays visible behind the page.
  *
  * Connects to:
  * - Used as the parent layout route in App.tsx (AppRoutes), for both the browser app and the
@@ -60,7 +61,7 @@ export default function SiteLayout() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink">
+    <div className="flex min-h-screen flex-col text-ink">
       <ScrollManager />
       <SkipLink />
       <SiteHeader onOpenSearch={openSearch} />

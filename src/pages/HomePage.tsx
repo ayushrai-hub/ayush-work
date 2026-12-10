@@ -86,8 +86,8 @@ export default function HomePage() {
             <p className="mt-4 font-mono text-sm tracking-wide text-ink-muted">
               {person.roleTitle}
             </p>
-            <p className="mt-3 max-w-measure text-sm leading-relaxed text-ink-muted">
-              Four practices hold the work: AI agents, autonomous systems, GTM and product, and full-stack applications.
+            <p className="mt-3 max-w-measure text-base leading-relaxed text-ink">
+              I work across four practices: AI agents, autonomous systems, GTM and product, and full-stack applications.
             </p>
             <p className="mt-6 max-w-measure text-xl md:text-2xl font-display text-ink leading-snug">
               {person.tagline}
@@ -200,7 +200,7 @@ export default function HomePage() {
 
       <section id="work-done" className="site-shell page-section border-t border-rule scroll-mt-20">
         <SectionHeading title="What I've done" />
-        <ul className="max-w-measure space-y-4 text-ink-muted">
+        <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
           {practice.did.map((item) => (
             <li key={item} className="leading-relaxed">{item}</li>
           ))}
@@ -209,7 +209,7 @@ export default function HomePage() {
 
       <section id="work-now" className="site-shell page-section border-t border-rule scroll-mt-20">
         <SectionHeading title="What I'm doing" link={{ to: "/now", label: "Now page" }} />
-        <ul className="max-w-measure space-y-4 text-ink-muted">
+        <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
           {practice.doing.map((item) => (
             <li key={item} className="leading-relaxed">{item}</li>
           ))}
@@ -218,7 +218,7 @@ export default function HomePage() {
 
       <section id="direction" className="site-shell page-section border-t border-rule scroll-mt-20">
         <SectionHeading title="Where this goes" />
-        <ul className="max-w-measure space-y-4 text-ink-muted">
+        <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
           {practice.aspirations.map((item) => (
             <li key={item} className="leading-relaxed">{item}</li>
           ))}

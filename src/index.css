@@ -37,8 +37,16 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
     background-color: var(--bg);
-    background-image: radial-gradient(circle, var(--dot-color) var(--dot-size), transparent var(--dot-size));
+    background-image: radial-gradient(
+      circle at center,
+      var(--dot-color) 0,
+      var(--dot-color) var(--dot-size),
+      transparent calc(var(--dot-size) + 0.5px)
+    );
+    background-repeat: repeat;
     background-size: var(--dot-space) var(--dot-space);
     background-position: 0 0;
     min-height: 100vh;
@@ -76,6 +84,22 @@
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
+    line-height: 1.15;
+  }
+
+  h1 {
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  pre {
+    line-height: 1.65;
+    tab-size: 2;
   }
 
   a {
@@ -86,14 +110,17 @@
 @layer components {
   .site-shell {
     @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
+    background-color: var(--bg);
   }
 
   .prose-site {
-    @apply max-w-measure text-base leading-relaxed text-ink-muted sm:text-lg;
+    @apply max-w-measure text-ink;
+    font-size: 1.0625rem;
+    line-height: 1.7;
   }
 
   .prose-site p + p {
-    @apply mt-4;
+    margin-top: 1.15rem;
   }
 
   .label {
@@ -146,6 +173,46 @@
     @apply py-16 md:py-24;
   }
 
+  /* Desktop nav. The rule sits under the label and does not change the line height. */
+  .nav-link {
+    position: relative;
+    transition: color var(--dur-short) var(--ease-out);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.4rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav-panel {
+    animation: nav-panel-in var(--dur-short) var(--ease-out);
+  }
+
+  @keyframes nav-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   /* Raised card. The border shifts on hover; motion is removed for reduced-motion users above. */
   .panel {
     @apply border border-rule bg-paper-elevated p-5;
@@ -156,20 +223,39 @@
     border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
   }
 
-  /* Data tables read as a sheet: header band, column rules, alternating rows. */
+  .media-frame {
+    transition: border-color var(--dur-short) var(--ease-out);
+  }
+
+  .media-frame:hover {
+    border-color: var(--ink-faint);
+  }
+
+  /* Data tables read as a sheet: header band, column rules, alternating rows, sticky header. */
   .overflow-x-auto:has(> table) {
     background-color: var(--bg-elevated);
     background-image: linear-gradient(var(--bg-elevated), var(--bg-elevated));
+    border: 1px solid var(--rule);
+  }
+
+  .overflow-x-auto > table {
+    border-collapse: separate;
+    border-spacing: 0;
   }
 
   .overflow-x-auto > table thead th {
-    background: color-mix(in srgb, var(--ink) 5%, var(--bg-elevated));
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: color-mix(in srgb, var(--ink) 6%, var(--bg-elevated));
+    box-shadow: inset 0 -1px 0 var(--rule);
     letter-spacing: 0.01em;
   }
 
   .overflow-x-auto > table th,
   .overflow-x-auto > table td {
     border-right: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+    vertical-align: top;
   }
 
   .overflow-x-auto > table th:last-child,
@@ -187,6 +273,26 @@
 
   .overflow-x-auto > table tbody tr:hover {
     background: var(--accent-soft);
+  }
+
+  /* Compact action in a table cell. Sits on top of link-underline. */
+  .sheet-action {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  }
+
+  .sheet-action:hover {
+    border-color: var(--ink);
+    background: var(--accent-soft);
+    text-decoration: none;
   }
 
   .skip-link {

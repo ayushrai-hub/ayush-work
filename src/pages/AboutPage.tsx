@@ -88,7 +88,7 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="What I've done" />
-          <ul className="max-w-measure space-y-4 text-ink-muted">
+          <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
             {practice.did.map((item) => (
               <li key={item} className="leading-relaxed">{item}</li>
             ))}
@@ -97,7 +97,7 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="What I'm doing" />
-          <ul className="max-w-measure space-y-4 text-ink-muted">
+          <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
             {practice.doing.map((item) => (
               <li key={item} className="leading-relaxed">{item}</li>
             ))}
@@ -106,7 +106,7 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="Where this goes" />
-          <ul className="max-w-measure space-y-4 text-ink-muted">
+          <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
             {practice.aspirations.map((item) => (
               <li key={item} className="leading-relaxed">{item}</li>
             ))}

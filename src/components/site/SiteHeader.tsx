@@ -109,7 +109,7 @@ function PowMenu({ onOpen }: { onOpen: () => void }) {
       <NavLink
         to={POW_PATH}
         end
-        className={`text-sm transition-colors ${onPow ? "text-ink" : "text-ink-muted hover:text-ink"}`}
+        className={`nav-link text-sm ${onPow ? "text-ink" : "text-ink-muted hover:text-ink"}`}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
       >
@@ -117,7 +117,7 @@ function PowMenu({ onOpen }: { onOpen: () => void }) {
       </NavLink>
       {open && (
         <div id={panelId} className="absolute left-0 top-full z-50 pt-2">
-          <div className="max-h-[min(32rem,70vh)] min-w-[20rem] overflow-y-auto rounded-sm border border-rule bg-paper-elevated py-2 shadow-sm">
+          <div className="nav-panel max-h-[min(32rem,70vh)] min-w-[20rem] overflow-y-auto rounded-sm border border-rule bg-paper-elevated py-2 shadow-sm">
             {powMenu.map((item) => (
               <NavLink
                 key={item.to}
@@ -209,9 +209,7 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
 
   /** Class name for desktop primary NavLinks, highlighting the active route. */
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm transition-colors ${
-      isActive ? "text-ink" : "text-ink-muted hover:text-ink"
-    }`;
+    `nav-link text-sm ${isActive ? "text-ink" : "text-ink-muted hover:text-ink"}`;
 
   /** Closes the mobile menu before opening search so the two overlays never stack. */
   const openSearch = useCallback(() => {
@@ -259,10 +257,10 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
               if (event.currentTarget.open) setPowEpoch((epoch) => epoch + 1);
             }}
           >
-            <summary className="list-none cursor-pointer text-sm text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+            <summary className="nav-link list-none cursor-pointer text-sm text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
               More
             </summary>
-            <div className="absolute right-0 top-full mt-2 min-w-[11rem] rounded-sm border border-rule bg-paper-elevated py-2 shadow-sm">
+            <div className="nav-panel absolute right-0 top-full mt-2 min-w-[11rem] rounded-sm border border-rule bg-paper-elevated py-2 shadow-sm">
               {SECONDARY_NAV.map((item) => (
                 <NavLink
                   key={item.to}

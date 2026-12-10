@@ -29,8 +29,8 @@
   --bg: #f3f2f0;
   --bg-elevated: #faf9f7;
   --ink: #1a1a1a;
-  --ink-muted: #5c5a57;
-  --ink-faint: #8a8782;
+  --ink-muted: #3f3d3a;
+  --ink-faint: #5e5b56;
   --rule: #d4d0c8;
   --accent: #2c5f4e;
   --accent-soft: #e4efe9;
@@ -39,7 +39,7 @@
 
   /* Dotted technical-paper grid. Size is the dot radius; space is the cell. */
   --dot-size: 1px;
-  --dot-space: 22px;
+  --dot-space: 28px;
   --dot-color: rgba(26, 26, 26, 0.16);
 }
 
@@ -49,13 +49,13 @@
   --bg: #161615;
   --bg-elevated: #1e1e1c;
   --ink: #f0eee8;
-  --ink-muted: #a8a59e;
-  --ink-faint: #7a776f;
+  --ink-muted: #c4c0b6;
+  --ink-faint: #8e8b83;
   --rule: #3a3834;
   --accent: #7eb89a;
   --accent-soft: #24352e;
   --signal: #e07a4a;
   --focus: #93c5fd;
 
-  --dot-color: rgba(240, 238, 232, 0.14);
+  --dot-color: rgba(240, 238, 232, 0.12);
 }

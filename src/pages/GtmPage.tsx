@@ -39,10 +39,18 @@ import {
 import type { GtmEvidence, GtmSkillLevel } from "../content";
 import { canonicalUrl, personId, websiteId } from "../lib/canonical";
 
-/** External link that opens in a new tab. */
-function ExternalLink({ href, children }: { href: string; children: string }) {
+/** External link that opens in a new tab. `className` adds a modifier such as `sheet-action`. */
+function ExternalLink({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: string;
+  className?: string;
+}) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`link-underline ${className}`.trim()}>
       {children}
     </a>
   );
@@ -220,13 +228,19 @@ export default function GtmPage() {
                     </td>
                     <td className="px-4 py-3.5">
                       <span className="flex flex-wrap gap-x-3 gap-y-1">
-                        <Link to={proof.href} className="link-underline">
+                        <Link to={proof.href} className="sheet-action">
                           On this site
                         </Link>
                         {proof.githubUrl && (
-                          <ExternalLink href={proof.githubUrl}>GitHub</ExternalLink>
+                          <ExternalLink href={proof.githubUrl} className="sheet-action">
+                            GitHub
+                          </ExternalLink>
                         )}
-                        {proof.demoUrl && <ExternalLink href={proof.demoUrl}>Live</ExternalLink>}
+                        {proof.demoUrl && (
+                          <ExternalLink href={proof.demoUrl} className="sheet-action">
+                            Live
+                          </ExternalLink>
+                        )}
                       </span>
                     </td>
                   </tr>
@@ -269,9 +283,11 @@ export default function GtmPage() {
                     <td className="px-4 py-3.5 text-ink-muted">{row.control}</td>
                     <td className="px-4 py-3.5">
                       {row.href.startsWith("http") ? (
-                        <ExternalLink href={row.href}>{row.system}</ExternalLink>
+                        <ExternalLink href={row.href} className="sheet-action">
+                          {row.system}
+                        </ExternalLink>
                       ) : (
-                        <Link to={row.href} className="link-underline">
+                        <Link to={row.href} className="sheet-action">
                           {row.system}
                         </Link>
                       )}

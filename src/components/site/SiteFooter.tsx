@@ -34,7 +34,7 @@ const FOOTER_LINKS = [
 /** Footer rendered on every route. */
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-rule mt-auto">
+    <footer className="mt-auto border-t border-rule bg-paper">
       <div className="site-shell py-12 md:py-16">
         <p className="max-w-measure text-ink-muted leading-relaxed">{person.footerLine}</p>
 

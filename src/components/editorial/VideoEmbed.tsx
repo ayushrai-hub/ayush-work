@@ -40,7 +40,7 @@ export default function VideoEmbed({
   if (url) {
     return (
       <figure className="mt-4 max-w-3xl">
-        <div className="aspect-video w-full border border-rule bg-paper-elevated">
+        <div className="media-frame aspect-video w-full border border-rule bg-paper-elevated">
           <iframe
             src={videoEmbedUrl(url)}
             title={title}
