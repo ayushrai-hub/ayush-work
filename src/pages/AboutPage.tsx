@@ -73,6 +73,20 @@ export default function AboutPage() {
         </div>
 
         <section className="mt-16">
+          <SectionHeading title="Four practices" />
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {practice.pillars.map((item) => (
+              <li key={item.href}>
+                <Link to={item.href} className="panel block h-full">
+                  <h3 className="font-display text-xl text-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-16">
           <SectionHeading title="What I've done" />
           <ul className="max-w-measure space-y-4 text-ink-muted">
             {practice.did.map((item) => (

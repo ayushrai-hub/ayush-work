@@ -346,6 +346,12 @@ function buildPages(): AgentPage[] {
       [
         person.positioning,
         "",
+        "## Four practices",
+        "",
+        practice.pillars
+          .map((item) => `- [${item.title}](${item.href}.md): ${item.summary}`)
+          .join("\n"),
+        "",
         "## What I've done",
         "",
         bullets(practice.did),
@@ -391,6 +397,12 @@ function buildPages(): AgentPage[] {
       person.positioning,
       [
         `Based in ${person.location}. The day work is evaluation and the software around it. The other half is products and client sites.`,
+        "",
+        "## Four practices",
+        "",
+        practice.pillars
+          .map((item) => `- [${item.title}](${item.href}.md): ${item.summary}`)
+          .join("\n"),
         "",
         "## What I've done",
         "",

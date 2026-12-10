@@ -86,6 +86,9 @@ export default function HomePage() {
             <p className="mt-4 font-mono text-sm tracking-wide text-ink-muted">
               {person.roleTitle}
             </p>
+            <p className="mt-3 max-w-measure text-sm leading-relaxed text-ink-muted">
+              Four practices hold the work: AI agents, autonomous systems, GTM and product, and full-stack applications.
+            </p>
             <p className="mt-6 max-w-measure text-xl md:text-2xl font-display text-ink leading-snug">
               {person.tagline}
             </p>
@@ -180,6 +183,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="practices" className="site-shell page-section border-t border-rule scroll-mt-20">
+        <SectionHeading title="Four practices" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          {practice.pillars.map((item, index) => (
+            <Link key={item.href} to={item.href} className="panel block">
+              <p className="font-mono text-xs text-ink-faint">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h2 className="mt-2 font-display text-2xl text-ink">{item.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section id="work-done" className="site-shell page-section border-t border-rule scroll-mt-20">
         <SectionHeading title="What I've done" />
         <ul className="max-w-measure space-y-4 text-ink-muted">
@@ -216,7 +234,7 @@ export default function HomePage() {
           <p>{howIWork.universalBuilderSummary}</p>
         </Prose>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <div className="border border-rule bg-paper-elevated p-5">
+          <div className="panel">
             <p className="font-mono text-xs text-ink-faint">01 · Rapid learning</p>
             <h3 className="mt-2 font-display text-lg text-ink">Learn fast, implement accurately</h3>
             <p className="mt-2 text-sm text-ink-muted leading-relaxed">
@@ -224,7 +242,7 @@ export default function HomePage() {
               speed never turns into silent bugs.
             </p>
           </div>
-          <div className="border border-rule bg-paper-elevated p-5">
+          <div className="panel">
             <p className="font-mono text-xs text-ink-faint">02 · Reading &amp; craft</p>
             <h3 className="mt-2 font-display text-lg text-ink">Books, blogs, bottlenecks &amp; UX</h3>
             <p className="mt-2 text-sm text-ink-muted leading-relaxed">
@@ -232,7 +250,7 @@ export default function HomePage() {
               clean user experiences.
             </p>
           </div>
-          <div className="border border-rule bg-paper-elevated p-5">
+          <div className="panel">
             <p className="font-mono text-xs text-ink-faint">03 · Team &amp; agency</p>
             <h3 className="mt-2 font-display text-lg text-ink">High agency, zero-ego feedback</h3>
             <p className="mt-2 text-sm text-ink-muted leading-relaxed">

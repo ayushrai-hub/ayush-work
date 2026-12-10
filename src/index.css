@@ -37,9 +37,10 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
-    background-image:
-      radial-gradient(ellipse 120% 80% at 100% -20%, var(--grad-accent), transparent 50%),
-      radial-gradient(ellipse 80% 60% at -10% 100%, var(--grad-signal), transparent 45%);
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, var(--dot-color) var(--dot-size), transparent var(--dot-size));
+    background-size: var(--dot-space) var(--dot-space);
+    background-position: 0 0;
     min-height: 100vh;
   }
 
@@ -143,6 +144,49 @@
 
   .page-section {
     @apply py-16 md:py-24;
+  }
+
+  /* Raised card. The border shifts on hover; motion is removed for reduced-motion users above. */
+  .panel {
+    @apply border border-rule bg-paper-elevated p-5;
+    transition: border-color var(--dur-short) var(--ease-out);
+  }
+
+  .panel:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+  }
+
+  /* Data tables read as a sheet: header band, column rules, alternating rows. */
+  .overflow-x-auto:has(> table) {
+    background-color: var(--bg-elevated);
+    background-image: linear-gradient(var(--bg-elevated), var(--bg-elevated));
+  }
+
+  .overflow-x-auto > table thead th {
+    background: color-mix(in srgb, var(--ink) 5%, var(--bg-elevated));
+    letter-spacing: 0.01em;
+  }
+
+  .overflow-x-auto > table th,
+  .overflow-x-auto > table td {
+    border-right: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+  }
+
+  .overflow-x-auto > table th:last-child,
+  .overflow-x-auto > table td:last-child {
+    border-right: 0;
+  }
+
+  .overflow-x-auto > table tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--ink) 3.5%, var(--bg-elevated));
+  }
+
+  .overflow-x-auto > table tbody tr {
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+
+  .overflow-x-auto > table tbody tr:hover {
+    background: var(--accent-soft);
   }
 
   .skip-link {

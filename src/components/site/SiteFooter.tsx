@@ -53,6 +53,9 @@ export default function SiteFooter() {
           <a href="/llms.txt" className="link-underline text-sm">
             llms.txt
           </a>
+          <a href="/llms-full.txt" className="link-underline text-sm">
+            Full text
+          </a>
           <a
             href="https://github.com/ayushrai-hub/ayush-work"
             target="_blank"

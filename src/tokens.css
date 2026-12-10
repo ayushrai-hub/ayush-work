@@ -37,9 +37,10 @@
   --signal: #9a3412;
   --focus: #1d4ed8;
 
-  /* Ambient radial gradient tokens */
-  --grad-accent: rgba(44, 95, 78, 0.06);
-  --grad-signal: rgba(154, 52, 18, 0.04);
+  /* Dotted technical-paper grid. Size is the dot radius; space is the cell. */
+  --dot-size: 1px;
+  --dot-space: 22px;
+  --dot-color: rgba(26, 26, 26, 0.16);
 }
 
 /* Dark theme tokens (brand: charcoal canvas, pale warm ink, seafoam accent) */
@@ -56,6 +57,5 @@
   --signal: #e07a4a;
   --focus: #93c5fd;
 
-  --grad-accent: rgba(126, 184, 154, 0.08);
-  --grad-signal: rgba(224, 122, 74, 0.05);
+  --dot-color: rgba(240, 238, 232, 0.14);
 }

@@ -10,7 +10,7 @@
  * toggle; while that panel is open, Escape closes it and body scroll is locked. Route changes
  * close both menus. The search button advertises its shortcuts with `aria-keyshortcuts` rather
  * than a platform-specific label. The view toggle links to the same path with `agent=1` added or
- * removed, keeping other query parameters. The theme button calls toggleTheme from ThemeContext.
+ * removed, keeping other query parameters. The theme button cycles light, dark, and the system setting.
  *
  * Connects to:
  * - Rendered once by SiteLayout, which passes `onOpenSearch` to open SearchDialog
@@ -20,7 +20,7 @@
  */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { POW_PATH, powMenu } from "../../content/powPages";
 
@@ -155,7 +155,8 @@ interface SiteHeaderProps {
  * opening is not lost waiting for a re-render.
  */
 export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
-  const { theme, toggleTheme } = useTheme();
+  const { preference, toggleTheme } = useTheme();
+  const nextTheme = preference === "light" ? "dark" : preference === "dark" ? "system" : "light";
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [powEpoch, setPowEpoch] = useState(0);
@@ -301,10 +302,12 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
             type="button"
             onClick={toggleTheme}
             className="btn-ghost p-2"
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            aria-label={`Theme is ${preference}. Switch to ${nextTheme}.`}
           >
-            {theme === "light" ? (
+            {preference === "dark" ? (
               <Moon className="h-4 w-4" aria-hidden />
+            ) : preference === "system" ? (
+              <Monitor className="h-4 w-4" aria-hidden />
             ) : (
               <Sun className="h-4 w-4" aria-hidden />
             )}

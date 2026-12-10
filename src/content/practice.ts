@@ -1,5 +1,5 @@
 /**
- * Three public blocks for the homepage and about page: work done, work in progress, and direction.
+ * Public blocks for the homepage and about page: four practices, work done, work in progress, and direction.
  *
  * The lines name companies and systems already recorded elsewhere on the site. They do not
  * add tenure dates, headcount, revenue, or a current-employer label.
@@ -9,6 +9,32 @@
  * - src/lib/agent/markdown.ts includes the same lines on `/` and `/about`.
  */
 export const practice = {
+  pillars: [
+    {
+      title: "AI agents",
+      summary:
+        "Typed tools, a written plan, and a stop before a write. ORBIT runs that loop on fictional data, with no model call.",
+      href: "/pow/agentic-ai",
+    },
+    {
+      title: "Autonomous systems",
+      summary:
+        "Research, scoring, and enrichment that can run on a schedule, then wait for a person before anything is sent or exported.",
+      href: "/gtm",
+    },
+    {
+      title: "GTM and product",
+      summary:
+        "Account scoring, lead qualification, and the products a revenue team can open: RevenueRoles, GTM-Strato, and the Revenue Intelligence Engine.",
+      href: "/products",
+    },
+    {
+      title: "Full-stack applications",
+      summary:
+        "The interface, the API, the data, and the tests. MedVoice, AGENYRA, and the client sites are that job.",
+      href: "/software-engineering",
+    },
+  ],
   did: [
     "FoCDoT, SDE, AI Engineer. Review model outputs against a written criterion. Take coding and STEM tasks apart when a fluent answer is still the wrong one.",
     "Outlier, contract evaluation for frontier-lab programs. Dataset quality, Python and JavaScript task prompting, and review of outputs that pass a glance and fail the task. The labs are not the employer.",
