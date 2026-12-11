@@ -57,8 +57,13 @@ export interface LoomSlot {
   description: string;
   /** Loom share URL when recorded. Leave unset until the recording exists. */
   url?: string;
-  /** Optional still/thumbnail path under /public. Falls back to the project image. */
+  /** Optional still thumbnail under /public. Falls back to the project image. */
   thumbnail?: string;
+  /**
+   * Optional animated/enhanced preview (for example a Loom GIF).
+   * Never shown by default — the case-study media frame opts in via a button.
+   */
+  enhancedThumbnail?: string;
 }
 
 /** Screenshot or placeholder asset for a featured homepage card. */
@@ -346,7 +351,8 @@ export const homeGtm = {
       categoryLabel: "Automation",
       loomId: "gtm-strato",
       image: {
-        alt: "GTM-Strato ICP Finder interface — screenshot coming soon",
+        src: "/images/work/loom-gtm-strato.jpg",
+        alt: "GTM-Strato ICP Finder Loom walkthrough still",
       },
     },
     {
@@ -420,6 +426,8 @@ export const homeGtm = {
       title: "GTM-Strato walkthrough",
       description: "Website facts, fit score, and outbound filters.",
       url: "https://www.loom.com/share/285ed7d8d59f4e27af8e116131dad4d5?t=101",
+      thumbnail: "/images/work/loom-gtm-strato.jpg",
+      enhancedThumbnail: "/images/work/loom-gtm-strato.gif",
     },
     {
       id: "revenue-intelligence-engine",

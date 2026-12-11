@@ -947,7 +947,57 @@
    * Featured GTM case studies (#gtm-projects only).
    * Transparent rows on the dotted canvas — media frames get border + soft shadow,
    * never a solid white slab behind the copy column.
+   * Tech tags and action buttons borrow the tinted stage-box language from `.gtm-stage`.
    */
+  .featured-case {
+    --featured-case-accent: var(--accent);
+  }
+
+  .featured-case__tag,
+  .featured-case__action {
+    border: 1px solid color-mix(in srgb, var(--featured-case-accent) 38%, var(--rule));
+    background: color-mix(in srgb, var(--featured-case-accent) 12%, var(--bg-elevated));
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
+  }
+
+  .featured-case__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.55rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  .featured-case__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    transition:
+      border-color var(--dur-short) var(--ease-out),
+      background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out);
+  }
+
+  .featured-case__action:hover,
+  .featured-case__action:focus-visible {
+    border-color: color-mix(in srgb, var(--featured-case-accent) 70%, var(--rule));
+    background: color-mix(in srgb, var(--featured-case-accent) 22%, var(--bg-elevated));
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent),
+      0 8px 18px -14px color-mix(in srgb, var(--featured-case-accent) 45%, transparent);
+  }
+
   .featured-case__media {
     background: transparent;
     box-shadow: 0 12px 28px -22px color-mix(in srgb, var(--ink) 28%, transparent);
@@ -955,7 +1005,7 @@
 
   .featured-case__media--pending,
   .featured-case__media--loom-only {
-    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    background: color-mix(in srgb, var(--featured-case-accent) 8%, transparent);
   }
 
   .featured-case__image {
@@ -978,14 +1028,15 @@
   .featured-case__play:focus-visible .featured-case__play-btn,
   .featured-case__media--loom-only:hover .featured-case__play-btn {
     transform: scale(1.05);
-    background: var(--accent);
+    background: var(--featured-case-accent);
     color: var(--bg-elevated);
-    border-color: var(--accent);
+    border-color: var(--featured-case-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .featured-case__image,
-    .featured-case__play-btn {
+    .featured-case__play-btn,
+    .featured-case__action {
       transition: none;
     }
 

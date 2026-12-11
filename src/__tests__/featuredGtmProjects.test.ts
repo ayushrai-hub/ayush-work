@@ -37,6 +37,8 @@ describe("homeFeaturedProofs case studies", () => {
     const strato = cards.find((card) => card.slug === "gtm-strato");
     expect(strato?.demoUrl).toBeUndefined();
     expect(strato?.githubUrl).toContain("GTM-Strato");
-    expect(strato?.image.src).toBeUndefined();
+    expect(strato?.image.src).toBe("/images/work/loom-gtm-strato.jpg");
+    expect(strato?.loom?.thumbnail).toBe("/images/work/loom-gtm-strato.jpg");
+    expect(strato?.loom?.enhancedThumbnail).toBe("/images/work/loom-gtm-strato.gif");
   });
 });

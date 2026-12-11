@@ -4,6 +4,7 @@
  * Left: number, category, title, problem/build, stack, capabilities, links.
  * Right: 16:9 screenshot (or Loom-ready frame) on the dotted canvas — no solid
  * card fill. Screenshot opens an image lightbox; Loom opens a video modal.
+ * Animated Loom previews stay off until the visitor clicks Enhance preview.
  *
  * Connects to:
  * - FeaturedGtmProjects (#gtm-projects)
@@ -28,12 +29,14 @@ type MediaMode = "image" | "video" | null;
 export default function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps) {
   const [mediaMode, setMediaMode] = useState<MediaMode>(null);
   const loomUrl = project.loom?.url;
-  const imageSrc = project.image.src;
+  /** Still frame only by default — never the animated enhanced preview. */
+  const stillSrc = project.loom?.thumbnail ?? project.image.src;
+  const enhancedSrc = project.loom?.enhancedThumbnail;
   const closeMedia = useCallback(() => setMediaMode(null), []);
 
   const openImage = useCallback(() => {
-    if (imageSrc) setMediaMode("image");
-  }, [imageSrc]);
+    if (stillSrc) setMediaMode("image");
+  }, [stillSrc]);
 
   const openVideo = useCallback(() => {
     if (loomUrl) setMediaMode("video");
@@ -67,12 +70,9 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
         </div>
 
         {project.technologies.length > 0 && (
-          <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Technologies">
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
             {project.technologies.slice(0, 6).map((tech) => (
-              <li
-                key={tech}
-                className="border border-rule px-2 py-0.5 font-mono text-[0.65rem] text-ink-muted"
-              >
+              <li key={tech} className="featured-case__tag">
                 {tech}
               </li>
             ))}
@@ -91,7 +91,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
         )}
 
         <div className="mt-7 flex flex-wrap gap-2">
-          <Link to={project.href} className="sheet-action">
+          <Link to={project.href} className="featured-case__action">
             On this site
           </Link>
           {project.githubUrl && (
@@ -99,7 +99,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="sheet-action"
+              className="featured-case__action"
             >
               GitHub
             </a>
@@ -109,13 +109,13 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="sheet-action"
+              className="featured-case__action"
             >
               Live
             </a>
           )}
           {loomUrl && (
-            <button type="button" className="sheet-action" onClick={openVideo}>
+            <button type="button" className="featured-case__action" onClick={openVideo}>
               Watch walkthrough
             </button>
           )}
@@ -125,14 +125,15 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
       <div className="min-w-0">
         <CaseStudyMedia
           project={project}
-          imageSrc={imageSrc}
+          stillSrc={stillSrc}
+          enhancedSrc={enhancedSrc}
           loomUrl={loomUrl}
           onOpenImage={openImage}
           onOpenVideo={openVideo}
         />
       </div>
 
-      {mediaMode && (imageSrc || loomUrl) && (
+      {mediaMode && (stillSrc || loomUrl) && (
         <ProjectMediaModal
           open
           onClose={closeMedia}
@@ -142,7 +143,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               : project.title
           }
           mode={mediaMode}
-          imageSrc={imageSrc}
+          imageSrc={stillSrc}
           imageAlt={project.image.alt}
           videoUrl={loomUrl}
         />
@@ -154,24 +155,30 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
 /** Props for the right-column media frame. */
 interface CaseStudyMediaProps {
   project: FeaturedProjectCardData;
-  imageSrc?: string;
+  stillSrc?: string;
+  enhancedSrc?: string;
   loomUrl?: string;
   onOpenImage: () => void;
   onOpenVideo: () => void;
 }
 
 /**
- * 16:9 proof frame: screenshot by default; Loom play overlay when a recording
- * exists. Honest pending note when neither asset is ready (no fake player).
+ * 16:9 proof frame: still screenshot by default. Animated Loom enhancement is
+ * opt-in via Enhance preview. Honest pending note when neither asset is ready.
  */
 function CaseStudyMedia({
   project,
-  imageSrc,
+  stillSrc,
+  enhancedSrc,
   loomUrl,
   onOpenImage,
   onOpenVideo,
 }: CaseStudyMediaProps) {
-  if (!imageSrc && !loomUrl) {
+  const [enhanced, setEnhanced] = useState(false);
+  const canEnhance = Boolean(enhancedSrc);
+  const displaySrc = enhanced && enhancedSrc ? enhancedSrc : stillSrc;
+
+  if (!stillSrc && !loomUrl) {
     return (
       <div
         className="featured-case__media featured-case__media--pending aspect-video w-full border border-dashed border-rule"
@@ -191,7 +198,7 @@ function CaseStudyMedia({
     );
   }
 
-  if (!imageSrc && loomUrl) {
+  if (!stillSrc && loomUrl) {
     return (
       <button
         type="button"
@@ -223,7 +230,7 @@ function CaseStudyMedia({
         aria-label={`View screenshot: ${project.title}`}
       >
         <img
-          src={imageSrc}
+          src={displaySrc}
           alt={project.image.alt}
           width={1280}
           height={720}
@@ -233,21 +240,42 @@ function CaseStudyMedia({
         />
       </button>
 
-      {loomUrl && (
-        <button
-          type="button"
-          className="featured-case__play absolute bottom-3 right-3 z-10 flex items-center gap-2 border border-rule bg-paper/95 px-3 py-2 shadow-sm transition-colors hover:border-accent"
-          onClick={onOpenVideo}
-          aria-label={`Watch walkthrough: ${project.loom?.title ?? project.title}`}
-        >
-          <span className="featured-case__play-btn flex h-8 w-8 items-center justify-center rounded-full border border-rule text-accent">
-            <PlayIcon />
-          </span>
-          <span className="font-mono text-[0.65rem] uppercase tracking-wide text-ink">
-            Watch walkthrough
-          </span>
-        </button>
-      )}
+      <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
+        {canEnhance ? (
+          <button
+            type="button"
+            className="featured-case__action"
+            aria-pressed={enhanced}
+            onClick={(e) => {
+              e.stopPropagation();
+              setEnhanced((value) => !value);
+            }}
+          >
+            {enhanced ? "Static preview" : "Enhance preview"}
+          </button>
+        ) : (
+          <span />
+        )}
+
+        {loomUrl && (
+          <button
+            type="button"
+            className="featured-case__play flex items-center gap-2 border border-rule bg-paper/95 px-3 py-2 shadow-sm transition-colors hover:border-accent"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenVideo();
+            }}
+            aria-label={`Watch walkthrough: ${project.loom?.title ?? project.title}`}
+          >
+            <span className="featured-case__play-btn flex h-8 w-8 items-center justify-center rounded-full border border-rule text-accent">
+              <PlayIcon />
+            </span>
+            <span className="font-mono text-[0.65rem] uppercase tracking-wide text-ink">
+              Watch walkthrough
+            </span>
+          </button>
+        )}
+      </div>
     </div>
   );
 }
