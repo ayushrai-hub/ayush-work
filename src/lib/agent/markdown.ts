@@ -849,6 +849,22 @@ function buildPages(): AgentPage[] {
 
   pages.push(
     doc(
+      "/skills-and-tools",
+      "Skills and tools",
+      "Modern GTM and engineering tools grouped by job. Existing stack preserved; newer directory tools are labeled explored unless already established.",
+      homeGtm.toolGroups
+        .map(
+          (group) =>
+            `## ${group.title}\n\n${group.description}\n\n${group.items
+              .map((item) => `- **${item.name}** (${item.status}): ${item.note}`)
+              .join("\n")}`,
+        )
+        .join("\n\n"),
+    ),
+  );
+
+  pages.push(
+    doc(
       "/resume",
       "Resume",
       "Short on-site digest. Prefer the PDF for applications.",

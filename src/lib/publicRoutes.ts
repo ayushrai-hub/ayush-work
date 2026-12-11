@@ -42,6 +42,7 @@ const STATIC_PAGES = [
   "/contact",
   "/archive",
   "/uses",
+  "/skills-and-tools",
   "/resume",
   "/developers",
   "/pricing",

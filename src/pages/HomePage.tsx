@@ -1,7 +1,8 @@
 /**
- * `/`: GTM-focused homepage. Hero, architecture, tools, job intelligence, featured
- * systems, capabilities, agent terminal, and contact. Role view (`?audience=`) still
- * reorders summary sections for readers without changing Markdown twins.
+ * `/`: GTM-focused homepage. Hero, architecture, tools teaser (full catalog on
+ * /skills-and-tools), job intelligence, featured systems, capabilities, agent terminal,
+ * and contact. Role view (`?audience=`) still reorders summary sections for readers
+ * without changing Markdown twins.
  *
  * Connects to:
  * - Routed as the index route in src/App.tsx; prerendered via STATIC_PAGES.
@@ -18,7 +19,7 @@ import RoleSelector from "../components/site/RoleSelector";
 import ContactCta from "../components/site/ContactCta";
 import AgentTerminal from "../components/home/AgentTerminal";
 import GtmArchitecture from "../components/home/GtmArchitecture";
-import ToolCatalog from "../components/home/ToolCatalog";
+import ToolsTeaser from "../components/home/ToolsTeaser";
 import JobIntelShowcase from "../components/home/JobIntelShowcase";
 import FeaturedGtmProjects from "../components/home/FeaturedGtmProjects";
 import CapabilityGrid from "../components/home/CapabilityGrid";
@@ -186,7 +187,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <ToolCatalog />
+      <ToolsTeaser />
       <JobIntelShowcase />
       <FeaturedGtmProjects />
       <CapabilityGrid />

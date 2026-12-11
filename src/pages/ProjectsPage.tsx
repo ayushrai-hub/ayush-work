@@ -20,6 +20,7 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import MediaGallery from "../components/editorial/MediaGallery";
+import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 import {
   activeProjects,
   archivedProjects,
@@ -175,35 +176,34 @@ export default function ProjectsPage() {
                         </details>
                       );
                     })()}
-                    {(p.links || p.relatedWorkSlug) && (
-                      <p className="mt-2 flex flex-wrap gap-3 text-sm">
-                        {p.relatedWorkSlug && (
-                          <Link to={`/work/${p.relatedWorkSlug}`} className="link-accent">
-                            Case study
-                          </Link>
-                        )}
-                        {p.links?.demo && (
-                          <a
-                            href={p.links.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link-accent"
-                          >
-                            Demo
-                          </a>
-                        )}
-                        {p.links?.github && (
-                          <a
-                            href={p.links.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link-accent"
-                          >
-                            GitHub
-                          </a>
-                        )}
-                      </p>
-                    )}
+                    <p className="mt-2 flex flex-wrap gap-3 text-sm">
+                      {p.relatedWorkSlug && (
+                        <Link to={`/work/${p.relatedWorkSlug}`} className="link-accent">
+                          Case study
+                        </Link>
+                      )}
+                      {p.links?.demo && (
+                        <a
+                          href={p.links.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-accent"
+                        >
+                          Demo
+                        </a>
+                      )}
+                      {p.links?.github && (
+                        <a
+                          href={p.links.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-accent"
+                        >
+                          GitHub
+                        </a>
+                      )}
+                      <WorkflowExploreButton slug={p.slug} className="link-accent" />
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -230,6 +230,19 @@ export default function ProjectsPage() {
                     <span>{projectTypeLabels[p.type] ?? p.type}</span>
                   </p>
                   <p className="text-sm text-ink-muted">{p.summary}</p>
+                  <p className="mt-2 flex flex-wrap gap-3 text-sm">
+                    {p.links?.demo && (
+                      <a
+                        href={p.links.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-accent"
+                      >
+                        Archive link
+                      </a>
+                    )}
+                    <WorkflowExploreButton slug={p.slug} className="link-accent" />
+                  </p>
                 </li>
               ))}
             </ul>

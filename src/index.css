@@ -458,6 +458,133 @@
   }
 
   /*
+   * RevenueRoles workflow explorer (React Flow). Scoped styles only —
+   * custom nodes sit above the dotted ground without redesigning the site shell.
+   */
+  .workflow-node {
+    width: 11.5rem;
+    min-height: 4.25rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, var(--rule));
+    border-radius: 0.2rem;
+    background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+    box-shadow: 0 10px 24px -20px color-mix(in srgb, var(--ink) 28%, transparent);
+    transition:
+      border-color var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out),
+      opacity var(--dur-short) var(--ease-out);
+  }
+
+  /* Muted category tints — restrained, accessible against paper. */
+  .workflow-node--source {
+    border-left: 2px solid #6b8ca8;
+    background: color-mix(in srgb, #c5d4e0 35%, var(--bg-elevated));
+  }
+
+  .workflow-node--process {
+    border-left: 2px solid #5f8f8a;
+    background: color-mix(in srgb, #c5d9d6 32%, var(--bg-elevated));
+  }
+
+  .workflow-node--llm {
+    border-left: 2px solid #7a6b94;
+    background: color-mix(in srgb, #d4cce0 40%, var(--bg-elevated));
+  }
+
+  .workflow-node--decision {
+    border-color: color-mix(in srgb, #c4a46a 55%, var(--rule));
+    background: color-mix(in srgb, #e4d4b8 45%, var(--bg-elevated));
+  }
+
+  .workflow-node--validation {
+    border-left: 2px solid #c4a46a;
+    background: color-mix(in srgb, #e4d4b8 42%, var(--bg-elevated));
+  }
+
+  .workflow-node--human {
+    border-left: 2px solid color-mix(in srgb, var(--accent) 80%, #6a8f72);
+    background: color-mix(in srgb, #c5d9c8 40%, var(--bg-elevated));
+  }
+
+  .workflow-node--database {
+    border-color: color-mix(in srgb, var(--ink) 32%, var(--rule));
+    background: color-mix(in srgb, #c8c9cc 38%, var(--bg-elevated));
+  }
+
+  .workflow-node--output {
+    border-left: 2px solid color-mix(in srgb, var(--ink) 55%, var(--rule));
+    background: color-mix(in srgb, var(--ink) 6%, var(--bg-elevated));
+  }
+
+  .workflow-node--selected {
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--rule));
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent),
+      0 12px 28px -18px color-mix(in srgb, var(--ink) 32%, transparent);
+  }
+
+  .workflow-node--dimmed {
+    opacity: 0.38;
+  }
+
+  .workflow-node__kind {
+    margin: 0;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .workflow-node__label {
+    margin: 0.35rem 0 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .workflow-node__handle {
+    width: 7px !important;
+    height: 7px !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--rule)) !important;
+    background: var(--bg-elevated) !important;
+  }
+
+  .workflow-edge--dimmed {
+    opacity: 0.35;
+  }
+
+  .workflow-explorer__canvas .react-flow__attribution {
+    display: none;
+  }
+
+  .workflow-canvas__controls {
+    border: 1px solid var(--rule) !important;
+    border-radius: 0.15rem !important;
+    overflow: hidden;
+    box-shadow: none !important;
+  }
+
+  .workflow-canvas__controls button {
+    background: var(--bg-elevated) !important;
+    border-bottom: 1px solid var(--rule) !important;
+    fill: var(--ink-muted) !important;
+  }
+
+  .workflow-canvas__minimap {
+    border: 1px solid var(--rule) !important;
+    border-radius: 0.15rem !important;
+    background: color-mix(in srgb, var(--bg-elevated) 92%, transparent) !important;
+  }
+
+  .workflow-explorer__canvas .react-flow {
+    width: 100%;
+    height: 100%;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+  }
+
+  /*
    * Editorial portrait frame: double hairline, soft depth, restrained pine accent.
    * Decorative shell only — never filters or transforms the photograph.
    */

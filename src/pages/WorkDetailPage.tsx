@@ -23,6 +23,7 @@ import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
 import MetaList from "../components/editorial/MetaList";
 import MediaGallery from "../components/editorial/MediaGallery";
+import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 import { getRecordVisuals, getWorkBySlug, products } from "../content";
 import { yearLabel } from "../lib/format";
 
@@ -74,41 +75,40 @@ export default function WorkDetailPage() {
           ]}
         />
 
-        {item.links && (
-          <p className="mb-8 flex flex-wrap gap-4 text-sm">
-            {item.links.demo && (
-              <a
-                href={item.links.demo}
-                target="_blank"
-                rel="noopener noreferrer"
+        <p className="mb-8 flex flex-wrap gap-4 text-sm">
+          {item.links?.demo && (
+            <a
+              href={item.links.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-accent"
+            >
+              Live / demo
+            </a>
+          )}
+          {item.links?.github && (
+            <a
+              href={item.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-accent"
+            >
+              Source repository
+            </a>
+          )}
+          {products
+            .filter((product) => product.relatedWorkSlug === item.slug)
+            .map((product) => (
+              <Link
+                key={product.slug}
+                to={`/products/${product.slug}`}
                 className="link-accent"
               >
-                Live / demo
-              </a>
-            )}
-            {item.links.github && (
-              <a
-                href={item.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-accent"
-              >
-                Source repository
-              </a>
-            )}
-            {products
-              .filter((product) => product.relatedWorkSlug === item.slug)
-              .map((product) => (
-                <Link
-                  key={product.slug}
-                  to={`/products/${product.slug}`}
-                  className="link-accent"
-                >
-                  Product page
-                </Link>
-              ))}
-          </p>
-        )}
+                Product page
+              </Link>
+            ))}
+          <WorkflowExploreButton slug={item.slug} className="link-accent" />
+        </p>
 
         {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (
           <section className="mb-10 grid gap-6 lg:grid-cols-2">

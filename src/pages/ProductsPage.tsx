@@ -26,6 +26,7 @@ import {
   productStageLabels,
   type Product,
 } from "../content";
+import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 
 /** One catalog row: title, stage and category, summary, stage explanation, visual preview, and detail/live/source/log links. */
 function ProductRow({ product }: { product: Product }) {
@@ -102,6 +103,7 @@ function ProductRow({ product }: { product: Product }) {
             Build log
           </Link>
         )}
+        <WorkflowExploreButton slug={product.slug} className="link-accent" />
       </p>
     </li>
   );

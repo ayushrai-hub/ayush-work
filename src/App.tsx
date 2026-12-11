@@ -54,6 +54,7 @@ const ElsewherePage = lazy(() => import("./pages/ElsewherePage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const ArchivePage = lazy(() => import("./pages/ArchivePage"));
 const UsesPage = lazy(() => import("./pages/UsesPage"));
+const SkillsAndToolsPage = lazy(() => import("./pages/SkillsAndToolsPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const DesignSystemPage = lazy(() => import("./pages/DesignSystemPage"));
 const DevelopersPage = lazy(() => import("./pages/DevelopersPage"));
@@ -122,6 +123,7 @@ export function AppRoutes() {
             <Route path="contact" element={<ContactPage />} />
             <Route path="archive" element={<ArchivePage />} />
             <Route path="uses" element={<UsesPage />} />
+            <Route path="skills-and-tools" element={<SkillsAndToolsPage />} />
             <Route path="resume" element={<ResumePage />} />
             <Route path="design-system" element={<DesignSystemPage />} />
             <Route path="developers" element={<DevelopersPage />} />

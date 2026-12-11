@@ -25,6 +25,7 @@ import PageHeader from "../components/editorial/PageHeader";
 import SectionHeading from "../components/editorial/SectionHeading";
 import MediaGallery from "../components/editorial/MediaGallery";
 import VideoEmbed from "../components/editorial/VideoEmbed";
+import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 import {
   formatUpdated,
   getRecordVisuals,
@@ -514,6 +515,7 @@ export default function GtmPage() {
                     <Link to={proof.href} className="link-underline">
                       {proof.kind === "product" ? "Product page" : "Case study"}
                     </Link>
+                    <WorkflowExploreButton slug={proof.slug} className="link-underline" />
                   </nav>
                 </li>
               );

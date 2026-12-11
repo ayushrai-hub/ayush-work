@@ -308,6 +308,16 @@ export function buildSearchIndex(): SearchItem[] {
   });
 
   items.push({
+    id: "page:skills-and-tools",
+    title: "Skills and tools",
+    type: "capability",
+    summary:
+      "Modern GTM and engineering tools directory: prospecting, enrichment, CRM, sequencers, data orchestration, AI assistants, and the shipped engineering stack.",
+    href: "/skills-and-tools",
+    tags: ["tools", "skills", "gtm", "stack", "clay", "hubspot", "n8n", "cursor"],
+  });
+
+  items.push({
     id: "capability:fde",
     title: "Forward deployed engineering",
     type: "capability",

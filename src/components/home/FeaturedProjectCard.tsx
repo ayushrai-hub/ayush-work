@@ -10,12 +10,14 @@
  * - FeaturedGtmProjects (#gtm-projects)
  * - FeaturedProjectCard type from src/content/homeGtm.ts
  * - MediaFrame, MediaLightbox
+ * - WorkflowExploreButton when a verified workflow exists for the slug
  */
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import type { FeaturedProjectCard as FeaturedProjectCardData } from "../../content";
 import MediaFrame from "../editorial/MediaFrame";
 import MediaLightbox from "../editorial/MediaLightbox";
+import WorkflowExploreButton from "../workflow/WorkflowExploreButton";
 
 /** Props for FeaturedProjectCard. */
 export interface FeaturedProjectCardProps {
@@ -120,6 +122,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               Watch walkthrough
             </button>
           )}
+          <WorkflowExploreButton slug={project.slug} className="featured-case__action" />
         </div>
       </div>
 

@@ -285,6 +285,210 @@ export const homeGtm = {
         { name: "X", domain: "x.com", status: "used", note: "Signal scanning and writing." },
       ],
     },
+    /*
+     * Extended GTM directory (additive). Similar jobs are consolidated into fewer
+     * groups to keep vertical length manageable. Tools may repeat across groups on
+     * purpose (Clay, HubSpot, Nooks, etc.). Status stays explored unless already
+     * established above — no invented usage claims.
+     */
+    {
+      id: "company-contact-db",
+      title: "Company and contact databases",
+      description: "Firmographic and people databases for list building.",
+      items: [
+        { name: "AI Ark", domain: "ai-ark.com", status: "explored", note: "B2B company and people database with lookalike search." },
+        { name: "DiscoLike", domain: "discolike.com", status: "explored", note: "Lookalike company discovery." },
+        { name: "Ocean.io", domain: "ocean.io", status: "explored", note: "Company lookalikes and firmographic search." },
+        { name: "MoltSets", domain: "moltbook.com", status: "explored", note: "Contact dataset reference for outbound lists." },
+        { name: "Landbase", domain: "landbase.com", status: "explored", note: "Contact and account data for GTM lists." },
+      ],
+    },
+    {
+      id: "all-in-one-prospecting",
+      title: "All-in-one prospecting",
+      description: "Bundled search, enrichment, and outreach surfaces.",
+      items: [
+        { name: "ZoomInfo", domain: "zoominfo.com", status: "explored", note: "Enterprise B2B database and intent suite." },
+        { name: "Rox", domain: "rox.com", status: "explored", note: "AI sales workspace for account research and outreach." },
+        { name: "Monaco", domain: "monaco.ai", status: "explored", note: "Prospecting workspace for modern GTM teams." },
+      ],
+    },
+    {
+      id: "contact-enrichment",
+      title: "Contact enrichment",
+      description: "Find and verify emails and phones on known people.",
+      items: [
+        { name: "Findymail", domain: "findymail.com", status: "explored", note: "Email finder and verification for outbound." },
+        { name: "BetterContact", domain: "bettercontact.rocks", status: "explored", note: "Waterfall contact enrichment." },
+        { name: "Clay", domain: "clay.com", status: "explored", note: "Table-based enrichment and Claygent workflows." },
+      ],
+    },
+    {
+      id: "web-search",
+      title: "Web search and extraction",
+      description: "Crawl, scrape, and semantic web search for research agents.",
+      items: [
+        { name: "Apify", domain: "apify.com", status: "explored", note: "Actor-based web scraping and automation." },
+        { name: "Firecrawl", domain: "firecrawl.dev", status: "explored", note: "LLM-oriented crawl and scrape APIs." },
+        { name: "Exa", domain: "exa.ai", status: "explored", note: "Neural web search for research agents." },
+      ],
+    },
+    {
+      id: "buying-signals",
+      title: "Buying signals",
+      description: "Intent, hiring, and trigger events for prioritization.",
+      items: [
+        { name: "Clay", domain: "clay.com", status: "explored", note: "Signal columns and agent enrichment on tables." },
+        { name: "Findymail", domain: "findymail.com", status: "explored", note: "Signal-oriented contact discovery." },
+        { name: "Rodz", domain: "rodz.ai", status: "explored", note: "Buying-signal monitoring for GTM." },
+      ],
+    },
+    {
+      id: "website-visitor-id",
+      title: "Website visitor identification",
+      description: "Deanonymize or enrich site visitors for outbound.",
+      items: [
+        { name: "Albacross", domain: "albacross.com", status: "explored", note: "B2B website visitor identification." },
+        { name: "DataMoon", domain: "datamoon.io", status: "explored", note: "Visitor identification for GTM." },
+        { name: "RB2B", domain: "rb2b.com", status: "explored", note: "Person-level website visitor identification." },
+      ],
+    },
+    {
+      id: "ads-tracking",
+      title: "Ads tracking and ABM measurement",
+      description: "Attribute ad and ABM influence across accounts.",
+      items: [
+        { name: "Fibbler", domain: "fibbler.co", status: "explored", note: "LinkedIn ads attribution for B2B." },
+        { name: "ZenABM", domain: "zenabm.com", status: "explored", note: "ABM analytics and campaign measurement." },
+        { name: "Factors", domain: "factors.ai", status: "explored", note: "Account journey and marketing attribution." },
+      ],
+    },
+    {
+      id: "data-orch-infra",
+      title: "Data orchestration and infrastructure",
+      description: "Sync, reverse ETL, and GTM data plumbing between systems.",
+      items: [
+        { name: "Clay", domain: "clay.com", status: "explored", note: "Orchestrates enrichment waterfalls in tables." },
+        { name: "Loopster", domain: "loopster.ai", status: "explored", note: "GTM data orchestration reference." },
+        { name: "Freckle.io", domain: "freckle.io", status: "explored", note: "GTM data workflows and sync." },
+        { name: "Polytomic", domain: "polytomic.com", status: "explored", note: "ETL and reverse ETL for operational data." },
+        { name: "Fivetran", domain: "fivetran.com", status: "explored", note: "Managed ELT into warehouses." },
+        { name: "Hightouch", domain: "hightouch.com", status: "explored", note: "Reverse ETL from warehouse to GTM tools." },
+      ],
+    },
+    {
+      id: "crm-routing",
+      title: "CRM and lead routing",
+      description: "Systems of record and meeting/router handoff.",
+      items: [
+        { name: "HubSpot", domain: "hubspot.com", status: "explored", note: "CRM and marketing hub; studied for sync patterns." },
+        { name: "Salesforce", domain: "salesforce.com", status: "explored", note: "Enterprise CRM reference architecture." },
+        { name: "Attio", domain: "attio.com", status: "explored", note: "Flexible CRM for modern GTM teams." },
+        { name: "Chili Piper", domain: "chilipiper.com", status: "explored", note: "Inbound routing and meeting scheduling." },
+        { name: "Default", domain: "default.com", status: "explored", note: "Inbound lead routing and enrichment." },
+        { name: "RevenueHero", domain: "revenuehero.io", status: "explored", note: "Meeting routing for inbound demos." },
+      ],
+    },
+    {
+      id: "sequencers",
+      title: "Sequencers",
+      description: "Automated and rep-led multichannel outreach sequences.",
+      items: [
+        { name: "Instantly", domain: "instantly.ai", status: "explored", note: "Automated cold email sequencing." },
+        { name: "HeyReach", domain: "heyreach.io", status: "explored", note: "LinkedIn outreach sequencing." },
+        { name: "Clay", domain: "clay.com", status: "explored", note: "Sequence and enrichment orchestration in tables." },
+        { name: "Nooks", domain: "nooks.ai", status: "explored", note: "Sales floor and dialer-assisted sequencing." },
+        { name: "HubSpot", domain: "hubspot.com", status: "explored", note: "Sequences inside the CRM." },
+        { name: "Apollo.io", domain: "apollo.io", status: "used", note: "Prospecting sequences; also used for filters and lists." },
+      ],
+    },
+    {
+      id: "outbound-dialer",
+      title: "Outbound dialer",
+      description: "Power dialers and parallel dial for SDR teams.",
+      items: [
+        { name: "Nooks", domain: "nooks.ai", status: "explored", note: "Virtual sales floor and dialing." },
+        { name: "Salesfinity", domain: "salesfinity.com", status: "explored", note: "Outbound dialer for SDR teams." },
+        { name: "Orum", domain: "orum.com", status: "explored", note: "Parallel dialer for live conversations." },
+      ],
+    },
+    {
+      id: "abm-orchestration",
+      title: "ABM orchestration",
+      description: "Account-based plays across ads, agents, and data tables.",
+      items: [
+        { name: "Vector", domain: "vector.co", status: "explored", note: "ABM and website visitor orchestration." },
+        { name: "Claude Code", domain: "anthropic.com", status: "used", note: "Agentic coding for custom ABM tooling." },
+        { name: "Clay", domain: "clay.com", status: "explored", note: "Account lists and signal orchestration." },
+      ],
+    },
+    {
+      id: "content-newsletters",
+      title: "Content and newsletters",
+      description: "LinkedIn publishing and owned-audience newsletters.",
+      items: [
+        { name: "MagicPost", domain: "magicpost.in", status: "explored", note: "LinkedIn content drafting assistant." },
+        { name: "Ordinal", domain: "ordinal.com", status: "explored", note: "LinkedIn content workflow tool." },
+        { name: "AuthoredUp", domain: "authoredup.com", status: "explored", note: "LinkedIn post formatting and scheduling." },
+        { name: "beehiiv", domain: "beehiiv.com", status: "explored", note: "Newsletter publishing and growth." },
+        { name: "Substack", domain: "substack.com", status: "explored", note: "Writer-owned newsletter platform." },
+        { name: "Kit", domain: "kit.com", status: "explored", note: "Creator email marketing (formerly ConvertKit)." },
+      ],
+    },
+    {
+      id: "seo-ai-search",
+      title: "SEO and AI search",
+      description: "Organic search research and content optimization.",
+      items: [
+        { name: "Ahrefs", domain: "ahrefs.com", status: "explored", note: "Backlink and keyword research." },
+        { name: "Surfer SEO", domain: "surferseo.com", status: "explored", note: "On-page content optimization." },
+        { name: "Semrush", domain: "semrush.com", status: "explored", note: "SEO and competitive research suite." },
+      ],
+    },
+    {
+      id: "marketing-automation",
+      title: "Marketing automation",
+      description: "Lifecycle email and campaign automation platforms.",
+      items: [
+        { name: "ActiveCampaign", domain: "activecampaign.com", status: "explored", note: "Email and CRM automation." },
+        { name: "Customer.io", domain: "customer.io", status: "explored", note: "Behavioral messaging for product-led teams." },
+        { name: "HubSpot", domain: "hubspot.com", status: "explored", note: "Marketing automation alongside CRM." },
+      ],
+    },
+    {
+      id: "ai-gtm-assistants",
+      title: "AI sales assistants and GTM intelligence",
+      description: "Assistants, notetakers, and revenue intelligence copilots.",
+      items: [
+        { name: "Mutiny", domain: "mutinyhq.com", status: "explored", note: "Web personalization for B2B accounts." },
+        { name: "Ergo", domain: "ergo.ai", status: "explored", note: "AI assistant for sales and GTM workflows." },
+        { name: "GTM Buddy", domain: "gtmbuddy.ai", status: "explored", note: "Enablement and GTM knowledge assistant." },
+        { name: "Granola", domain: "granola.ai", status: "explored", note: "AI meeting notes for conversations." },
+        { name: "Claude", domain: "anthropic.com", status: "used", note: "General reasoning and drafting assistant." },
+        { name: "HockeyStack", domain: "hockeystack.com", status: "explored", note: "GTM analytics and revenue attribution." },
+        { name: "Nooks", domain: "nooks.ai", status: "explored", note: "Live sales intelligence on the floor." },
+      ],
+    },
+    {
+      id: "deal-room",
+      title: "Deal room",
+      description: "Buyer-facing proposal and mutual-action workspaces.",
+      items: [
+        { name: "Qwilr", domain: "qwilr.com", status: "explored", note: "Interactive proposals and quotes." },
+        { name: "Aligned", domain: "aligned.co", status: "explored", note: "Digital sales rooms for deals." },
+        { name: "trumpet", domain: "trumpet.app", status: "explored", note: "Buyer engagement rooms for sales." },
+      ],
+    },
+    {
+      id: "dev-automation-gtm",
+      title: "Development and automation",
+      description: "Agentic coding and workflow automation for GTM systems work.",
+      items: [
+        { name: "Claude Code", domain: "anthropic.com", status: "used", note: "Day-to-day agentic coding." },
+        { name: "n8n", domain: "n8n.io", status: "used", note: "Used for orchestration experiments; no public project yet." },
+        { name: "Codex", domain: "openai.com", status: "used", note: "Coding agents and reviews." },
+      ],
+    },
   ] as const satisfies readonly GtmToolGroup[],
   capabilities: [
     {
@@ -395,10 +599,6 @@ export const homeGtm = {
       {
         src: "/images/ssdd/job-table.webp",
         alt: "RevenueRoles job table with relevance, score, role family, and work-mode columns",
-      },
-      {
-        src: "/images/ssdd/job-detail.webp",
-        alt: "RevenueRoles job detail drawer with description and classification",
       },
     ],
     note:

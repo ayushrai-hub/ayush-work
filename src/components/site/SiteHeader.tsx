@@ -27,6 +27,7 @@ import { POW_PATH, powMenu } from "../../content/powPages";
 /** Links shown inline in the desktop header; also listed first in the mobile menu. */
 const PRIMARY_NAV = [
   { to: "/gtm", label: "GTM" },
+  { to: "/skills-and-tools", label: "Skills & tools" },
   { to: "/who-is-ayush", label: "Who is Ayush" },
   { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },

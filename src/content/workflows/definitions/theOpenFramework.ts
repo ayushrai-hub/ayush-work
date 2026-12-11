@@ -1,0 +1,115 @@
+/**
+ * The Open Framework — implemented front-end prototype only (planned verification omitted).
+ */
+import type { WorkflowDocument } from "../types";
+
+const REPO = "https://github.com/ayushrai-hub/the-open-framework";
+
+/** Role entry → Vite/React prototype → mock session. */
+export const theOpenFrameworkWorkflow: WorkflowDocument = {
+  id: "the-open-framework",
+  title: "The Open Framework workflow",
+  subtitle:
+    "Implemented front-end prototype for civil-society role entry points. Consent-scoped verification and federated audit are design goals, not shipped stages.",
+  productSlug: "the-open-framework",
+  githubUrl: REPO,
+  liveUrl: "https://the-open-frameworks.vercel.app/",
+  positions: {
+    ngo: { x: 0, y: 0 },
+    donor: { x: 0, y: 100 },
+    talent: { x: 0, y: 200 },
+    oversight: { x: 0, y: 300 },
+    app: { x: 280, y: 140 },
+    session: { x: 560, y: 140 },
+    ui: { x: 840, y: 140 },
+  },
+  nodes: [
+    {
+      id: "ngo",
+      kind: "source",
+      label: "NGO entry",
+      shortLabel: "NGO",
+      purpose: "Prototype entry point for NGO actors.",
+      inputs: ["Visitor role choice"],
+      outputs: ["NGO navigation path"],
+      implementation: ["Front-end route/screen"],
+      githubPaths: [],
+    },
+    {
+      id: "donor",
+      kind: "source",
+      label: "Donor entry",
+      shortLabel: "Donor",
+      purpose: "Prototype entry point for donors.",
+      inputs: ["Visitor role choice"],
+      outputs: ["Donor navigation path"],
+      implementation: ["Front-end route/screen"],
+      githubPaths: [],
+    },
+    {
+      id: "talent",
+      kind: "source",
+      label: "Talent entry",
+      shortLabel: "Talent",
+      purpose: "Prototype entry point for talent.",
+      inputs: ["Visitor role choice"],
+      outputs: ["Talent navigation path"],
+      implementation: ["Front-end route/screen"],
+      githubPaths: [],
+    },
+    {
+      id: "oversight",
+      kind: "source",
+      label: "Oversight entry",
+      shortLabel: "Oversight",
+      purpose: "Prototype entry point for governance / oversight.",
+      inputs: ["Visitor role choice"],
+      outputs: ["Oversight navigation path"],
+      implementation: ["Front-end route/screen"],
+      githubPaths: [],
+    },
+    {
+      id: "app",
+      kind: "process",
+      label: "Vite + React prototype",
+      shortLabel: "React app",
+      purpose: "Clickable TypeScript front-end prototype hosting the role surfaces.",
+      inputs: ["Role entry selections"],
+      outputs: ["Interactive prototype screens"],
+      implementation: ["Vite + React + TypeScript"],
+      githubPaths: [],
+    },
+    {
+      id: "session",
+      kind: "database",
+      label: "Mock localStorage session",
+      shortLabel: "localStorage",
+      purpose: "Mock session state in the browser — not a production identity system.",
+      inputs: ["Prototype interactions"],
+      outputs: ["Client-side session flags"],
+      implementation: ["localStorage mock session"],
+      githubPaths: [],
+    },
+    {
+      id: "ui",
+      kind: "output",
+      label: "Public prototype UI",
+      shortLabel: "Prototype UI",
+      purpose: "Deployed clickable prototype for discovery concepts.",
+      inputs: ["App + session"],
+      outputs: ["Vercel-hosted prototype"],
+      implementation: ["Vercel deployment"],
+      githubPaths: [],
+      note:
+        "Consent-scoped statutory verification and federated audit log are design goals and are not represented as operational nodes.",
+    },
+  ],
+  edges: [
+    { id: "e1", source: "ngo", target: "app", animated: true },
+    { id: "e2", source: "donor", target: "app", animated: true },
+    { id: "e3", source: "talent", target: "app", animated: true },
+    { id: "e4", source: "oversight", target: "app", animated: true },
+    { id: "e5", source: "app", target: "session", animated: true },
+    { id: "e6", source: "session", target: "ui", animated: true },
+  ],
+};

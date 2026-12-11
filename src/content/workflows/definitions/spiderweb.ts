@@ -1,0 +1,116 @@
+/**
+ * SpiderWeb — LinkedIn export → local relationship graph.
+ */
+import type { WorkflowDocument } from "../types";
+
+const REPO = "https://github.com/ayushrai-hub/SpiderWeb";
+
+/** Export CSVs → detect → resolve → signals → Postgres → graph UI. */
+export const spiderwebWorkflow: WorkflowDocument = {
+  id: "spiderweb",
+  title: "SpiderWeb system workflow",
+  subtitle:
+    "Local Next.js app that turns a personal LinkedIn data export into a deduplicated relationship graph.",
+  productSlug: "spiderweb",
+  githubUrl: REPO,
+  positions: {
+    export: { x: 0, y: 120 },
+    detect: { x: 260, y: 120 },
+    redis: { x: 520, y: 40 },
+    resolve: { x: 520, y: 200 },
+    signals: { x: 780, y: 120 },
+    postgres: { x: 1040, y: 120 },
+    ui: { x: 1300, y: 120 },
+  },
+  nodes: [
+    {
+      id: "export",
+      kind: "source",
+      label: "LinkedIn data export",
+      shortLabel: "LinkedIn ZIP/CSV",
+      purpose: "Operator's own LinkedIn archive of messy CSVs.",
+      inputs: ["Personal LinkedIn export"],
+      outputs: ["CSV files"],
+      implementation: ["Works only on your own export"],
+      githubPaths: [],
+    },
+    {
+      id: "detect",
+      kind: "process",
+      label: "Two-stage file detector",
+      shortLabel: "Detect files",
+      purpose: "Filename match first, then column-signature fallback for messy exports.",
+      inputs: ["Export CSVs"],
+      outputs: ["Typed import files"],
+      implementation: ["2-stage CSV detector"],
+      githubPaths: [],
+    },
+    {
+      id: "redis",
+      kind: "process",
+      label: "Optional Redis worker",
+      shortLabel: "Redis worker",
+      purpose: "Optional Redis-backed ingestion worker for async import.",
+      inputs: ["Detected files"],
+      outputs: ["Queued ingestion jobs"],
+      implementation: ["Docker Compose Redis"],
+      githubPaths: [],
+      note: "Optional path — ingestion can run without treating Redis as mandatory for local use.",
+    },
+    {
+      id: "resolve",
+      kind: "process",
+      label: "Person & company resolution",
+      shortLabel: "Entity resolve",
+      purpose:
+        "Resolves people and companies with per-file imported / updated / deduplicated / rejected counts.",
+      inputs: ["Typed CSV rows"],
+      outputs: ["Resolved entities", "Audit counters"],
+      implementation: ["4 per-file audit counters"],
+      githubPaths: [],
+    },
+    {
+      id: "signals",
+      kind: "process",
+      label: "Relationship signals",
+      shortLabel: "Signals",
+      purpose: "Rule-based relationship signals that state why each person surfaced.",
+      inputs: ["Resolved entities"],
+      outputs: ["Explainable relationship edges"],
+      implementation: ["Rule-based (not ML) signals"],
+      githubPaths: [],
+    },
+    {
+      id: "postgres",
+      kind: "database",
+      label: "PostgreSQL",
+      shortLabel: "Postgres",
+      purpose: "Local persistence for the network graph.",
+      inputs: ["Entities and signals"],
+      outputs: ["Queryable graph store"],
+      implementation: ["Docker Compose Postgres"],
+      githubPaths: [],
+    },
+    {
+      id: "ui",
+      kind: "output",
+      label: "Local graph UI",
+      shortLabel: "Next.js UI",
+      purpose: "Searchable local map of people, companies, roles, and conversations.",
+      inputs: ["Postgres graph"],
+      outputs: ["Interactive local network view"],
+      implementation: ["TypeScript + Next.js local app"],
+      githubPaths: [],
+      note: "No production deployment.",
+    },
+  ],
+  edges: [
+    { id: "e1", source: "export", target: "detect", animated: true },
+    { id: "e2", source: "detect", target: "redis", animated: true },
+    { id: "e3", source: "detect", target: "resolve", animated: true },
+    { id: "e4", source: "redis", target: "resolve", animated: true },
+    { id: "e5", source: "resolve", target: "signals", animated: true },
+    { id: "e6", source: "signals", target: "postgres", animated: true },
+    { id: "e7", source: "postgres", target: "ui", animated: true },
+  ],
+};

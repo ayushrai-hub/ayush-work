@@ -52,6 +52,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: "Who is Ayush?", to: "/who-is-ayush" },
       { label: "How I Work", to: "/how-i-work" },
+      { label: "Skills and tools", to: "/skills-and-tools" },
       { label: "Principles", to: "/principles" },
       { label: "Now", to: "/now" },
       { label: "Timeline", to: "/timeline" },

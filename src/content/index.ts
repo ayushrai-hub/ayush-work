@@ -122,6 +122,18 @@ export type {
   FeaturedProjectCard,
 } from "./homeGtm";
 export {
+  getWorkflowBySlug,
+  workflowDocuments,
+  workflowSlugs,
+  revenuerolesWorkflow,
+} from "./workflows/revenuerolesWorkflow";
+export type {
+  WorkflowDocument,
+  WorkflowStageNode,
+  WorkflowStageEdge,
+  WorkflowNodeKind,
+} from "./workflows/types";
+export {
   powPages,
   powMenu,
   POW_PATH,

@@ -12,8 +12,8 @@
  * - Routed in src/App.tsx as `products/:slug`; every `products[].slug` is prerendered and in the
  *   sitemap via src/lib/publicRoutes.ts. ProductsPage, HomePage, and WorkDetailPage link here.
  * - Content from src/content (`getProductBySlug`, `productStageLabels`, `productCategoryLabels`,
- *   type `Product`); `productNode` from src/lib/structuredData.ts; components PageSEO, PageHeader,
- *   Prose, MetaList.
+ *   type `Product`, `getWorkflowBySlug`); `productNode` from src/lib/structuredData.ts; components
+ *   PageSEO, PageHeader, Prose, MetaList, WorkflowExploreButton.
  * - Markdown twin `/products/<slug>.md` built by `productPage()` in src/lib/agent/markdown.ts.
  */
 import { Link, useParams } from "react-router-dom";
@@ -24,6 +24,7 @@ import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
 import MetaList from "../components/editorial/MetaList";
 import MediaGallery from "../components/editorial/MediaGallery";
+import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 import {
   getProductBySlug,
   getRecordVisuals,
@@ -126,6 +127,7 @@ export default function ProductDetailPage() {
               Build log
             </Link>
           )}
+          <WorkflowExploreButton slug={product.slug} className="link-accent" />
         </p>
 
         {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (
