@@ -231,7 +231,7 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/80 backdrop-blur-md">
       <div className="site-shell flex h-14 items-center justify-between gap-4 md:h-16">
         <Link
           to="/"
@@ -332,7 +332,7 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
       {mobileOpen && (
         <div
           id={menuId}
-          className="border-t border-rule bg-paper md:hidden"
+          className="border-t border-rule bg-paper/80 backdrop-blur-md md:hidden"
           role="dialog"
           aria-label="Site navigation"
         >

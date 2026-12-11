@@ -4,7 +4,7 @@
  * Renders <App /> inside ThemeProvider and HelmetProvider, as src/main.tsx does,
  * and checks for a <main> landmark, the brand name, the "Remote" location from
  * src/content/person.ts, the footer's "continuously evolving" line from
- * src/components/site/SiteFooter.tsx, and that the old "Bhopal" location is gone.
+ * src/components/site/SiteFooter.tsx closing line, and that the old "Bhopal" location is gone.
  *
  * BrowserRouter (used inside src/App.tsx) is swapped for MemoryRouter so the test starts at "/".
  *
@@ -51,7 +51,7 @@ describe("App", () => {
     expect(screen.getAllByText("Remote").length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText(/Bhopal/i)).not.toBeInTheDocument();
     expect(
-      screen.getByText(/continuously evolving/i)
+      screen.getByText(/Built with curiosity and code/i)
     ).toBeInTheDocument();
   });
 });

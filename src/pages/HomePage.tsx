@@ -11,6 +11,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import RoleKeywords from "../components/editorial/RoleKeywords";
+import PortraitFrame from "../components/editorial/PortraitFrame";
 import Prose from "../components/editorial/Prose";
 import UpdatedMeta from "../components/editorial/UpdatedMeta";
 import RoleSelector from "../components/site/RoleSelector";
@@ -48,7 +49,7 @@ export default function HomePage() {
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
           <div>
             <p className="font-mono text-xs tracking-wide text-ink-faint">
-              GTM Engineer · Revenue Systems · Agentic AI
+              GTM · Revenue Systems · Agentic AI
             </p>
             <h1 className="mt-3 font-display text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink">
               {person.name}
@@ -120,20 +121,16 @@ export default function HomePage() {
             </div>
           </div>
           {person.portrait && (
-            <figure className="order-first w-28 sm:w-36 lg:order-none lg:w-full lg:pt-2">
-              <img
-                src={person.portrait}
-                alt={person.name}
-                width={448}
-                height={560}
-                className="aspect-[4/5] w-full object-cover object-top"
-                loading="eager"
-                decoding="async"
-              />
-              <figcaption className="mt-2 font-mono text-xs text-ink-faint">
-                {person.location}
-              </figcaption>
-            </figure>
+            <PortraitFrame
+              src={person.portrait}
+              alt={person.name}
+              width={448}
+              height={560}
+              loading="eager"
+              caption={person.location}
+              className="order-first w-28 sm:w-36 lg:order-none lg:w-full lg:pt-2"
+              imgClassName="aspect-[4/5] w-full object-cover object-top"
+            />
           )}
         </div>
       </section>

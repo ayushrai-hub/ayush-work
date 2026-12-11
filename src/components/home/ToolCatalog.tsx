@@ -34,8 +34,8 @@ export default function ToolCatalog() {
           Modern GTM and engineering tools
         </h2>
         <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">
-          Grouped by job. Logos are the vendors&apos; public marks. Status says whether the tool
-          appears in public code, was used in practice, or is still under study.
+          Grouped by job. Logos are the vendors&apos; public marks. Where a tool ships in public
+          code or is used in practice, that status is marked; tools still under study carry no badge.
         </p>
       </div>
 
@@ -69,9 +69,11 @@ export default function ToolCatalog() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-2">
                       <p className="font-medium text-ink">{item.name}</p>
-                      <span className="font-mono text-[0.65rem] text-ink-faint">
-                        {STATUS_LABEL[item.status]}
-                      </span>
+                      {item.status !== "explored" && (
+                        <span className="font-mono text-[0.65rem] text-ink-faint">
+                          {STATUS_LABEL[item.status]}
+                        </span>
+                      )}
                     </div>
                     <p className="mt-1 text-sm leading-relaxed text-ink-muted">{item.note}</p>
                   </div>

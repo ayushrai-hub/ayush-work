@@ -14,6 +14,12 @@ import PageHeader from "../components/editorial/PageHeader";
 import MediaFigure from "../components/editorial/MediaFigure";
 import MediaGallery from "../components/editorial/MediaGallery";
 import VideoEmbed from "../components/editorial/VideoEmbed";
+import {
+  FlowBoard,
+  LogoRow,
+  MotionReveal,
+  VisualSlot,
+} from "../components/visual";
 import { getRecordVisuals } from "../content";
 
 /** Color tokens to show. `className` is the Tailwind background (plus a border for pale tokens). */
@@ -121,6 +127,79 @@ export default function DesignSystemPage() {
               />
             </div>
           )}
+        </section>
+
+        <section className="mt-16">
+          <h2 className="font-display text-xl text-ink font-semibold mb-4">
+            Visual composition
+          </h2>
+          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+            Reusable primitives under <code className="font-mono text-xs">src/components/visual/</code>:
+            image slots, logo rows, workflow boards with arrows, and light motion wrappers.
+          </p>
+          <MotionReveal>
+            <div className="grid gap-6 lg:grid-cols-2">
+              <VisualSlot
+                slot="specimen-diagram"
+                placeholderTitle="Diagram or GIF"
+                placeholderHint="Pass src to drop in a workflow screenshot, animation, or illustration."
+                caption="VisualSlot — empty until an asset is ready"
+              />
+              <VisualSlot
+                src="/ayush-portrait.jpg"
+                alt="Specimen filled visual slot using the public portrait"
+                aspectClassName="aspect-[4/5] max-w-xs"
+                caption="VisualSlot — filled example (portrait unchanged)"
+              />
+            </div>
+          </MotionReveal>
+          <div className="mt-8">
+            <h3 className="mb-3 font-display text-lg text-ink">Logo row</h3>
+            <LogoRow
+              label="Specimen logos"
+              items={[
+                { name: "Claude Code", domain: "anthropic.com" },
+                { name: "Cursor", domain: "cursor.com" },
+                { name: "treg", domain: "treg.to" },
+                { name: "OpenClaw", domain: "openclaw.ai" },
+                { name: "Hermes Agent", domain: "hermesagent.com" },
+                { name: "n8n", domain: "n8n.io" },
+              ]}
+            />
+          </div>
+          <div className="mt-10">
+            <h3 className="mb-3 font-display text-lg text-ink">Flow board</h3>
+            <FlowBoard
+              label="Specimen GTM loop"
+              steps={[
+                {
+                  id: "discover",
+                  number: "01",
+                  title: "Discover",
+                  body: "Accounts and roles from public sources.",
+                },
+                {
+                  id: "score",
+                  number: "02",
+                  title: "Score",
+                  body: "Deterministic rubric with provenance.",
+                },
+                {
+                  id: "approve",
+                  number: "03",
+                  title: "Approve",
+                  body: "A person before the write.",
+                  approvalAfter: true,
+                },
+                {
+                  id: "measure",
+                  number: "04",
+                  title: "Measure",
+                  body: "Loop results back into the rubric.",
+                },
+              ]}
+            />
+          </div>
         </section>
       </div>
     </>

@@ -1,104 +1,222 @@
 /**
- * Site-wide footer: one-line positioning, footer navigation, email, phone, location, and freshness dates.
+ * Editorial site footer: identity band, five-column navigation, agent surfaces, bottom strip.
  *
- * Stateless. The opening line is `person.footerLine`, a dedicated field rather than a cut of
- * `person.positioning`, so abbreviations or version numbers in the positioning cannot truncate it.
- * Navigation is FOOTER_LINKS followed by Developers, llms.txt, and Privacy. POW points at the
- * role index; llms.txt is a plain anchor because it is a static file, not a router route. The dates show
- * `siteMeta.siteUpdatedAt` and `now.lastUpdated`, formatted with formatUpdated.
+ * Columns are intentional groups (Work, Engineering, About, Connect, For AI Agents) rather than
+ * a flat link dump. External destinations open in a new tab with a small arrow mark. Freshness
+ * dates come from `siteMeta.siteUpdatedAt`. Phone stays public beside the accent email.
  *
  * Connects to:
  * - Rendered once by SiteLayout below <main>
- * - content: person, siteMeta, now, formatUpdated, and POW_PATH from src/content/powPages.ts
+ * - content: person, siteMeta, formatUpdated; POW_PATH from src/content/powPages.ts
+ * - Styles: `.site-footer*` in src/index.css
  */
 import { Link } from "react-router-dom";
-import { formatUpdated, now, person, siteMeta } from "../../content";
+import { formatUpdated, person, siteMeta } from "../../content";
 import { POW_PATH } from "../../content/powPages";
 
-/** Router links shown first in the footer nav; Developers, llms.txt, and Privacy are appended in JSX. */
-const FOOTER_LINKS = [
-  { to: "/gtm", label: "GTM" },
-  { to: "/who-is-ayush", label: "Who is Ayush" },
-  { to: "/work", label: "Work" },
-  { to: "/products", label: "Products" },
-  { to: "/explore-projects", label: "Projects" },
-  { to: "/gtm-revops", label: "GTM & RevOps" },
-  { to: "/ai-engineering", label: "AI engineering" },
-  { to: "/software-engineering", label: "Software" },
-  { to: "/experience", label: "Experience" },
-  { to: "/about", label: "About" },
-  { to: "/how-i-work", label: "How I work" },
-  { to: "/contact", label: "Contact" },
-  { to: "/resume", label: "Resume" },
-  { to: POW_PATH, label: "POW" },
+/** Internal or external footer destination. */
+type FooterLink =
+  | { label: string; to: string; external?: false }
+  | { label: string; href: string; external: true };
+
+/** One labeled column in the middle navigation band. */
+interface FooterColumn {
+  title: string;
+  links: readonly FooterLink[];
+}
+
+const FOOTER_STATEMENT =
+  "I build intelligent systems that connect business problems, data, software, and autonomous agents.";
+
+const FOOTER_ROLE_LINE =
+  "GTM Engineer · Revenue Systems · Agentic Automation";
+
+/** Navigation columns. Destinations match existing public routes and profiles. */
+const FOOTER_COLUMNS: readonly FooterColumn[] = [
+  {
+    title: "Work",
+    links: [
+      { label: "GTM", to: "/gtm" },
+      { label: "GTM & RevOps", to: "/gtm-revops" },
+      { label: "Products", to: "/products" },
+      { label: "Projects", to: "/projects" },
+      { label: "Explore Projects", to: "/explore-projects" },
+    ],
+  },
+  {
+    title: "Engineering",
+    links: [
+      { label: "AI Engineering", to: "/ai-engineering" },
+      { label: "Software", to: "/software-engineering" },
+      { label: "Experience", to: "/experience" },
+      { label: "Open Source", to: "/open-source" },
+      { label: "POW", to: POW_PATH },
+    ],
+  },
+  {
+    title: "About",
+    links: [
+      { label: "Who is Ayush?", to: "/who-is-ayush" },
+      { label: "How I Work", to: "/how-i-work" },
+      { label: "Principles", to: "/principles" },
+      { label: "Now", to: "/now" },
+      { label: "Timeline", to: "/timeline" },
+      { label: "Ideas", to: "/ideas" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      {
+        label: "LinkedIn",
+        href: person.primaryProfiles.linkedin,
+        external: true,
+      },
+      {
+        label: "GitHub",
+        href: person.primaryProfiles.github,
+        external: true,
+      },
+      { label: "Email", href: `mailto:${person.email}`, external: true },
+      { label: "Resume", to: "/resume" },
+      { label: "Contact", to: "/contact" },
+    ],
+  },
+  {
+    title: "For AI Agents",
+    links: [
+      { label: "Developers", to: "/developers" },
+      { label: "llms.txt", href: "/llms.txt", external: true },
+      { label: "Full Text", href: "/llms-full.txt", external: true },
+      {
+        label: "Source",
+        href: "https://github.com/ayushrai-hub/ayush-work",
+        external: true,
+      },
+      { label: "Pricing", to: "/pricing" },
+      { label: "Privacy", to: "/privacy" },
+    ],
+  },
 ] as const;
+
+const copyrightYear = siteMeta.siteUpdatedAt.slice(0, 4);
+
+/** Renders one footer link (router or absolute/mailto/static). */
+function FooterNavLink({ link }: { link: FooterLink }) {
+  if ("external" in link && link.external) {
+    const isHttp = link.href.startsWith("http");
+    return (
+      <a
+        href={link.href}
+        className="site-footer__link"
+        {...(isHttp
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
+      >
+        <span>{link.label}</span>
+        {isHttp && (
+          <span className="site-footer__ext" aria-hidden="true">
+            ↗
+          </span>
+        )}
+      </a>
+    );
+  }
+  return (
+    <Link to={link.to} className="site-footer__link">
+      {link.label}
+    </Link>
+  );
+}
 
 /** Footer rendered on every route. */
 export default function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-rule bg-paper">
-      <div className="site-shell py-12 md:py-16">
-        <p className="max-w-measure text-ink-muted leading-relaxed">{person.footerLine}</p>
-
-        <nav
-          className="mt-8 flex flex-wrap gap-x-5 gap-y-2"
-          aria-label="Footer"
-        >
-          {FOOTER_LINKS.map((link) => (
-            <Link key={link.to} to={link.to} className="link-underline text-sm">
-              {link.label}
-            </Link>
-          ))}
-          <Link to="/developers" className="link-underline text-sm">
-            Developers
-          </Link>
-          <Link to="/pricing" className="link-underline text-sm">
-            Pricing
-          </Link>
-          <a href="/llms.txt" className="link-underline text-sm">
-            llms.txt
-          </a>
-          <a href="/llms-full.txt" className="link-underline text-sm">
-            Full text
-          </a>
-          <a
-            href="https://github.com/ayushrai-hub/ayush-work"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline text-sm"
-          >
-            Source
-          </a>
-          <Link to="/privacy" className="link-underline text-sm">
-            Privacy
-          </Link>
-        </nav>
-
-        <div className="mt-8 meta-row gap-x-4">
-          <a href={`mailto:${person.email}`} className="link-accent">
-            {person.email}
-          </a>
-          <span aria-hidden="true">·</span>
-          <a href={`tel:${person.phone}`} className="link-accent">
-            {person.phoneDisplay}
-          </a>
-          <span aria-hidden="true">·</span>
-          <span>{person.location}</span>
+    <footer className="site-footer mt-auto border-t border-rule">
+      <div className="site-shell site-footer__inner">
+        <div className="site-footer__identity">
+          <p className="site-footer__name">{person.name}</p>
+          <p className="site-footer__role">{FOOTER_ROLE_LINE}</p>
+          <p className="site-footer__statement">{FOOTER_STATEMENT}</p>
+          <p className="site-footer__availability">
+            {person.location} · Open to relevant opportunities
+          </p>
+          <div className="site-footer__contact">
+            <a href={`mailto:${person.email}`} className="site-footer__email">
+              {person.email}
+            </a>
+            <span className="site-footer__dot" aria-hidden="true">
+              ·
+            </span>
+            <a href={`tel:${person.phone}`} className="site-footer__phone">
+              {person.phoneDisplay}
+            </a>
+          </div>
         </div>
 
-        <p className="mt-4 text-xs text-ink-faint">
-          <time dateTime={siteMeta.siteUpdatedAt}>
-            Site info updated {formatUpdated(siteMeta.siteUpdatedAt)}
-          </time>
-          <span aria-hidden="true"> · </span>
-          <time dateTime={now.lastUpdated}>
-            Now page {formatUpdated(now.lastUpdated)}
-          </time>
-        </p>
+        <div className="site-footer__rule" role="presentation" />
 
-        <p className="mt-8 text-sm text-ink-faint italic max-w-measure">
-          This site is continuously evolving, like the work it documents.
-        </p>
+        <nav className="site-footer__nav" aria-label="Footer">
+          {FOOTER_COLUMNS.map((column) => (
+            <div key={column.title} className="site-footer__col">
+              <p className="site-footer__col-label">{column.title}</p>
+              <ul className="site-footer__list">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <FooterNavLink link={link} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className="site-footer__rule" role="presentation" />
+
+        <div className="site-footer__bottom">
+          <div className="site-footer__meta">
+            <span>© {copyrightYear} {person.name}.</span>
+            <span className="site-footer__dot" aria-hidden="true">
+              ·
+            </span>
+            <time dateTime={siteMeta.siteUpdatedAt}>
+              Site info updated {formatUpdated(siteMeta.siteUpdatedAt)}
+            </time>
+            <span className="site-footer__dot" aria-hidden="true">
+              ·
+            </span>
+            <span>{person.location}</span>
+            <span className="site-footer__dot" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={person.primaryProfiles.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer__link site-footer__link--inline"
+            >
+              LinkedIn
+              <span className="site-footer__ext" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <span className="site-footer__dot" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={person.primaryProfiles.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer__link site-footer__link--inline"
+            >
+              GitHub
+              <span className="site-footer__ext" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </div>
+          <p className="site-footer__closing">Built with curiosity and code.</p>
+        </div>
       </div>
     </footer>
   );

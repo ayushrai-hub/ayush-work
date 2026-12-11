@@ -61,7 +61,7 @@ export interface LoomSlot {
 /** Homepage GTM framing and reusable lists. */
 export const homeGtm = {
   identity: {
-    roleLine: "GTM Engineer × Revenue Systems × Agentic AI",
+    roleLine: "GTM × Revenue Systems × Agentic AI",
     headline: "I build intelligent GTM systems.",
     dek:
       "Fragmented research, messy account data, and repetitive revenue work become systems a team can run, audit, and improve. Business context first. Deterministic scoring where consistency matters. Agents where reasoning helps. A person before any write that sticks.",
@@ -127,7 +127,17 @@ export const homeGtm = {
         "Personalization and reporting agents",
         "Typed tools, MCP, and workflow runners",
       ],
-      tools: ["Claude Code", "Codex", "n8n", "MCP", "ORBIT"],
+      tools: [
+        "Claude Code",
+        "Codex",
+        "Hermes Agent",
+        "OpenClaw",
+        "JEV",
+        "treg",
+        "n8n",
+        "MCP",
+        "ORBIT",
+      ],
       outputs: ["plans", "drafts", "tool traces"],
       approvalGate: true,
     },
@@ -208,7 +218,12 @@ export const homeGtm = {
         { name: "Claude Code", domain: "anthropic.com", status: "used", note: "Day-to-day agentic coding." },
         { name: "Codex", domain: "openai.com", status: "used", note: "Coding agents and reviews." },
         { name: "Cursor", domain: "cursor.com", status: "used", note: "Primary editor for this site and products." },
-        { name: "Grok", domain: "x.ai", status: "explored", note: "Research and drafting." },
+        { name: "Hermes Agent", domain: "hermesagent.com", status: "explored", note: "Nous Research personal agent: CLI, plugins, and MCP." },
+        { name: "OpenClaw", domain: "openclaw.ai", status: "explored", note: "Agent gateway with MCP servers, tool policy, and plugins." },
+        { name: "JEV", domain: "github.com", status: "explored", note: "JEV Labs agent and MCP routers for task and tool selection." },
+        { name: "treg", domain: "treg.to", status: "explored", note: "MCP tool catalog: enrichment, signals, and APIs for agents." },
+        { name: "Grok Bot", domain: "x.ai", status: "explored", note: "Research and drafting via Grok." },
+        { name: "Instinct", domain: "instinct.com", status: "explored", note: "Personal assistant for research, briefs, and handoff to coding agents." },
         { name: "MCP", domain: "modelcontextprotocol.io", status: "shipped", note: "Read-only portfolio and docs MCP on this site." },
       ],
     },
@@ -282,6 +297,7 @@ export const homeGtm = {
       title: "Agentic AI and software",
       items: [
         "Tool calling and MCP",
+        "Hermes Agent, OpenClaw, JEV, and treg",
         "Prompt engineering",
         "Workflow orchestration",
         "Python, SQL, TypeScript",
@@ -323,6 +339,7 @@ export const homeGtm = {
       id: "intro",
       title: "Who is Ayush",
       description: "A short introduction to the work and how I approach revenue systems.",
+      url: "https://www.loom.com/share/4329664a8595402a84919ec83af9dea5",
     },
     {
       id: "architecture",
@@ -338,6 +355,7 @@ export const homeGtm = {
       id: "gtm-strato",
       title: "GTM-Strato walkthrough",
       description: "Website facts, fit score, and outbound filters.",
+      url: "https://www.loom.com/share/285ed7d8d59f4e27af8e116131dad4d5?t=101",
     },
     {
       id: "agents",
@@ -369,8 +387,8 @@ export const homeGtm = {
       {
         heading: "Where I started",
         body: [
-          "I came up through software development and AI engineering: reviewing model outputs against written criteria, taking coding and STEM tasks apart when a fluent answer was still wrong, and shipping the interfaces and APIs businesses actually run.",
-          "That evaluation discipline still shapes every GTM system I build. If a score cannot be explained, it does not ship.",
+          "I came up through software development and AI engineering, working across dataset development, model evaluation, and full-stack application engineering. I've built datasets, internal tools, AI-powered applications, dashboards, websites, and software products that solve real operational problems. I've also developed benchmarks to evaluate LLM capabilities, testing where models perform well, where they fail, and whether their outputs actually meet defined criteria.",
+          "My work has involved breaking down complex coding and STEM tasks, identifying errors in seemingly fluent model responses, evaluating outputs against written rubrics, and building the interfaces, APIs, and underlying systems that businesses rely on.",
         ],
       },
       {

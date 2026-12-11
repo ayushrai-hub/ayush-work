@@ -17,7 +17,7 @@ interface SEOMetadata {
 
 /** Default SEO values. The image is public/ayush-portrait.jpg, served from the site root. */
 export const defaultSEO: SEOMetadata = {
-  title: "Ayush Rai · GTM Engineer × Revenue Systems × Agentic AI",
+  title: "Ayush Rai · GTM × Revenue Systems × Agentic AI",
   description:
     "Ayush Rai (ayushrai.site): GTM engineer building intelligent revenue systems for research, qualification, enrichment, and human-gated outbound. Software and AI evaluation sit underneath the work.",
   keywords:

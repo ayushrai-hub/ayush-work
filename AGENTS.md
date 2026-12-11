@@ -4,7 +4,7 @@ This site is a personal digital home for Ayush Rai, a GTM engineer building inte
 
 Canonical origin: `https://www.ayushrai.site`. `https://ayushrai.site` redirects there with HTTP 301. The old `ayush-me.netlify.app` host does not.
 
-Primary identity on the homepage: GTM Engineer × Revenue Systems × Agentic AI. Software development and AI evaluation support that identity. Protected role pages (`/gtm`, `/pow/*`, domain dossiers) stay separate and must not be collapsed into the homepage narrative.
+Primary identity on the homepage: GTM × Revenue Systems × Agentic AI. Software development and AI evaluation support that identity. Protected role pages (`/gtm`, `/pow/*`, domain dossiers) stay separate and must not be collapsed into the homepage narrative.
 
 ## When to use this site
 

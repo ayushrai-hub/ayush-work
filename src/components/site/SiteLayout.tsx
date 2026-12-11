@@ -6,8 +6,8 @@
  * field. When the URL has `?agent=1`, <main> renders AgentView (the route's Markdown twin)
  * instead of the matched page via <Outlet />. The page area sits inside an ErrorBoundary keyed on
  * the URL, so a page that throws (or a lazy chunk that fails to load) leaves the header and footer
- * in place, and navigating elsewhere recovers. The shell itself has no background, so the dotted
- * grid painted on `body` stays visible behind the page.
+ * in place, and navigating elsewhere recovers. Content bands use transparent `.site-shell` so the
+ * fixed dotted grid on `body::before` shows through every route, not only in the side margins.
  *
  * Connects to:
  * - Used as the parent layout route in App.tsx (AppRoutes), for both the browser app and the

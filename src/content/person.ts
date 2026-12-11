@@ -31,7 +31,7 @@ export const person: Person = {
   phoneDisplay: "+91 7440567944",
   whatsappUrl: "https://wa.me/917440567944",
   responseTime: "<24 hrs",
-  roleTitle: "GTM Engineer × Revenue Systems × Agentic AI",
+  roleTitle: "GTM × Revenue Systems × Agentic AI",
   tagline:
     "I build intelligent GTM systems for research, qualification, and outbound. The model proposes. The software decides what is allowed to stick.",
   positioning:

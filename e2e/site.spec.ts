@@ -15,7 +15,7 @@ test.describe("human site", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Ayush Rai" })).toBeVisible();
     await expect(page).toHaveTitle(
-      "Ayush Rai · GTM Engineer × Revenue Systems × Agentic AI",
+      "Ayush Rai · GTM × Revenue Systems × Agentic AI",
     );
     const description = await page
       .locator('meta[name="description"][data-rh="true"]')

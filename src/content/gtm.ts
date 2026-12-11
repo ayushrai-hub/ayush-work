@@ -937,6 +937,7 @@ export function gtmReadingProgress(): { read: number; total: number } {
 
 /** Loom share URL to its embed URL (`/share/` becomes `/embed/`); other URLs pass through. */
 export function loomEmbedUrl(url: string): string {
+  // Keep share query params (for example ?t=) so embeds can start at a stamped time.
   return url.replace("loom.com/share/", "loom.com/embed/");
 }
 

@@ -131,40 +131,44 @@ describe("flagship products", () => {
 
 /** Rendered homepage, catalog, detail, build-log, and case-study pages for the flagships. */
 describe("flagship product pages", () => {
-  it("prioritizes the three products on the homepage", () => {
+  it("features five GTM proofs on the homepage", () => {
     renderRoute("/", <HomePage />);
     const productSection = screen
-      .getByRole("heading", { name: /Things I build/ })
+      .getByRole("heading", { name: /GTM systems I have shipped/ })
       .closest("section");
     expect(productSection).not.toBeNull();
     const headings = within(productSection as HTMLElement).getAllByRole("heading", {
       level: 3,
     });
     expect(headings.map((heading) => heading.textContent)).toEqual([
-      "The Open Framework",
-      "AGENYRA",
-      "MedVoice",
+      "RevenueRoles",
+      "GTM-Strato (ICP Finder)",
+      "Revenue Intelligence Engine",
+      "AIworks Lead Qualification Pipeline",
+      "Relationship Intelligence Engine",
     ]);
-    expect(screen.getAllByText("Building").length).toBeGreaterThanOrEqual(3);
-    const medvoice = within(productSection as HTMLElement)
-      .getByRole("heading", { name: "MedVoice" })
+    expect(headings).toHaveLength(5);
+    const revenueRoles = within(productSection as HTMLElement)
+      .getByRole("heading", { name: "RevenueRoles" })
       .closest("li");
-    expect(medvoice).not.toBeNull();
-    expect(
-      within(medvoice as HTMLElement).queryByRole("link", { name: /live site/i }),
-    ).toBeNull();
-    const repo = within(medvoice as HTMLElement).getByRole("link", {
-      name: /source repository/i,
+    expect(revenueRoles).not.toBeNull();
+    const repo = within(revenueRoles as HTMLElement).getByRole("link", {
+      name: /^GitHub$/,
     });
     expect(repo).toHaveAttribute(
       "href",
-      "https://github.com/ayushrai-hub/MedVoiceERP",
+      "https://github.com/ayushrai-hub/RevenueRoles",
     );
     expect(repo).toHaveAttribute("target", "_blank");
     expect(repo).toHaveAttribute("rel", "noopener noreferrer");
     expect(
       within(productSection as HTMLElement).queryByRole("heading", {
         name: "AyushMushrooms",
+      }),
+    ).toBeNull();
+    expect(
+      within(productSection as HTMLElement).queryByRole("heading", {
+        name: "MedVoice",
       }),
     ).toBeNull();
   });
