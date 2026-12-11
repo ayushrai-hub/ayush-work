@@ -6,7 +6,7 @@
  * opener. The iframe mounts only while open so playback stops on close.
  *
  * Connects to:
- * - FeaturedProjectCard / FeaturedGtmProjects on the homepage
+ * - Prefer ProjectMediaModal for the homepage case-study strip (image + Loom).
  * - videoEmbedUrl from src/content (Loom share → embed)
  */
 import { useEffect, useId, useRef, type KeyboardEvent } from "react";

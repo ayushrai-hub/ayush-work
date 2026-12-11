@@ -336,8 +336,8 @@ export const homeGtm = {
       categoryLabel: "Product",
       loomId: "revenueroles",
       image: {
-        src: "/images/work/revenueroles-homepage.png",
-        alt: "RevenueRoles homepage listing technical revenue roles",
+        src: "/images/ssdd/job-table.webp",
+        alt: "RevenueRoles job intelligence table with relevance, score, role family, and work-mode columns",
       },
     },
     {

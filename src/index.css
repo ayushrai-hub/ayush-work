@@ -943,46 +943,58 @@
     }
   }
 
-  /* --- Featured GTM project gallery --- */
-
-  .featured-card {
-    transition:
-      border-color var(--dur-short) var(--ease-out),
-      box-shadow var(--dur-short) var(--ease-out),
-      transform var(--dur-short) var(--ease-out);
+  /*
+   * Featured GTM case studies (#gtm-projects only).
+   * Transparent rows on the dotted canvas — media frames get border + soft shadow,
+   * never a solid white slab behind the copy column.
+   */
+  .featured-case__media {
+    background: transparent;
+    box-shadow: 0 12px 28px -22px color-mix(in srgb, var(--ink) 28%, transparent);
   }
 
-  .featured-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
-    box-shadow: 0 14px 32px -24px color-mix(in srgb, var(--ink) 35%, transparent);
-    transform: translateY(-2px);
+  .featured-case__media--pending,
+  .featured-case__media--loom-only {
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
   }
 
-  .featured-card__image {
+  .featured-case__image {
     transition: transform var(--dur-long) var(--ease-out);
   }
 
-  .featured-card:hover .featured-card__image {
-    transform: scale(1.03);
+  .featured-case__media:hover .featured-case__image {
+    transform: scale(1.02);
   }
 
-  .featured-card__play-btn {
+  .featured-case__play-btn {
     transition:
       transform var(--dur-short) var(--ease-out),
       background-color var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out);
+      color var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out);
   }
 
-  .featured-card__play:hover .featured-card__play-btn,
-  .featured-card__play:focus-visible .featured-card__play-btn {
-    transform: scale(1.06);
+  .featured-case__play:hover .featured-case__play-btn,
+  .featured-case__play:focus-visible .featured-case__play-btn,
+  .featured-case__media--loom-only:hover .featured-case__play-btn {
+    transform: scale(1.05);
     background: var(--accent);
     color: var(--bg-elevated);
     border-color: var(--accent);
   }
 
-  .featured-card__placeholder {
-    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  @media (prefers-reduced-motion: reduce) {
+    .featured-case__image,
+    .featured-case__play-btn {
+      transition: none;
+    }
+
+    .featured-case__media:hover .featured-case__image,
+    .featured-case__play:hover .featured-case__play-btn,
+    .featured-case__play:focus-visible .featured-case__play-btn,
+    .featured-case__media--loom-only:hover .featured-case__play-btn {
+      transform: none;
+    }
   }
 
   /* --- Editorial footer --- */
