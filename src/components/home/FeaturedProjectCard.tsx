@@ -2,19 +2,20 @@
  * Horizontal case-study row for one featured GTM system on the homepage.
  *
  * Left: number, category, title, problem/build, stack, capabilities, links.
- * Right: 16:9 screenshot (or Loom-ready frame) on the dotted canvas — no solid
- * card fill. Screenshot opens an image lightbox; Loom opens a video modal.
+ * Right: MediaFrame 16:9 screenshot (or Loom-ready stage) on the dotted canvas.
+ * Screenshot opens MediaLightbox; Loom opens the same lightbox in video mode.
  * Animated Loom previews stay off until the visitor clicks Enhance preview.
  *
  * Connects to:
  * - FeaturedGtmProjects (#gtm-projects)
  * - FeaturedProjectCard type from src/content/homeGtm.ts
- * - ProjectMediaModal
+ * - MediaFrame, MediaLightbox
  */
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import type { FeaturedProjectCard as FeaturedProjectCardData } from "../../content";
-import ProjectMediaModal from "./ProjectMediaModal";
+import MediaFrame from "../editorial/MediaFrame";
+import MediaLightbox from "../editorial/MediaLightbox";
 
 /** Props for FeaturedProjectCard. */
 export interface FeaturedProjectCardProps {
@@ -134,7 +135,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
       </div>
 
       {mediaMode && (stillSrc || loomUrl) && (
-        <ProjectMediaModal
+        <MediaLightbox
           open
           onClose={closeMedia}
           title={
@@ -180,11 +181,7 @@ function CaseStudyMedia({
 
   if (!stillSrc && !loomUrl) {
     return (
-      <div
-        className="featured-case__media featured-case__media--pending aspect-video w-full border border-dashed border-rule"
-        role="img"
-        aria-label={project.image.alt}
-      >
+      <MediaFrame aspect="video" pending className="featured-case__media" aria-label={project.image.alt}>
         <div className="flex h-full flex-col justify-between p-5">
           <span className="font-mono text-[0.65rem] uppercase tracking-wide text-ink-faint">
             Media pending · {project.slug}
@@ -194,19 +191,19 @@ function CaseStudyMedia({
             Add screenshot under public/images/work/ and Loom URL in homeGtm.loomSlots
           </span>
         </div>
-      </div>
+      </MediaFrame>
     );
   }
 
   if (!stillSrc && loomUrl) {
     return (
-      <button
-        type="button"
-        className="featured-case__media featured-case__media--loom-only group relative aspect-video w-full border border-rule text-left"
-        onClick={onOpenVideo}
-        aria-label={`Watch walkthrough: ${project.loom?.title ?? project.title}`}
-      >
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6">
+      <MediaFrame aspect="video" interactive className="featured-case__media">
+        <button
+          type="button"
+          className="featured-case__media--loom-only group relative flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-left"
+          onClick={onOpenVideo}
+          aria-label={`Watch walkthrough: ${project.loom?.title ?? project.title}`}
+        >
           <span className="featured-case__play-btn flex h-14 w-14 items-center justify-center rounded-full border border-rule bg-paper/90 text-accent shadow-sm">
             <PlayIcon />
           </span>
@@ -216,67 +213,69 @@ function CaseStudyMedia({
           <span className="max-w-[16rem] text-center text-sm text-ink-muted">
             {project.image.alt}
           </span>
-        </div>
-      </button>
+        </button>
+      </MediaFrame>
     );
   }
 
   return (
-    <div className="featured-case__media group relative aspect-video w-full overflow-hidden border border-rule">
-      <button
-        type="button"
-        className="absolute inset-0 z-0 block h-full w-full cursor-zoom-in"
-        onClick={onOpenImage}
-        aria-label={`View screenshot: ${project.title}`}
-      >
-        <img
-          src={displaySrc}
-          alt={project.image.alt}
-          width={1280}
-          height={720}
-          loading="lazy"
-          decoding="async"
-          className="featured-case__image h-full w-full object-cover object-top"
-        />
-      </button>
+    <MediaFrame aspect="video" interactive className="featured-case__media">
+      <div className="group relative h-full w-full">
+        <button
+          type="button"
+          className="absolute inset-0 z-0 block h-full w-full cursor-zoom-in"
+          onClick={onOpenImage}
+          aria-label={`View screenshot: ${project.title}`}
+        >
+          <img
+            src={displaySrc}
+            alt={project.image.alt}
+            width={1280}
+            height={720}
+            loading="lazy"
+            decoding="async"
+            className="media-frame__image featured-case__image h-full w-full object-cover object-top"
+          />
+        </button>
 
-      <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
-        {canEnhance ? (
-          <button
-            type="button"
-            className="featured-case__action"
-            aria-pressed={enhanced}
-            onClick={(e) => {
-              e.stopPropagation();
-              setEnhanced((value) => !value);
-            }}
-          >
-            {enhanced ? "Static preview" : "Enhance preview"}
-          </button>
-        ) : (
-          <span />
-        )}
+        <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
+          {canEnhance ? (
+            <button
+              type="button"
+              className="featured-case__action"
+              aria-pressed={enhanced}
+              onClick={(e) => {
+                e.stopPropagation();
+                setEnhanced((value) => !value);
+              }}
+            >
+              {enhanced ? "Static preview" : "Enhance preview"}
+            </button>
+          ) : (
+            <span />
+          )}
 
-        {loomUrl && (
-          <button
-            type="button"
-            className="featured-case__play flex items-center gap-2 border border-rule bg-paper/95 px-3 py-2 shadow-sm transition-colors hover:border-accent"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenVideo();
-            }}
-            aria-label={`Watch walkthrough: ${project.loom?.title ?? project.title}`}
-          >
-            <span className="featured-case__play-btn flex h-8 w-8 items-center justify-center rounded-full border border-rule text-accent">
-              <PlayIcon />
-            </span>
-            <span className="font-mono text-[0.65rem] uppercase tracking-wide text-ink">
-              Watch walkthrough
-            </span>
-          </button>
-        )}
+          {loomUrl && (
+            <button
+              type="button"
+              className="featured-case__play flex items-center gap-2 border border-rule bg-paper/95 px-3 py-2 shadow-sm transition-colors hover:border-accent"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenVideo();
+              }}
+              aria-label={`Watch walkthrough: ${project.loom?.title ?? project.title}`}
+            >
+              <span className="featured-case__play-btn flex h-8 w-8 items-center justify-center rounded-full border border-rule text-accent">
+                <PlayIcon />
+              </span>
+              <span className="font-mono text-[0.65rem] uppercase tracking-wide text-ink">
+                Watch walkthrough
+              </span>
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+    </MediaFrame>
   );
 }
 

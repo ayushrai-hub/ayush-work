@@ -2,16 +2,18 @@
  * Showcase for the RevenueRoles GTM job intelligence table.
  *
  * The interactive table, filters, exports, and database live at revenueroles.in.
- * This component shows verified UI captures and deep links. It does not re-host
- * the private job dataset or invent a second backend in this portfolio repo.
+ * This component shows verified UI captures in MediaFrame (via MediaFigure) and
+ * deep links. It does not re-host the private job dataset.
  *
  * Connects to:
  * - homeGtm.jobIntel in src/content/homeGtm.ts
  * - public/images/ssdd/* captures
+ * - MediaFigure / MediaFrame
  * - HomePage section #job-intelligence
  */
 import { Link } from "react-router-dom";
 import { homeGtm } from "../../content";
+import MediaFigure from "../editorial/MediaFigure";
 
 /** RevenueRoles job-table showcase with live product links. */
 export default function JobIntelShowcase() {
@@ -60,18 +62,15 @@ export default function JobIntelShowcase() {
 
         <div className="space-y-4">
           {screenshots.map((shot) => (
-            <figure
+            <MediaFigure
               key={shot.src}
-              className="overflow-hidden border border-rule bg-paper-elevated shadow-sm"
-            >
-              <img
-                src={shot.src}
-                alt={shot.alt}
-                className="h-auto w-full"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+              src={shot.src}
+              alt={shot.alt}
+              badge="Live capture"
+              aspectClassName="aspect-[16/10]"
+              width={1280}
+              height={800}
+            />
           ))}
         </div>
       </div>

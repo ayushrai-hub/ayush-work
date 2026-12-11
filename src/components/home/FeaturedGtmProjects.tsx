@@ -7,7 +7,7 @@
  *
  * Connects to:
  * - homeFeaturedProofs in src/content/homeGtm.ts
- * - FeaturedProjectCard, ProjectMediaModal
+ * - FeaturedProjectCard, MediaFrame / MediaLightbox
  * - HomePage section #gtm-projects
  * - /explore-projects archive link
  */

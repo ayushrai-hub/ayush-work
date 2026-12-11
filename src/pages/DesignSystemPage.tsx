@@ -115,7 +115,7 @@ export default function DesignSystemPage() {
             <VideoEmbed
               title="Loom / YouTube embed specimen"
               slot="specimen-video-slot"
-              caption="VideoEmbed converts Loom or YouTube share links to privacy-enhanced iframe embeds, or renders a replacement slot."
+              caption="VideoEmbed frames Loom or YouTube share links with MediaFrame, opens MediaLightbox on play, or renders a replacement slot."
             />
           </div>
           {getRecordVisuals("revenueroles") && (

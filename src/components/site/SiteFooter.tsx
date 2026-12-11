@@ -1,9 +1,9 @@
 /**
- * Editorial site footer: identity band, five-column navigation, agent surfaces, bottom strip.
+ * Editorial site footer: five-column navigation, agent surfaces, bottom strip.
  *
  * Columns are intentional groups (Work, Engineering, About, Connect, For AI Agents) rather than
  * a flat link dump. External destinations open in a new tab with a small arrow mark. Freshness
- * dates come from `siteMeta.siteUpdatedAt`. Phone stays public beside the accent email.
+ * dates come from `siteMeta.siteUpdatedAt`.
  *
  * Connects to:
  * - Rendered once by SiteLayout below <main>
@@ -24,12 +24,6 @@ interface FooterColumn {
   title: string;
   links: readonly FooterLink[];
 }
-
-const FOOTER_STATEMENT =
-  "Building intelligent systems for revenue, automation and business operations.";
-
-const FOOTER_ROLE_LINE =
-  "GTM Engineer · Revenue Systems · Agentic Automation";
 
 /** Navigation columns. Destinations match existing public routes and profiles. */
 const FOOTER_COLUMNS: readonly FooterColumn[] = [
@@ -135,29 +129,6 @@ export default function SiteFooter() {
     <footer className="site-footer mt-auto">
       <div className="site-footer__wash" aria-hidden="true" />
       <div className="site-shell site-footer__inner">
-        <div className="site-footer__identity">
-          <div className="site-footer__mark" aria-hidden="true" />
-          <p className="site-footer__name">{person.name}</p>
-          <p className="site-footer__role">{FOOTER_ROLE_LINE}</p>
-          <p className="site-footer__statement">{FOOTER_STATEMENT}</p>
-          <p className="site-footer__availability">
-            {person.location} · Open to relevant opportunities
-          </p>
-          <div className="site-footer__contact">
-            <a href={`mailto:${person.email}`} className="site-footer__email">
-              {person.email}
-            </a>
-            <span className="site-footer__dot" aria-hidden="true">
-              ·
-            </span>
-            <a href={`tel:${person.phone}`} className="site-footer__phone">
-              {person.phoneDisplay}
-            </a>
-          </div>
-        </div>
-
-        <div className="site-footer__rule" role="presentation" />
-
         <nav className="site-footer__nav" aria-label="Footer">
           {FOOTER_COLUMNS.map((column) => (
             <div key={column.title} className="site-footer__col">

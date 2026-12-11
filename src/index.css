@@ -391,12 +391,70 @@
     border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
   }
 
+  /*
+   * Shared premium media shell (screenshots + Loom). Used by MediaFrame,
+   * MediaFigure, VideoEmbed, featured case studies, and job-intel captures.
+   */
   .media-frame {
-    transition: border-color var(--dur-short) var(--ease-out);
+    --media-frame-mat: 0.35rem;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: var(--media-frame-mat);
+    border-radius: 0.25rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--rule));
+    background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, #fff 40%, transparent) inset,
+      0 14px 30px -22px color-mix(in srgb, var(--ink) 30%, transparent);
+    transition:
+      border-color var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out),
+      transform var(--dur-short) var(--ease-out);
   }
 
-  .media-frame:hover {
-    border-color: var(--ink-faint);
+  .media-frame__stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.15rem;
+    background: color-mix(in srgb, var(--bg) 70%, var(--ink) 4%);
+  }
+
+  .media-frame--pending {
+    border-style: dashed;
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    box-shadow: none;
+  }
+
+  .media-frame--interactive:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
+    box-shadow:
+      0 1px 0 color-mix(in srgb, #fff 45%, transparent) inset,
+      0 16px 34px -20px color-mix(in srgb, var(--ink) 34%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .media-frame--interactive:hover .media-frame__image {
+    transform: scale(1.015);
+  }
+
+  .media-frame__image {
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media-frame,
+    .media-frame__image {
+      transition: none;
+    }
+
+    .media-frame--interactive:hover {
+      transform: none;
+    }
+
+    .media-frame--interactive:hover .media-frame__image {
+      transform: none;
+    }
   }
 
   /*
@@ -489,20 +547,7 @@
 
   /* --- Visual composition primitives (slots, logos, flows) --- */
 
-  .visual-slot__frame {
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    background: color-mix(in srgb, var(--ink) 3%, var(--bg));
-  }
-
-  .visual-slot__empty {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border: 1px dashed color-mix(in srgb, var(--rule) 80%, var(--accent));
-    background: color-mix(in srgb, var(--accent) 4%, transparent);
-    padding: 1.25rem 1.5rem;
-  }
+  /* VisualSlot chrome is provided by MediaFrame (.media-frame*). */
 
   .flow-board {
     display: flex;
@@ -998,22 +1043,14 @@
       0 8px 18px -14px color-mix(in srgb, var(--featured-case-accent) 45%, transparent);
   }
 
-  .featured-case__media {
-    background: transparent;
-    box-shadow: 0 12px 28px -22px color-mix(in srgb, var(--ink) 28%, transparent);
-  }
-
-  .featured-case__media--pending,
+  /* Featured case media chrome lives on MediaFrame (.media-frame*). */
+  .featured-case__media.media-frame--pending .media-frame__stage,
   .featured-case__media--loom-only {
     background: color-mix(in srgb, var(--featured-case-accent) 8%, transparent);
   }
 
   .featured-case__image {
     transition: transform var(--dur-long) var(--ease-out);
-  }
-
-  .featured-case__media:hover .featured-case__image {
-    transform: scale(1.02);
   }
 
   .featured-case__play-btn {
@@ -1040,7 +1077,6 @@
       transition: none;
     }
 
-    .featured-case__media:hover .featured-case__image,
     .featured-case__play:hover .featured-case__play-btn,
     .featured-case__play:focus-visible .featured-case__play-btn,
     .featured-case__media--loom-only:hover .featured-case__play-btn {
@@ -1098,123 +1134,31 @@
   .site-footer__inner {
     position: relative;
     z-index: 1;
-    padding-top: 3.75rem;
-    padding-bottom: 2.75rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 
   @media (min-width: 768px) {
     .site-footer__inner {
-      padding-top: 4.75rem;
-      padding-bottom: 3.25rem;
+      padding-top: 3rem;
+      padding-bottom: 2.75rem;
     }
-  }
-
-  .site-footer__identity {
-    position: relative;
-    max-width: 40rem;
-    padding-left: 1rem;
-  }
-
-  .site-footer__mark {
-    position: absolute;
-    top: 0.35rem;
-    left: 0;
-    width: 2px;
-    height: 2.75rem;
-    background: var(--accent);
-    border-radius: 1px;
-  }
-
-  .site-footer__name {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 1.85rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: var(--ink);
-  }
-
-  @media (min-width: 768px) {
-    .site-footer__name {
-      font-size: 2.15rem;
-    }
-  }
-
-  .site-footer__role {
-    margin-top: 0.7rem;
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.03em;
-    color: var(--ink-faint);
-  }
-
-  .site-footer__statement {
-    margin-top: 1.2rem;
-    max-width: 34rem;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--ink-muted);
-  }
-
-  .site-footer__availability {
-    margin-top: 0.9rem;
-    font-size: 0.8125rem;
-    color: var(--ink-faint);
-  }
-
-  .site-footer__contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.65rem;
-    margin-top: 1.35rem;
-  }
-
-  .site-footer__email {
-    color: var(--accent);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    transition:
-      border-color var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out);
-  }
-
-  .site-footer__email:hover {
-    border-bottom-color: var(--accent);
-  }
-
-  .site-footer__phone {
-    font-size: 0.875rem;
-    color: var(--ink-muted);
-    text-decoration: none;
-    transition: color var(--dur-short) var(--ease-out);
-  }
-
-  .site-footer__phone:hover {
-    color: var(--ink);
   }
 
   .site-footer__rule {
-    margin: 2.35rem 0;
     border: 0;
     border-top: 1px solid color-mix(in srgb, var(--rule) 85%, var(--accent) 8%);
   }
 
   .site-footer__rule--bottom {
-    margin-top: 2.5rem;
-    margin-bottom: 1.5rem;
+    margin-top: 2.25rem;
+    margin-bottom: 1.35rem;
   }
 
   @media (min-width: 768px) {
-    .site-footer__rule {
-      margin: 2.85rem 0;
-    }
-
     .site-footer__rule--bottom {
-      margin-top: 3rem;
-      margin-bottom: 1.65rem;
+      margin-top: 2.75rem;
+      margin-bottom: 1.5rem;
     }
   }
 

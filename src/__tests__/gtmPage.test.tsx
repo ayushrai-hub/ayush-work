@@ -85,14 +85,20 @@ describe("GTM portfolio", () => {
     }
   }, 15000);
 
-  it("embeds the Loom or YouTube video once a URL is set", async () => {
+  it("opens a framed Loom embed in a modal once a walkthrough URL is set", async () => {
     gtmPortfolio.walkthrough.loomUrl = "https://www.loom.com/share/abc123";
     await renderGtm();
+    expect(screen.queryByText(/Loom walkthrough coming soon/)).toBeNull();
+    expect(document.querySelector("iframe")).toBeNull();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Watch walkthrough: GTM engineering walkthrough on Loom",
+      }),
+    );
     expect(screen.getByTitle("GTM engineering walkthrough on Loom")).toHaveAttribute(
       "src",
       "https://www.loom.com/embed/abc123",
     );
-    expect(screen.queryByText(/Loom walkthrough coming soon/)).toBeNull();
     expect(loomEmbedUrl("https://example.com/video")).toBe("https://example.com/video");
     expect(videoEmbedUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ")).toBe(
       "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",

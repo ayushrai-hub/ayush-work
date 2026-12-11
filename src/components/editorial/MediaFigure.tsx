@@ -1,15 +1,18 @@
 /**
- * Reusable media figure: displays an image or an SVG architectural diagram when `src` is present,
- * and renders an accessible replacement slot when `src` is not yet provided.
+ * Reusable media figure: displays an image when `src` is present, and an
+ * accessible replacement slot when `src` is not yet provided.
  *
- * Keeps image dimensions, captions, source attributions, and replacement slots consistent across
- * products, GTM systems, case studies, and domain pages. Never renders decorative empty boxes;
- * a missing image states the slot ID and what artifact belongs there.
+ * Wraps every capture in MediaFrame so products, GTM systems, case studies, and
+ * domain pages share one premium mat. Clicking a real image opens MediaLightbox.
  *
  * Connects to:
- * - Used by GtmPage, ProductDetailPage, WorkDetailPage, and MediaGallery.
- * - No external dependencies.
+ * - Used by GtmPage, ProductDetailPage, WorkDetailPage, MediaGallery, DesignSystem,
+ *   JobIntelShowcase.
+ * - MediaFrame, MediaLightbox
  */
+import { useCallback, useState } from "react";
+import MediaFrame, { type MediaFrameAspect } from "./MediaFrame";
+import MediaLightbox from "./MediaLightbox";
 
 /** Props for MediaFigure. */
 export interface MediaFigureProps {
@@ -33,6 +36,13 @@ export interface MediaFigureProps {
   loading?: "lazy" | "eager";
 }
 
+/** Map common aspect utilities onto MediaFrame presets. */
+function resolveAspect(aspectClassName: string): MediaFrameAspect {
+  if (aspectClassName.includes("16/9") || aspectClassName.includes("video")) return "video";
+  if (aspectClassName.includes("16/10")) return "wide";
+  return "wide";
+}
+
 /** Framed figure with optional provenance badge and a clean replacement slot fallback. */
 export default function MediaFigure({
   src,
@@ -45,49 +55,68 @@ export default function MediaFigure({
   aspectClassName = "aspect-[16/10]",
   loading = "lazy",
 }: MediaFigureProps) {
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  const aspect = resolveAspect(aspectClassName);
+
   return (
-    <figure className="border border-rule bg-paper-elevated">
+    <figure>
       {src ? (
-        <div className={`${aspectClassName} w-full overflow-hidden bg-paper`}>
-          <img
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            loading={loading}
-            decoding="async"
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
+        <MediaFrame aspect={aspect} interactive>
+          <button
+            type="button"
+            className="block h-full w-full cursor-zoom-in"
+            onClick={() => setOpen(true)}
+            aria-label={`View larger: ${alt}`}
+          >
+            <img
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              loading={loading}
+              decoding="async"
+              className="media-frame__image h-full w-full object-contain object-top"
+            />
+          </button>
+        </MediaFrame>
       ) : (
-        <div
-          className={`${aspectClassName} flex flex-col justify-between border-b border-dashed border-rule bg-paper p-5`}
-          role="img"
-          aria-label={alt}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs text-ink-faint">
-              {slot ? `Image slot · ${slot}` : "Image slot"}
-            </span>
-            {badge && (
-              <span className="border border-rule px-2 py-0.5 font-mono text-xs text-ink-muted">
-                {badge}
+        <MediaFrame aspect={aspect} pending>
+          <div className="flex h-full min-h-[10rem] flex-col justify-between p-5" role="img" aria-label={alt}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-xs text-ink-faint">
+                {slot ? `Image slot · ${slot}` : "Image slot"}
               </span>
-            )}
+              {badge && (
+                <span className="border border-rule px-2 py-0.5 font-mono text-xs text-ink-muted">
+                  {badge}
+                </span>
+              )}
+            </div>
+            <p className="max-w-md text-sm text-ink-muted">{alt}</p>
+            <p className="font-mono text-xs text-ink-faint">
+              Drop replacement asset into public/images/work/ and set src
+            </p>
           </div>
-          <p className="max-w-md text-sm text-ink-muted">{alt}</p>
-          <p className="font-mono text-xs text-ink-faint">
-            Drop replacement asset into public/images/work/ and set src
-          </p>
-        </div>
+        </MediaFrame>
       )}
       {(caption || badge) && (
-        <figcaption className="flex flex-wrap items-baseline justify-between gap-3 border-t border-rule px-4 py-2.5 text-xs text-ink-muted">
+        <figcaption className="mt-2.5 flex flex-wrap items-baseline justify-between gap-3 px-0.5 text-xs text-ink-muted">
           <span>{caption ?? alt}</span>
           {badge && src && (
             <span className="shrink-0 font-mono text-[11px] text-ink-faint">{badge}</span>
           )}
         </figcaption>
+      )}
+      {src && (
+        <MediaLightbox
+          open={open}
+          onClose={close}
+          title={caption ?? alt}
+          mode="image"
+          imageSrc={src}
+          imageAlt={alt}
+        />
       )}
     </figure>
   );

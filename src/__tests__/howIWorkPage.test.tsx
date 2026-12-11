@@ -66,9 +66,15 @@ describe("How I work page", () => {
     expect(document.querySelector("iframe")).toBeNull();
   }, 15000);
 
-  it("embeds YouTube, YouTube Shorts, and Vimeo URLs when configured", async () => {
+  it("opens a framed YouTube embed in a modal when a walkthrough URL is configured", async () => {
     howIWork.liveWorkVideos[0].url = "https://www.youtube.com/watch?v=abc123XYZ";
     await renderHowIWork();
+    expect(document.querySelector("iframe")).toBeNull();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: `Watch walkthrough: ${howIWork.liveWorkVideos[0].title}`,
+      }),
+    );
     expect(screen.getByTitle(howIWork.liveWorkVideos[0].title)).toHaveAttribute(
       "src",
       "https://www.youtube-nocookie.com/embed/abc123XYZ",
