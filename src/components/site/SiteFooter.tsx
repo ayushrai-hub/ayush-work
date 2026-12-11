@@ -17,9 +17,11 @@ import { POW_PATH } from "../../content/powPages";
 
 /** Router links shown first in the footer nav; Developers, llms.txt, and Privacy are appended in JSX. */
 const FOOTER_LINKS = [
-  { to: "/work", label: "Work" },
   { to: "/gtm", label: "GTM" },
+  { to: "/who-is-ayush", label: "Who is Ayush" },
+  { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },
+  { to: "/explore-projects", label: "Projects" },
   { to: "/gtm-revops", label: "GTM & RevOps" },
   { to: "/ai-engineering", label: "AI engineering" },
   { to: "/software-engineering", label: "Software" },

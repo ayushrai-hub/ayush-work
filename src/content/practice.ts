@@ -11,22 +11,22 @@
 export const practice = {
   pillars: [
     {
-      title: "AI agents",
+      title: "GTM engineering",
+      summary:
+        "Account scoring, lead qualification, job intelligence, and approval-gated research for revenue teams.",
+      href: "/gtm",
+    },
+    {
+      title: "Agentic AI",
       summary:
         "Typed tools, a written plan, and a stop before a write. ORBIT runs that loop on fictional data, with no model call.",
       href: "/pow/agentic-ai",
     },
     {
-      title: "Autonomous systems",
+      title: "Revenue systems",
       summary:
-        "Research, scoring, and enrichment that can run on a schedule, then wait for a person before anything is sent or exported.",
-      href: "/gtm",
-    },
-    {
-      title: "GTM and product",
-      summary:
-        "Account scoring, lead qualification, and the products a revenue team can open: RevenueRoles, GTM-Strato, and the Revenue Intelligence Engine.",
-      href: "/products",
+        "RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine.",
+      href: "/explore-projects",
     },
     {
       title: "Full-stack applications",

@@ -27,6 +27,8 @@ import SiteLayout from "./components/site/SiteLayout";
 import { initGA } from "./lib/analytics";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
+const WhoIsAyushPage = lazy(() => import("./pages/WhoIsAyushPage"));
+const ExploreProjectsPage = lazy(() => import("./pages/ExploreProjectsPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const WorkPage = lazy(() => import("./pages/WorkPage"));
 const WorkDetailPage = lazy(() => import("./pages/WorkDetailPage"));
@@ -92,6 +94,8 @@ export function AppRoutes() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
+            <Route path="who-is-ayush" element={<WhoIsAyushPage />} />
+            <Route path="explore-projects" element={<ExploreProjectsPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="work" element={<WorkPage />} />
             <Route path="work/:slug" element={<WorkDetailPage />} />

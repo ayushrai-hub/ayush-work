@@ -26,16 +26,18 @@ import { POW_PATH, powMenu } from "../../content/powPages";
 
 /** Links shown inline in the desktop header; also listed first in the mobile menu. */
 const PRIMARY_NAV = [
-  { to: "/work", label: "Work" },
   { to: "/gtm", label: "GTM" },
+  { to: "/who-is-ayush", label: "Who is Ayush" },
+  { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },
-  { to: "/research", label: "Research" },
-  { to: "/writing", label: "Writing" },
+  { to: "/explore-projects", label: "Projects" },
   { to: "/about", label: "About" },
 ] as const;
 
 /** Links in the desktop "More" dropdown; listed after the POW roles in the mobile menu. */
 const SECONDARY_NAV = [
+  { to: "/research", label: "Research" },
+  { to: "/writing", label: "Writing" },
   { to: "/gtm-revops", label: "GTM & RevOps" },
   { to: "/ai-engineering", label: "AI engineering" },
   { to: "/software-engineering", label: "Software" },

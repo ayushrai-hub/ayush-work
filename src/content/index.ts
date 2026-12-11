@@ -106,6 +106,19 @@ export {
   renderGtmBody,
 } from "./gtm";
 export {
+  homeGtm,
+  toolLogoUrl,
+  homeFeaturedProofs,
+  getLoomSlot,
+} from "./homeGtm";
+export type {
+  GtmWorkflowStage,
+  GtmToolItem,
+  GtmToolGroup,
+  GtmCapabilityGroup,
+  LoomSlot,
+} from "./homeGtm";
+export {
   powPages,
   powMenu,
   POW_PATH,

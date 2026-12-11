@@ -21,18 +21,19 @@
  */
 export const siteMeta = {
   /** Whole-site content pass */
-  siteUpdatedAt: "2026-11-23",
+  siteUpdatedAt: "2026-12-11",
   /**
    * Per-area dates. Only set when that slice of content last meaningfully changed.
    * Omit a key to fall back to siteUpdatedAt. Keys are free strings, so a key
    * no page passes to `pageUpdatedAt` is silently unused (`resume` currently is).
    */
   pages: {
-    home: "2026-11-23",
+    home: "2026-12-11",
     domains: "2026-11-22",
     "gtm-revops": "2026-11-22",
     now: "2026-11-22",
-    about: "2026-11-23",
+    about: "2026-12-11",
+    "who-is-ayush": "2026-12-11",
     "how-i-work": "2026-11-23",
     work: "2026-11-22",
     products: "2026-11-22",

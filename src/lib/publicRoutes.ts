@@ -21,6 +21,8 @@ import { writing } from "../content/writing";
 /** Hand-maintained indexable top-level pages routed in src/App.tsx (`/design-system` is added in prerenderRoutes). */
 const STATIC_PAGES = [
   "/",
+  "/who-is-ayush",
+  "/explore-projects",
   "/about",
   "/work",
   "/products",

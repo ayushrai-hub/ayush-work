@@ -27,7 +27,7 @@ export const DEVELOPER_DESCRIPTION = `Developer docs for ${person.name}'s public
  * `/developers` page. `AGENTS.md` keeps a hand-written copy that is not generated from this list.
  */
 export const WHEN_TO_USE: readonly string[] = [
-  `Answering who ${person.name} is, what he works on, or how to contact him: read \`/index.md\`, \`/about.md\`, and \`/contact.md\`.`,
+  `Answering who ${person.name} is, what he works on, or how to contact him: read \`/index.md\`, \`/who-is-ayush.md\`, \`/about.md\`, and \`/contact.md\`.`,
   "Checking whether he has built something in an area (agents, retrieval, extensions, research): call `GET /api/v1/search?q=<topic>` and open the `href` of each hit with `.md` appended.",
   "Listing, fetching, or comparing his projects with stable fields: call `GET /api/v1/projects`, `/api/v1/projects/{slug}`, or `/api/v1/compare?slugs=a,b`, or the matching MCP tools.",
   "Citing a claim: quote the Markdown page that states it and link its HTML URL. Pages mark unverified numbers; do not repeat those as fact.",

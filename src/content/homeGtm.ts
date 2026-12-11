@@ -1,0 +1,445 @@
+/**
+ * Homepage GTM identity: messaging, workflow stages, tool catalog, featured proofs,
+ * Loom video slots, and the Who is Ayush record.
+ *
+ * Facts stay tied to products.ts, projects.ts, and gtm.ts. This module only frames the
+ * homepage and /who-is-ayush. It does not invent customers, revenue, or production claims.
+ *
+ * Connects to:
+ * - src/pages/HomePage.tsx, WhoIsAyushPage.tsx, ExploreProjectsPage.tsx
+ * - Markdown twins in src/lib/agent/markdown.ts
+ * - Components under src/components/home/
+ */
+import { getProductBySlug } from "./products";
+import { getProjectBySlug } from "./projects";
+
+/** One stage in the interactive GTM systems architecture. */
+export interface GtmWorkflowStage {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  activities: string[];
+  tools: string[];
+  outputs: string[];
+  /** When true, the UI marks a human approval gate after this stage. */
+  approvalGate?: boolean;
+}
+
+/** One tool in the categorized catalog. Logos resolve from a public domain favicon. */
+export interface GtmToolItem {
+  name: string;
+  domain: string;
+  /** Honest status relative to public work on this site. */
+  status: "shipped" | "used" | "explored";
+  note: string;
+}
+
+/** A named group in the tool catalog. */
+export interface GtmToolGroup {
+  id: string;
+  title: string;
+  description: string;
+  items: GtmToolItem[];
+}
+
+/** Capability group for the skills section. */
+export interface GtmCapabilityGroup {
+  title: string;
+  items: string[];
+}
+
+/** Loom (or other) video slot. Empty `url` renders the placeholder. */
+export interface LoomSlot {
+  id: string;
+  title: string;
+  description: string;
+  /** Loom share URL when recorded. Leave unset until the recording exists. */
+  url?: string;
+}
+
+/** Homepage GTM framing and reusable lists. */
+export const homeGtm = {
+  identity: {
+    roleLine: "GTM Engineer × Revenue Systems × Agentic AI",
+    headline: "I build intelligent GTM systems.",
+    dek:
+      "Fragmented research, messy account data, and repetitive revenue work become systems a team can run, audit, and improve. Business context first. Deterministic scoring where consistency matters. Agents where reasoning helps. A person before any write that sticks.",
+    supporting:
+      "Software and AI evaluation are the foundation. The work today sits at GTM strategy, revenue operations, data engineering, and agentic automation for outbound and qualification.",
+  },
+  workflow: [
+    {
+      id: "business",
+      number: "01",
+      title: "Understand the business",
+      summary:
+        "Product, buyers, and revenue goals before a single enrichment call.",
+      activities: [
+        "Product and business-model research",
+        "ICP and TAM framing",
+        "Market segments and competitors",
+        "Buying committee and pain points",
+      ],
+      tools: ["Company sites", "LinkedIn", "Crunchbase", "docs"],
+      outputs: ["ICP brief", "segment map", "hypothesis list"],
+    },
+    {
+      id: "discovery",
+      number: "02",
+      title: "Market discovery",
+      summary:
+        "Find accounts and roles from public sources and job signals.",
+      activities: [
+        "Company and role discovery",
+        "Hiring and intent signals",
+        "Community and product-launch scans",
+        "ATS and job-board ingestion",
+      ],
+      tools: ["Apollo", "Sales Navigator", "Greenhouse", "Product Hunt"],
+      outputs: ["account list", "role inventory", "signal feed"],
+    },
+    {
+      id: "intelligence",
+      number: "03",
+      title: "Research and intelligence",
+      summary:
+        "Qualify accounts, enrich contacts, score fit, and keep provenance.",
+      activities: [
+        "Account qualification",
+        "Waterfall enrichment",
+        "Email verification",
+        "Entity resolution and dedupe",
+        "Deterministic fit scoring",
+      ],
+      tools: ["Clay", "Claygent", "Apollo", "Python scoring"],
+      outputs: ["scored accounts", "verified contacts", "field provenance"],
+    },
+    {
+      id: "agents",
+      number: "04",
+      title: "Agentic orchestration",
+      summary:
+        "Specialized agents research, score, and draft. The controller decides what runs.",
+      activities: [
+        "Research and ICP agents",
+        "Enrichment and qualification agents",
+        "Personalization and reporting agents",
+        "Typed tools, MCP, and workflow runners",
+      ],
+      tools: ["Claude Code", "Codex", "n8n", "MCP", "ORBIT"],
+      outputs: ["plans", "drafts", "tool traces"],
+      approvalGate: true,
+    },
+    {
+      id: "execution",
+      number: "05",
+      title: "CRM and outbound",
+      summary:
+        "Approved records move into CRM, sequences, and multi-channel follow-up.",
+      activities: [
+        "CRM-ready export",
+        "Personalized cold email",
+        "LinkedIn outreach",
+        "Deliverability and sequencing",
+      ],
+      tools: ["HubSpot", "Smartlead", "Instantly", "CSV/API export"],
+      outputs: ["CRM rows", "sequences", "send logs"],
+      approvalGate: true,
+    },
+    {
+      id: "measure",
+      number: "06",
+      title: "Measure and loop",
+      summary:
+        "Delivery, replies, and meetings feed the next research pass.",
+      activities: [
+        "Delivery and bounce",
+        "Reply and positive response",
+        "Meetings and funnel stages",
+        "Score and ICP revision",
+      ],
+      tools: ["dashboards", "export logs", "rubrics"],
+      outputs: ["funnel view", "revised ICP", "next experiments"],
+    },
+  ] satisfies readonly GtmWorkflowStage[],
+  toolGroups: [
+    {
+      id: "intelligence",
+      title: "GTM intelligence and prospecting",
+      description: "Find accounts, contacts, and buying signals.",
+      items: [
+        { name: "Clay", domain: "clay.com", status: "explored", note: "Studying tables and Claygent for enrichment workflows." },
+        { name: "Claygent", domain: "clay.com", status: "explored", note: "Agent-style enrichment inside Clay." },
+        { name: "Apollo", domain: "apollo.io", status: "used", note: "Filters and lists; GTM-Strato writes Apollo-ready filters." },
+        { name: "Sales Navigator", domain: "linkedin.com", status: "used", note: "Filter export from GTM-Strato." },
+        { name: "11x", domain: "11x.ai", status: "explored", note: "Studying agentic outbound patterns." },
+        { name: "Overloop", domain: "overloop.com", status: "explored", note: "Multi-channel sequencing research." },
+        { name: "Common Room", domain: "commonroom.io", status: "explored", note: "Community signal patterns." },
+        { name: "6sense", domain: "6sense.com", status: "explored", note: "Intent and ABM reference." },
+        { name: "Unify", domain: "unifygtm.com", status: "explored", note: "GTM workflow product study." },
+      ],
+    },
+    {
+      id: "outbound",
+      title: "Outbound and engagement",
+      description: "Sequences, inboxes, and CRM surfaces.",
+      items: [
+        { name: "Smartlead", domain: "smartlead.ai", status: "explored", note: "Cold email infrastructure study." },
+        { name: "Instantly", domain: "instantly.ai", status: "explored", note: "Sequencer patterns and deliverability." },
+        { name: "HubSpot", domain: "hubspot.com", status: "explored", note: "CRM sync patterns; no live CRM writes from public demos." },
+      ],
+    },
+    {
+      id: "automation",
+      title: "Automation",
+      description: "Workflow runners between systems.",
+      items: [
+        { name: "n8n", domain: "n8n.io", status: "used", note: "Used for orchestration experiments; no public project yet." },
+        { name: "Make", domain: "make.com", status: "used", note: "Scenario automation." },
+        { name: "Zapier", domain: "zapier.com", status: "used", note: "Lightweight glue between tools." },
+      ],
+    },
+    {
+      id: "ai-dev",
+      title: "AI development environments",
+      description: "Where agents and code meet.",
+      items: [
+        { name: "Claude Code", domain: "anthropic.com", status: "used", note: "Day-to-day agentic coding." },
+        { name: "Codex", domain: "openai.com", status: "used", note: "Coding agents and reviews." },
+        { name: "Cursor", domain: "cursor.com", status: "used", note: "Primary editor for this site and products." },
+        { name: "Grok", domain: "x.ai", status: "explored", note: "Research and drafting." },
+        { name: "MCP", domain: "modelcontextprotocol.io", status: "shipped", note: "Read-only portfolio and docs MCP on this site." },
+      ],
+    },
+    {
+      id: "engineering",
+      title: "Engineering stack",
+      description: "What the public systems are built with.",
+      items: [
+        { name: "Python", domain: "python.org", status: "shipped", note: "Scoring engines, FastAPI workers, pytest suites." },
+        { name: "TypeScript", domain: "typescriptlang.org", status: "shipped", note: "This site, RevenueRoles, and product UIs." },
+        { name: "JavaScript", domain: "javascript.com", status: "shipped", note: "Client apps and extensions." },
+        { name: "FastAPI", domain: "fastapi.tiangolo.com", status: "shipped", note: "Classification and API workers." },
+        { name: "PostgreSQL", domain: "postgresql.org", status: "shipped", note: "Supabase Postgres with RLS." },
+        { name: "Supabase", domain: "supabase.com", status: "shipped", note: "Auth, Postgres, and pgvector where used." },
+        { name: "React", domain: "react.dev", status: "shipped", note: "Product and portfolio UIs." },
+        { name: "Next.js", domain: "nextjs.org", status: "shipped", note: "RevenueRoles web and API apps." },
+        { name: "Tailwind CSS", domain: "tailwindcss.com", status: "shipped", note: "Design system on this site." },
+        { name: "Docker", domain: "docker.com", status: "used", note: "Local and deploy packaging." },
+        { name: "GitHub", domain: "github.com", status: "shipped", note: "Source and CI." },
+        { name: "Vercel", domain: "vercel.com", status: "shipped", note: "Hosted product and site deploys." },
+      ],
+    },
+    {
+      id: "craft",
+      title: "Research and storytelling",
+      description: "Docs, demos, and design.",
+      items: [
+        { name: "Figma", domain: "figma.com", status: "used", note: "UI drafts and diagrams." },
+        { name: "Canva", domain: "canva.com", status: "used", note: "Light visual assets." },
+        { name: "Loom", domain: "loom.com", status: "used", note: "Walkthrough slots on this site." },
+        { name: "LinkedIn", domain: "linkedin.com", status: "used", note: "Research and outreach." },
+        { name: "X", domain: "x.com", status: "used", note: "Signal scanning and writing." },
+      ],
+    },
+  ] as const satisfies readonly GtmToolGroup[],
+  capabilities: [
+    {
+      title: "GTM research and strategy",
+      items: [
+        "ICP identification",
+        "TAM research",
+        "ABM and account segmentation",
+        "Buying signals and intent",
+        "Prospect research",
+        "Lead qualification and scoring",
+      ],
+    },
+    {
+      title: "Data and enrichment",
+      items: [
+        "Waterfall enrichment",
+        "Contact discovery",
+        "Entity resolution",
+        "ETL and classification",
+        "Web scraping with guards",
+        "Field-level provenance",
+      ],
+    },
+    {
+      title: "Outbound and RevOps",
+      items: [
+        "Cold email and LinkedIn outreach",
+        "Multi-channel campaigns",
+        "Sequencing and deliverability",
+        "CRM-ready export",
+        "Funnel analysis",
+        "Campaign optimization",
+      ],
+    },
+    {
+      title: "Agentic AI and software",
+      items: [
+        "Tool calling and MCP",
+        "Prompt engineering",
+        "Workflow orchestration",
+        "Python, SQL, TypeScript",
+        "FastAPI, React, Next.js",
+        "Docker, GitHub, Vercel, CI/CD",
+      ],
+    },
+  ] as const satisfies readonly GtmCapabilityGroup[],
+  /** Homepage project order. Max five. */
+  featuredSlugs: [
+    { slug: "revenueroles", kind: "product" as const },
+    { slug: "gtm-strato", kind: "project" as const },
+    { slug: "revenue-intelligence-engine", kind: "project" as const },
+    { slug: "aiworks-leads", kind: "project" as const },
+    { slug: "relationship-intelligence-engine", kind: "project" as const },
+  ],
+  jobIntel: {
+    title: "GTM job intelligence",
+    summary:
+      "RevenueRoles classifies technical revenue roles from public ATS sources. Search, priority and status filters, saved views, column controls, CSV/XLSX export, sorting, and pagination run on the live product.",
+    liveUrl: "https://revenueroles.in",
+    githubUrl: "https://github.com/ayushrai-hub/RevenueRoles",
+    productHref: "/products/revenueroles",
+    screenshots: [
+      {
+        src: "/images/ssdd/job-table.webp",
+        alt: "RevenueRoles job table with relevance, score, role family, and work-mode columns",
+      },
+      {
+        src: "/images/ssdd/job-detail.webp",
+        alt: "RevenueRoles job detail drawer with description and classification",
+      },
+    ],
+    note:
+      "The interactive table and database live at revenueroles.in. This site shows verified captures and links; it does not re-host the private dataset.",
+  },
+  loomSlots: [
+    {
+      id: "intro",
+      title: "Who is Ayush",
+      description: "A short introduction to the work and how I approach revenue systems.",
+    },
+    {
+      id: "architecture",
+      title: "GTM systems architecture",
+      description: "Walk through the discovery, scoring, approval, and measurement loop.",
+    },
+    {
+      id: "revenueroles",
+      title: "RevenueRoles walkthrough",
+      description: "From ATS ingest to classified listing.",
+    },
+    {
+      id: "gtm-strato",
+      title: "GTM-Strato walkthrough",
+      description: "Website facts, fit score, and outbound filters.",
+    },
+    {
+      id: "agents",
+      title: "Agentic automation",
+      description: "Typed tools, approval gates, and verification.",
+    },
+  ] as const satisfies readonly LoomSlot[],
+  agentFriendly: {
+    title: "Built for people. Readable by agents.",
+    command: "Read https://www.ayushrai.site/llms.txt",
+    links: [
+      { label: "llms.txt", href: "/llms.txt" },
+      { label: "Full text", href: "/llms-full.txt" },
+      { label: "Home Markdown", href: "/index.md" },
+      { label: "Sitemap", href: "/sitemap.xml" },
+      { label: "OpenAPI", href: "/openapi.json" },
+      { label: "Developers", href: "/developers" },
+    ],
+  },
+  who: {
+    path: "/who-is-ayush",
+    title: "Who is Ayush?",
+    summary:
+      "Engineer first. The path moved from software and AI evaluation into GTM systems, revenue data, and agentic automation.",
+    sections: [
+      {
+        heading: "Where I started",
+        body: [
+          "I came up through software development and AI engineering: reviewing model outputs against written criteria, taking coding and STEM tasks apart when a fluent answer was still wrong, and shipping the interfaces and APIs businesses actually run.",
+          "That evaluation discipline still shapes every GTM system I build. If a score cannot be explained, it does not ship.",
+        ],
+      },
+      {
+        heading: "What I work on now",
+        body: [
+          "GTM and revenue data: account scoring, lead qualification, job intelligence, and approval-gated research. The public systems are RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine.",
+          "AI engineering remains active through evaluation work and agent labs such as ORBIT, where a plan stops before a write and can show the row it changed.",
+        ],
+      },
+      {
+        heading: "How I approach a business problem",
+        body: [
+          "Understand the business first. Name the bottleneck. Define inputs and outputs. Find reliable sources. Prefer deterministic logic where consistency matters. Use agents where reasoning helps. Validate outputs. Put a person before CRM writes and campaign sends. Measure. Revise the rubric.",
+        ],
+      },
+    ],
+    links: [
+      { label: "Experience", href: "/experience" },
+      { label: "AI engineering", href: "/ai-engineering" },
+      { label: "Software", href: "/software-engineering" },
+      { label: "How I work", href: "/how-i-work" },
+      { label: "Open source", href: "/open-source" },
+      { label: "GTM engineering", href: "/gtm" },
+    ],
+  },
+} as const;
+
+/** Favicon URL for a tool domain (Google's public favicon service). */
+export function toolLogoUrl(domain: string, size = 64): string {
+  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=${size}`;
+}
+
+/** Featured homepage proofs resolved from products and projects. */
+export function homeFeaturedProofs() {
+  return homeGtm.featuredSlugs
+    .map((entry) => {
+      if (entry.kind === "product") {
+        const product = getProductBySlug(entry.slug);
+        if (!product) return null;
+        return {
+          slug: product.slug,
+          title: product.title,
+          summary: product.summary,
+          href: `/products/${product.slug}`,
+          githubUrl: product.githubUrl,
+          demoUrl: product.demoUrl,
+          kind: "product" as const,
+          loomId: entry.slug === "revenueroles" ? "revenueroles" : undefined,
+        };
+      }
+      const project = getProjectBySlug(entry.slug);
+      if (!project) return null;
+      return {
+        slug: project.slug,
+        title: project.title,
+        summary: project.summary,
+        href: `/work/${project.slug}`,
+        githubUrl: project.links?.github,
+        demoUrl: project.links?.demo,
+        kind: "project" as const,
+        loomId:
+          entry.slug === "gtm-strato"
+            ? "gtm-strato"
+            : entry.slug === "revenue-intelligence-engine"
+              ? "architecture"
+              : undefined,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+}
+
+/** Loom slot by id. */
+export function getLoomSlot(id: string): LoomSlot | undefined {
+  return homeGtm.loomSlots.find((slot) => slot.id === id);
+}

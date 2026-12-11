@@ -31,19 +31,19 @@ export const person: Person = {
   phoneDisplay: "+91 7440567944",
   whatsappUrl: "https://wa.me/917440567944",
   responseTime: "<24 hrs",
-  roleTitle: "AI Engineer × Revenue × GTM",
+  roleTitle: "GTM Engineer × Revenue Systems × Agentic AI",
   tagline:
-    "I build AI systems for evaluation, revenue, and operations. The model proposes. The software decides what is allowed to stick.",
+    "I build intelligent GTM systems for research, qualification, and outbound. The model proposes. The software decides what is allowed to stick.",
   positioning:
-    "I'm Ayush Rai, an AI engineer. I review model outputs, score accounts and leads in code, and ship software for businesses that need a record of what happened. The products are RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, MedVoice, AGENYRA, and The Open Framework.",
+    "I'm Ayush Rai, a GTM engineer. I turn fragmented account data, research, and repetitive revenue workflows into systems a team can run and audit. Software development and AI evaluation sit underneath that work. The public systems are RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine.",
   footerLine:
-    "AI engineer. Evaluation, revenue systems, and software for businesses.",
+    "GTM engineer. Revenue systems, agentic automation, and software for businesses.",
   siteUrl: "https://www.ayushrai.site",
   resumeUrl:
     "https://drive.google.com/file/d/1JdAckW6i057eYNpdRVLYDMFp2Xo5vyJs/view?usp=sharing",
   resumeDownloadUrl:
     "https://drive.google.com/uc?export=download&id=1JdAckW6i057eYNpdRVLYDMFp2Xo5vyJs",
-  portrait: "/IMG_0029.jpeg",
+  portrait: "/ayush-portrait.jpg",
   deepDive: {
     label: "MyLifeOS",
     url: "https://life.ayushrai.site/",

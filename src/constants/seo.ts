@@ -15,13 +15,13 @@ interface SEOMetadata {
   url?: string;
 }
 
-/** Default SEO values. The image is public/IMG_0029.jpeg, served from the site root. */
+/** Default SEO values. The image is public/ayush-portrait.jpg, served from the site root. */
 export const defaultSEO: SEOMetadata = {
-  title: "Ayush Rai · AI Engineer × Revenue × GTM",
+  title: "Ayush Rai · GTM Engineer × Revenue Systems × Agentic AI",
   description:
-    "Ayush Rai (ayushrai.site): AI Engineer specializing in revenue systems, GTM engineering, data enrichment and qualification pipelines, LLM evaluation, and human-gated autonomous agents.",
+    "Ayush Rai (ayushrai.site): GTM engineer building intelligent revenue systems for research, qualification, enrichment, and human-gated outbound. Software and AI evaluation sit underneath the work.",
   keywords:
-    "Ayush Rai, AI engineer, GTM engineer, revenue systems, RevOps engineering, autonomous agents, LLM evaluation, RLHF, RevenueRoles, GTM-Strato, MedVoice, AGENYRA",
-  image: "/IMG_0029.jpeg",
+    "Ayush Rai, GTM engineer, revenue systems, RevOps engineering, autonomous agents, account scoring, RevenueRoles, GTM-Strato, lead qualification, agentic AI",
+  image: "/ayush-portrait.jpg",
   url: "https://www.ayushrai.site",
 };

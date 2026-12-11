@@ -29,7 +29,12 @@ Personal portfolio site cloned from [ayushrai-hub/ayush-work](https://github.com
 - `src/components/site/PageSEO.tsx` — Helmet title template, OG, Person JSON-LD on home (`knowsAbout` for published specialties)
 - `src/components/site/ContactCta.tsx` — shared contact / resume / Calendly / WhatsApp conversion block on domains, case studies, About
 - `src/components/editorial/*` — shared editorial patterns (list rows, prose, empty notes)
-- `src/pages/HomePage.tsx` — narrative home arc. The first section after the intro is the four practices from `practice.pillars` (AI agents, autonomous systems, GTM and product, full-stack applications). The same list is on `/about` and in the Markdown twins. Primary links include Resume; CTAs Work/Contact/About/Domains.
+- `src/pages/HomePage.tsx` — GTM-focused homepage: hero with portrait (`person.portrait`), interactive `GtmArchitecture`, `ToolCatalog`, `JobIntelShowcase` (screenshots + live RevenueRoles links; job DB is not in this repo), `FeaturedGtmProjects` (five systems), `CapabilityGrid`, `AgentTerminal`, Loom slots via `homeGtm.loomSlots`. Role view (`?audience=`) still reorders reader sections.
+- `src/pages/WhoIsAyushPage.tsx` — `/who-is-ayush` personal introduction; Loom intro placeholder; links to Experience / AI / Software without duplicating those pages.
+- `src/pages/ExploreProjectsPage.tsx` — `/explore-projects` archive beyond homepage GTM proofs. Header "Projects" points here.
+- `src/content/homeGtm.ts` — GTM identity copy, workflow stages, tool catalog, capabilities, featured proofs, Loom URL config (`getLoomSlot`).
+- `src/components/home/*` — AgentTerminal, GtmArchitecture, ToolCatalog, JobIntelShowcase, FeaturedGtmProjects, CapabilityGrid.
+- `src/components/editorial/RoleKeywords.tsx` — colored keyword chips for the role title line.
 - `src/pages/DevopsPowPage.tsx` — `/pow/devops-engineer`. Local delivery simulation (`src/lib/devopsPipeline.ts`) plus repository findings in `src/content/devopsPow.ts`. Logs and versions are synthetic. Sibling link is in `powPages`.
 - `src/pages/AiResearchEngineeringPowPage.tsx` — `/pow/ai-research-engineering`. Prepared Harbor Meter retrieval comparison. Scores come from `src/lib/aiResearchEval.ts`. Not a model run. `/pow/ai-research` redirects here. Shared series list: `src/content/powPages.ts`.
 - `src/pages/FdePowPage.tsx` and `src/components/fde/` — `/pow/fde` RELAY proof of work. Content in `src/content/fde.ts`. Phase 1 is the page and a client-side simulated investigation. Later phases stay `planned`. Related work resolves product and project records by slug. No RELAY repository URL until one exists. The close section links to `/pow/product-management`.

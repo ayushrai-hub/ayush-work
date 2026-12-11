@@ -23,6 +23,8 @@ import {
   experience,
   featuredProducts,
   gtmPortfolio,
+  homeFeaturedProofs,
+  homeGtm,
   howIWork,
   ideas,
   leadership,
@@ -346,9 +348,22 @@ function buildPages(): AgentPage[] {
       [
         person.positioning,
         "",
-        "## Four practices",
+        homeGtm.identity.dek,
         "",
-        practice.pillars
+        "## GTM systems architecture",
+        "",
+        homeGtm.workflow
+          .map(
+            (stage) =>
+              `- **${stage.number} ${stage.title}**: ${stage.summary}${
+                stage.approvalGate ? " (human approval before the next write)" : ""
+              }`,
+          )
+          .join("\n"),
+        "",
+        "## Featured GTM systems",
+        "",
+        homeFeaturedProofs()
           .map((item) => `- [${item.title}](${item.href}.md): ${item.summary}`)
           .join("\n"),
         "",
@@ -371,6 +386,8 @@ function buildPages(): AgentPage[] {
         `Source repository: https://github.com/ayushrai-hub/ayush-work`,
         `LinkedIn: ${person.primaryProfiles.linkedin}`,
         `Resume: ${person.resumeUrl}`,
+        `Who is Ayush: ${abs("/who-is-ayush")}`,
+        `Agent index: ${abs("/llms.txt")}`,
         person.deepDive
           ? `${person.deepDive.label}: ${person.deepDive.url}. ${person.deepDive.description}`
           : "",
@@ -386,6 +403,53 @@ function buildPages(): AgentPage[] {
         bullets(now.workingOn.slice(0, 3)),
         "",
         `Index of Markdown pages: ${abs("/llms.txt")}`,
+      ].join("\n"),
+    ),
+  );
+
+  pages.push(
+    doc(
+      "/who-is-ayush",
+      homeGtm.who.title,
+      homeGtm.who.summary,
+      [
+        person.positioning,
+        "",
+        homeGtm.identity.supporting,
+        "",
+        ...homeGtm.who.sections.flatMap((section) => [
+          `## ${section.heading}`,
+          "",
+          ...section.body.flatMap((paragraph) => [paragraph, ""]),
+        ]),
+        "## Links",
+        "",
+        homeGtm.who.links
+          .map((link) => `- [${link.label}](${link.href}.md)`)
+          .join("\n"),
+        "",
+        `GitHub: ${person.primaryProfiles.github}`,
+        `LinkedIn: ${person.primaryProfiles.linkedin}`,
+        `Email: ${person.email}`,
+      ].join("\n"),
+    ),
+  );
+
+  pages.push(
+    doc(
+      "/explore-projects",
+      "Explore all projects",
+      "Work, products, and experiments beyond the five GTM systems on the homepage.",
+      [
+        "The homepage stays on GTM and revenue systems. This page lists the wider archive.",
+        "",
+        "## Selected work",
+        "",
+        selectedWork
+          .map((item) => `- [${item.title}](/work/${item.slug}.md): ${item.summary}`)
+          .join("\n"),
+        "",
+        `Full indexes: [Work](/work.md), [Products](/products.md), [Projects](/projects.md).`,
       ].join("\n"),
     ),
   );
@@ -1073,6 +1137,8 @@ export function renderLlmsTxt(): string {
     "",
     "## Profiles and contact",
     "",
+    `- [Who is Ayush?](${abs("/who-is-ayush.md")}): personal and professional introduction as a GTM engineer building revenue systems.`,
+    `- [Explore all projects](${abs("/explore-projects.md")}): archive beyond the five GTM systems featured on the homepage.`,
     `- [About](${abs("/about.md")})`,
     `- [How I work](${abs("/how-i-work.md")}): rapid learning approach, reading habits, business and UX instincts, high-agency teamwork, feedback loops, and live work media slots.`,
     `- [Experience](${abs("/experience.md")})`,

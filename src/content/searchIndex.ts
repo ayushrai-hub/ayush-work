@@ -64,7 +64,34 @@ export function buildSearchIndex(): SearchItem[] {
       type: "person",
       summary: person.tagline,
       href: "/",
-      tags: ["ayush", "about", "contact", "phone", "whatsapp", person.location],
+      tags: [
+        "ayush",
+        "about",
+        "contact",
+        "phone",
+        "whatsapp",
+        "gtm",
+        "revenue",
+        person.location,
+      ],
+    },
+    {
+      id: "who-is-ayush",
+      title: "Who is Ayush?",
+      type: "person",
+      summary:
+        "Personal and professional introduction: software and AI evaluation into GTM systems, revenue data, and agentic automation.",
+      href: "/who-is-ayush",
+      tags: ["about", "gtm", "biography", "introduction"],
+    },
+    {
+      id: "explore-projects",
+      title: "Explore all projects",
+      type: "project",
+      summary:
+        "Archive of work, products, and experiments beyond the five GTM systems on the homepage.",
+      href: "/explore-projects",
+      tags: ["projects", "work", "archive", "products"],
     },
   ];
 
