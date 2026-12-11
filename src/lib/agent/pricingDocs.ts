@@ -25,10 +25,12 @@ export function renderPricingMarkdown(): string {
 title: Pricing
 description: The public REST API and MCP server on ayushrai.site are free. There are no paid tiers.
 canonical: ${base}/pricing.md
-last-updated: 2026-10-16
+last-updated: 2026-12-11
 ---
 
 # Pricing
+
+HTML twin: ${base}/pricing/
 
 ${person.name}'s site is a **personal portfolio and developer-discovery surface**, not a paid API product.
 

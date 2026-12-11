@@ -7,6 +7,7 @@
  * zod `inputSchema` are JSON-RPC errors (`-32602` with a `data.code`), raised by the `tools/call`
  * handler installed below. The SDK's own handler would wrap those as `isError` results. Execution
  * errors (shared validator failures, missing records) stay tool results with `isError: true`.
+ * Each tool declares an `outputSchema` and returns matching `structuredContent` for agent hosts.
  *
  * Connects to:
  * - `mcp/server.ts` (local stdio server) and `mcpHttp.ts` (remote Streamable HTTP via `api/mcp.ts`).
@@ -27,21 +28,71 @@ import { comparePublicProjects, getPublicProject, pagePublicProjects } from "./p
 import { executePortfolioSearch } from "./searchTool";
 import { validateProjectCategory, validateProjectType, validateSlug } from "./validate";
 
-/** Tool result whose single text block is `value` as indented JSON. */
-function text(value: unknown) {
+/** Shared project object fields returned by list/get/compare tools. */
+const projectOutputFields = {
+  slug: z.string(),
+  title: z.string(),
+  summary: z.string().optional(),
+  category: z.string().optional(),
+  type: z.string().optional(),
+  status: z.string().optional(),
+  href: z.string().optional(),
+  htmlUrl: z.string().optional(),
+  githubUrl: z.string().optional(),
+  demoUrl: z.string().optional(),
+  technologies: z.array(z.string()).optional(),
+  archived: z.boolean().optional(),
+} as const;
+
+const listProjectsOutput = {
+  projects: z.array(z.object(projectOutputFields)),
+  count: z.number().int(),
+  nextCursor: z.string().nullable(),
+} as const;
+
+const getProjectOutput = {
+  project: z.object(projectOutputFields),
+} as const;
+
+const compareProjectsOutput = {
+  projects: z.array(z.object(projectOutputFields)),
+  missing: z.array(z.string()),
+} as const;
+
+const searchPortfolioOutput = {
+  query: z.string(),
+  match: z.string(),
+  ranking: z.string(),
+  results: z.array(
+    z.object({
+      id: z.string(),
+      title: z.string(),
+      summary: z.string().optional(),
+      type: z.string().optional(),
+      href: z.string().optional(),
+      tags: z.array(z.string()).optional(),
+    }).passthrough(),
+  ),
+  nextCursor: z.string().nullable(),
+} as const;
+
+/** Tool result with JSON text and matching structuredContent for hosts that read fields. */
+function structured(value: Record<string, unknown>): CallToolResult {
   return {
     content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }],
+    structuredContent: value,
   };
 }
 
 /**
  * Tool result flagged `isError` with a readable message and a stable `code` in structuredContent.
  */
-function toolError(message: string, code = "tool_error") {
+function toolError(message: string, code = "tool_error"): CallToolResult {
+  const payload = { error: { code, message } };
   return {
     isError: true,
     content: [{ type: "text" as const, text: `${code}: ${message}` }],
-    structuredContent: { error: { code, message } },
+    structuredContent: payload,
   };
 }
 
@@ -62,9 +113,14 @@ export function createPortfolioMcpServer() {
   const tools = new Map<string, { schema: z.ZodObject<ToolShape>; run: ToolRunner }>();
 
   /** Registers a tool with the SDK (for tools/list) and keeps its schema and handler for tools/call. */
-  const registerTool = <S extends ToolShape>(
+  const registerTool = <S extends ToolShape, O extends ToolShape>(
     name: string,
-    config: { description: string; inputSchema: S; annotations: { readOnlyHint: boolean } },
+    config: {
+      description: string;
+      inputSchema: S;
+      outputSchema: O;
+      annotations: { readOnlyHint: boolean };
+    },
     run: (args: z.infer<z.ZodObject<S>>) => CallToolResult | Promise<CallToolResult>,
   ) => {
     server.registerTool(name, config, run as never);
@@ -83,6 +139,7 @@ export function createPortfolioMcpServer() {
         cursor: z.string().optional().describe("nextCursor from a previous call"),
         includeArchive: z.boolean().optional(),
       },
+      outputSchema: listProjectsOutput,
       annotations: { readOnlyHint: true },
     },
     async (args) => {
@@ -98,7 +155,11 @@ export function createPortfolioMcpServer() {
         includeArchive: args?.includeArchive,
         offset: decodeCursor(args?.cursor).offset,
       });
-      return text({ projects: page.items, count: page.items.length, nextCursor: page.nextCursor });
+      return structured({
+        projects: page.items,
+        count: page.items.length,
+        nextCursor: page.nextCursor,
+      });
     },
   );
 
@@ -111,6 +172,7 @@ export function createPortfolioMcpServer() {
         slug: z.string().describe("Project slug, such as overlay-text-box"),
         includeArchive: z.boolean().optional(),
       },
+      outputSchema: getProjectOutput,
       annotations: { readOnlyHint: true },
     },
     async ({ slug, includeArchive }) => {
@@ -118,7 +180,7 @@ export function createPortfolioMcpServer() {
       if (invalid) return toolError(invalid.message, invalid.code);
       const project = getPublicProject(slug, { includeArchive });
       if (!project) return toolError(`No public project with slug "${slug}".`, "not_found");
-      return text({ project });
+      return structured({ project });
     },
   );
 
@@ -131,12 +193,13 @@ export function createPortfolioMcpServer() {
         slugs: z.array(z.string()).min(2).max(4).describe("Two to four project slugs"),
         includeArchive: z.boolean().optional(),
       },
+      outputSchema: compareProjectsOutput,
       annotations: { readOnlyHint: true },
     },
     async ({ slugs, includeArchive }) => {
       const result = comparePublicProjects(slugs, { includeArchive });
       if (!result.ok) return toolError(result.message, "invalid_compare");
-      return text({ projects: result.projects, missing: result.missing });
+      return structured({ projects: result.projects, missing: result.missing });
     },
   );
 
@@ -151,9 +214,29 @@ export function createPortfolioMcpServer() {
         limit: z.number().int().min(1).max(20).optional().describe("Results per page"),
         cursor: z.string().optional().describe("nextCursor from a previous call"),
       },
+      outputSchema: searchPortfolioOutput,
       annotations: { readOnlyHint: true },
     },
-    async (args) => executePortfolioSearch(args),
+    async (args) => {
+      const result = await executePortfolioSearch(args);
+      if (result.isError) return result;
+      if (result.structuredContent && typeof result.structuredContent === "object") {
+        return {
+          content: result.content,
+          structuredContent: result.structuredContent as Record<string, unknown>,
+        };
+      }
+      const textBlock = result.content?.find((block) => block.type === "text");
+      if (textBlock && "text" in textBlock && typeof textBlock.text === "string") {
+        try {
+          const parsed = JSON.parse(textBlock.text) as Record<string, unknown>;
+          return structured(parsed);
+        } catch {
+          return result;
+        }
+      }
+      return result;
+    },
   );
 
   server.server.setRequestHandler(CallToolRequestSchema, async (request) => {

@@ -152,7 +152,14 @@ describe("JSON errors", () => {
     }
     // Known agent bots get Markdown whatever they send, including an explicit text/html.
     const browserAccept = "text/html,application/xhtml+xml,*/*;q=0.8";
-    for (const ua of ["GPTBot/1.0", "ora-agent/1.0", "ClaudeBot/1.0", "Mozilla/5.0 (compatible; PerplexityBot/1.0)"]) {
+    for (const ua of [
+      "GPTBot/1.0",
+      "ora-agent/1.0",
+      "ClaudeBot/1.0",
+      "Claude-User/1.0",
+      "Mozilla/5.0 (compatible; PerplexityBot/1.0)",
+      "Perplexity-User/1.0",
+    ]) {
       for (const accept of [undefined, "*/*", "text/html", browserAccept]) {
         expect(wantsMarkdown(accept, ua), `${accept} ${ua}`).toBe(true);
         expect(edgeWantsMarkdown(accept, ua), `edge ${accept} ${ua}`).toBe(true);

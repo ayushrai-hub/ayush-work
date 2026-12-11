@@ -80,7 +80,7 @@ function acceptQuality(accept: string, mediaType: string): number {
  * Ordinary browsers keep the Accept-only rule below.
  */
 export const AGENT_BOT_UA =
-  /(?:GPTBot|ClaudeBot|ChatGPT-User|PerplexityBot|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
+  /(?:GPTBot|ClaudeBot|ChatGPT-User|Claude-User|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
 
 /** True when `userAgent` matches a known agent crawler. */
 export function isAgentBotUserAgent(userAgent: string | undefined): boolean {

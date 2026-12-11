@@ -1,7 +1,7 @@
 # OpenMemory Guide
 
 ## Overview
-Personal portfolio site cloned from [ayushrai-hub/ayush-work](https://github.com/ayushrai-hub/ayush-work). Vite 7 + React 18 + TypeScript + Tailwind (no animation library). Production: Netlify serves www.ayushrai.site; Vercel also deploys `main` through its GitHub integration. Deploy = merge a PR into `main`. Evolving into a personal digital home with a typed content layer as the single source of truth.
+Personal portfolio site cloned from [ayushrai-hub/ayush-work](https://github.com/ayushrai-hub/ayush-work). Vite 7 + React 18 + TypeScript + Tailwind (no animation library). Production: Netlify serves www.ayushrai.site; Vercel also deploys `main` through its GitHub integration. Deploy = merge a PR into `main`. Evolving into a personal digital home with a typed content layer as the single source of truth. Homepage leads as GTM Engineer / Revenue Systems / Agentic AI. Agent readiness is scored on [Ora](https://ora.ai/score/ayushrai.site) and [Is Agentic](https://is-agentic.com/scan/www.ayushrai.site); keep `/pricing`, `/AGENTS.md`, `/skill.md`, ARD/AI Catalog head links, and MCP `outputSchema` honest and in sync.
 
 ## Architecture
 - **Entry:** `src/main.tsx` → `src/App.tsx` (react-router, lazy pages)

@@ -108,7 +108,7 @@ function acceptQuality(accept: string, mediaType: string): number {
 }
 
 const AGENT_BOT_UA =
-  /(?:GPTBot|ClaudeBot|ChatGPT-User|PerplexityBot|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
+  /(?:GPTBot|ClaudeBot|ChatGPT-User|Claude-User|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
 
 /** True when `Accept` prefers `text/markdown` over `text/html`, or for known agent crawlers. */
 function wantsMarkdown(accept: string | null, userAgent: string | null): boolean {

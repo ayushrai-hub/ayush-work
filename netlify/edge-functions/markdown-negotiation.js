@@ -113,7 +113,7 @@ function acceptQuality(accept, mediaType) {
 
 /** Same agent-bot tokens as `AGENT_BOT_UA` in src/lib/agent/surfaces.ts (test-enforced). */
 const AGENT_BOT_UA =
-  /(?:GPTBot|ClaudeBot|ChatGPT-User|PerplexityBot|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
+  /(?:GPTBot|ClaudeBot|ChatGPT-User|Claude-User|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
 
 /**
  * Copy of wantsMarkdown in src/lib/agent/surfaces.ts: Markdown when Accept prefers it, or for any

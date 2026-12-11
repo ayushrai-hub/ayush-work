@@ -91,6 +91,27 @@ export default function PageSEO({
       <title>{pageTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
+      {personSchema && (
+        <>
+          <link
+            rel="ard"
+            href={`${person.siteUrl.replace(/\/$/, "")}/.well-known/ard.json`}
+            type="application/json"
+            title="Agentic Resource Discovery"
+          />
+          <link
+            rel="ai-catalog"
+            href={`${person.siteUrl.replace(/\/$/, "")}/.well-known/ai-catalog.json`}
+            type="application/ai-catalog+json"
+            title="AI Catalog"
+          />
+          <link
+            rel="describedby"
+            href={`${person.siteUrl.replace(/\/$/, "")}/pricing`}
+            title="Pricing (free public API)"
+          />
+        </>
+      )}
       {!noIndex && (
         <link rel="alternate" type="text/markdown" href={markdownHref} title="Markdown" />
       )}

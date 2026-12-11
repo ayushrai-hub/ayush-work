@@ -44,6 +44,7 @@ const STATIC_PAGES = [
   "/uses",
   "/resume",
   "/developers",
+  "/pricing",
   "/privacy",
   "/gtm",
   "/pow",

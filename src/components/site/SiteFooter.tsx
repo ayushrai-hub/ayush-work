@@ -52,6 +52,9 @@ export default function SiteFooter() {
           <Link to="/developers" className="link-underline text-sm">
             Developers
           </Link>
+          <Link to="/pricing" className="link-underline text-sm">
+            Pricing
+          </Link>
           <a href="/llms.txt" className="link-underline text-sm">
             llms.txt
           </a>

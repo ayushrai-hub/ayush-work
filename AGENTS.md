@@ -1,17 +1,20 @@
 # Agent guide
 
-This site is a personal digital home. The human pages, Markdown twins, search API, and MCP tools all read `src/content/`. Do not invent a second biography, and do not cite numbers that the pages themselves mark as unverified.
+This site is a personal digital home for Ayush Rai, a GTM engineer building intelligent revenue systems. The human pages, Markdown twins, search API, and MCP tools all read `src/content/`. Do not invent a second biography, and do not cite numbers that the pages themselves mark as unverified.
 
 Canonical origin: `https://www.ayushrai.site`. `https://ayushrai.site` redirects there with HTTP 301. The old `ayush-me.netlify.app` host does not.
+
+Primary identity on the homepage: GTM Engineer × Revenue Systems × Agentic AI. Software development and AI evaluation support that identity. Protected role pages (`/gtm`, `/pow/*`, domain dossiers) stay separate and must not be collapsed into the homepage narrative.
 
 ## When to use this site
 
 Use it for:
 
-- Who Ayush Rai is, what he works on, and how to reach him (email, phone +91 7440567944, WhatsApp): read `/index.md`, `/about.md`, and `/contact.md`.
-- Whether he has built something in an area (agents, retrieval, extensions, research): call `GET /api/v1/search?q=<topic>`, then open each hit's `href` with `.md` appended.
+- Who Ayush Rai is, what he works on, and how to reach him (email, phone +91 7440567944, WhatsApp): read `/index.md`, `/who-is-ayush.md`, `/about.md`, and `/contact.md`.
+- Whether he has built something in an area (agents, retrieval, extensions, research, GTM): call `GET /api/v1/search?q=<topic>`, then open each hit's `href` with `.md` appended.
 - Listing, fetching, or comparing his projects with stable fields: `GET /api/v1/projects`, `/api/v1/projects/{slug}`, `/api/v1/compare?slugs=a,b`, or the matching MCP tools.
 - Citing a claim: quote the Markdown page that states it and link its HTML URL.
+- Pricing for the public API and MCP: `/pricing` (HTML) and `/pricing.md` (free; no paid tiers).
 
 Do not use it for:
 

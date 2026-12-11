@@ -57,6 +57,7 @@ const UsesPage = lazy(() => import("./pages/UsesPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const DesignSystemPage = lazy(() => import("./pages/DesignSystemPage"));
 const DevelopersPage = lazy(() => import("./pages/DevelopersPage"));
+const PricingPage = lazy(() => import("./pages/PricingPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const DomainPage = lazy(() => import("./pages/DomainPage"));
 const GtmPage = lazy(() => import("./pages/GtmPage"));
@@ -124,6 +125,7 @@ export function AppRoutes() {
             <Route path="resume" element={<ResumePage />} />
             <Route path="design-system" element={<DesignSystemPage />} />
             <Route path="developers" element={<DevelopersPage />} />
+            <Route path="pricing" element={<PricingPage />} />
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="gtm" element={<GtmPage />} />
             <Route path="pow" element={<PowIndexPage />} />

@@ -101,10 +101,15 @@
   to = "/.netlify/functions/ask"
   status = 200
 
-# Lowercase alias for the root AGENTS.md agent guide.
+# Lowercase aliases for agent discovery files (Ora and AgentReady look for both casings).
 [[redirects]]
   from = "/agents.md"
   to = "/AGENTS.md"
+  status = 200
+
+[[redirects]]
+  from = "/skill.md"
+  to = "/SKILL.md"
   status = 200
 
 # API before the SPA fallback. Existing static files are not forced aside.

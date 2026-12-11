@@ -73,6 +73,10 @@
     {
       "source": "/agents.md",
       "destination": "/AGENTS.md"
+    },
+    {
+      "source": "/skill.md",
+      "destination": "/SKILL.md"
     }
   ],
   "headers": [

@@ -35,5 +35,8 @@ test-results
 
 # OpenMemory - IDE/Assistant specific rules
 .cursor/rules/openmemory.mdc
-# Note: root AGENTS.md is the published agent guide for ayushrai.site (tracked), not an IDE-only file.
-AGENTS.md
+# Root AGENTS.md is the published agent guide for ayushrai.site (tracked). Do not ignore it.
+
+# Local design references and source assets (not shipped)
+ssdd/
+Friendly Bearded Portrait on Light Background.png

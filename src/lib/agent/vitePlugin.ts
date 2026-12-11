@@ -266,11 +266,17 @@ function attach(middlewares: Connect.Server) {
       pathname === "/AGENTS.md" ||
       pathname === "/agents.md" ||
       pathname === "/SKILL.md" ||
+      pathname === "/skill.md" ||
       pathname === "/plugin.json" ||
       pathname === "/mcp.json"
     ) {
       const docs = documentationFiles();
-      const key = pathname === "/agents.md" ? "AGENTS.md" : pathname.slice(1);
+      const key =
+        pathname === "/agents.md"
+          ? "AGENTS.md"
+          : pathname === "/skill.md"
+            ? "SKILL.md"
+            : pathname.slice(1);
       const type = pathname.endsWith(".json") ? "application/json; charset=utf-8" : "text/markdown; charset=utf-8";
       send(res, 200, type, docs[key] ?? "");
       return;
@@ -315,13 +321,15 @@ function attach(middlewares: Connect.Server) {
 /** `AGENTS.md` and `SKILL.md`, read from disk relative to the working directory on each call. */
 function documentationFiles(): Record<string, string> {
   const agents = readFileSync(resolve(process.cwd(), "AGENTS.md"), "utf8");
+  const skill = readFileSync(
+    resolve(process.cwd(), "skills/portfolio-discovery/SKILL.md"),
+    "utf8",
+  );
   return {
     "AGENTS.md": agents,
     "agents.md": agents,
-    "SKILL.md": readFileSync(
-      resolve(process.cwd(), "skills/portfolio-discovery/SKILL.md"),
-      "utf8",
-    ),
+    "SKILL.md": skill,
+    "skill.md": skill,
     "plugin.json": readFileSync(resolve(process.cwd(), "plugin.json"), "utf8"),
     "mcp.json": readFileSync(resolve(process.cwd(), "mcp.json"), "utf8"),
   };

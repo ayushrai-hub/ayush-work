@@ -1,0 +1,120 @@
+/**
+ * `/pricing`: honest free-access statement for the public API and MCP surfaces.
+ *
+ * Agents and scanners (including Ora) look for an HTML `/pricing` page, not only
+ * `/pricing.md`. Copy matches `renderPricingMarkdown` so HTML and Markdown stay aligned.
+ * There are no paid tiers, checkout, or Offer schema.
+ *
+ * Connects to:
+ * - Routed in src/App.tsx; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts
+ * - Markdown twin `/pricing.md` from src/lib/agent/pricingDocs.ts
+ * - Linked from Developers, footer, llms.txt, and homepage head describedby
+ */
+import { Link } from "react-router-dom";
+import PageHeader from "../components/editorial/PageHeader";
+import Prose from "../components/editorial/Prose";
+import SectionHeading from "../components/editorial/SectionHeading";
+import PageSEO from "../components/site/PageSEO";
+import { pageUpdatedAt, person } from "../content";
+import { API_ACCESS_NOTE, API_RATE_LIMIT_NOTE } from "../lib/agent/openapi";
+
+/** HTML pricing page. Lazy-loaded by the `pricing` route. */
+export default function PricingPage() {
+  return (
+    <>
+      <PageSEO
+        title="Pricing"
+        description="The public REST API and MCP server on ayushrai.site are free. There are no paid tiers."
+        path="/pricing"
+      />
+      <article className="site-shell page-section">
+        <PageHeader
+          label="Pricing"
+          title="Pricing"
+          dek="Free public API and MCP. No paid tiers, checkout, or metered billing."
+          updated={pageUpdatedAt("developers")}
+        />
+
+        <Prose className="mt-8">
+          <p>
+            {person.name}&apos;s site is a personal portfolio and developer-discovery surface, not a
+            paid API product. The same public records power the HTML pages, Markdown twins, search
+            API, and MCP tools.
+          </p>
+        </Prose>
+
+        <section className="mt-12">
+          <SectionHeading title="Public API and MCP" />
+          <div className="mt-6 overflow-x-auto border border-rule">
+            <table className="w-full min-w-[28rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-rule bg-paper-elevated">
+                  <th className="px-4 py-3 font-medium text-ink">Surface</th>
+                  <th className="px-4 py-3 font-medium text-ink">Price</th>
+                  <th className="px-4 py-3 font-medium text-ink">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-rule">
+                  <td className="px-4 py-3 font-mono text-xs text-ink">GET /api/v1/*</td>
+                  <td className="px-4 py-3 text-ink">Free</td>
+                  <td className="px-4 py-3 text-ink-muted">{API_ACCESS_NOTE}</td>
+                </tr>
+                <tr className="border-b border-rule">
+                  <td className="px-4 py-3 font-mono text-xs text-ink">POST /api/mcp</td>
+                  <td className="px-4 py-3 text-ink">Free</td>
+                  <td className="px-4 py-3 text-ink-muted">
+                    Same public records. Read-only tools. No authentication.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-mono text-xs text-ink">
+                    Markdown, llms.txt, OpenAPI, ARD
+                  </td>
+                  <td className="px-4 py-3 text-ink">Free</td>
+                  <td className="px-4 py-3 text-ink-muted">Static files. No account.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 max-w-measure text-sm text-ink-muted leading-relaxed">
+            Rate limits: {API_RATE_LIMIT_NOTE}
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <SectionHeading title="What this site does not sell" />
+          <Prose>
+            <ul>
+              <li>No paid API tiers, subscriptions, or usage-based billing.</li>
+              <li>No checkout, carts, invoices, or commerce Offer markup for this API.</li>
+              <li>
+                No separate sandbox with different data: production content is already public and
+                read-only.
+              </li>
+              <li>
+                Custom software or evaluation work is arranged by email ({person.email}), not through
+                this API.
+              </li>
+            </ul>
+          </Prose>
+        </section>
+
+        <nav className="mt-12 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Pricing related">
+          <a href="/pricing.md" className="link-underline">
+            pricing.md
+          </a>
+          <a href="/auth.md" className="link-underline">
+            auth.md
+          </a>
+          <Link to="/developers" className="link-underline">
+            Developers
+          </Link>
+          <a href="/openapi.json" className="link-underline">
+            OpenAPI
+          </a>
+        </nav>
+      </article>
+    </>
+  );
+}
