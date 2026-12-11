@@ -24,6 +24,7 @@ Personal portfolio site cloned from [ayushrai-hub/ayush-work](https://github.com
 ## Components
 - `src/content/` — structured content SSOT
 - `src/components/site/SiteLayout.tsx` — app chrome (skip link, header, main#main, footer, search)
+- `src/components/site/SiteFooter.tsx` — editorial footer with tonal wash, pine accent mark, five nav columns, emerald link underline hover, and bottom signature bar (styles `.site-footer*` in `src/index.css`)
 - `src/components/site/SiteHeader.tsx` — primary nav, POW hover menu (`powMenu`), secondary "More" nav, `/` and ⌘K search, theme button that cycles light, dark, and system
 - `src/components/site/SearchDialog.tsx` — client search over `searchIndex`
 - `src/components/site/PageSEO.tsx` — Helmet title template, OG, Person JSON-LD on home (`knowsAbout` for published specialties)
@@ -33,7 +34,7 @@ Personal portfolio site cloned from [ayushrai-hub/ayush-work](https://github.com
 - `src/pages/WhoIsAyushPage.tsx` — `/who-is-ayush` personal introduction; Loom intro placeholder; links to Experience / AI / Software without duplicating those pages.
 - `src/pages/ExploreProjectsPage.tsx` — `/explore-projects` archive beyond homepage GTM proofs. Header "Projects" points here.
 - `src/content/homeGtm.ts` — GTM identity copy, workflow stages, tool catalog, capabilities, featured proofs, Loom URL config (`getLoomSlot`).
-- `src/components/home/*` — AgentTerminal, GtmArchitecture, ToolCatalog, JobIntelShowcase, FeaturedGtmProjects, CapabilityGrid. `GtmArchitecture` stage cards use per-stage tones (`.gtm-stage--*`), SVG icons, radial/dot washes, animated connectors, approval-gate pulse, and a detail panel that inherits the active stage accent (styles in `src/index.css`).
+- `src/components/home/*` — AgentTerminal, GtmArchitecture, ToolCatalog, JobIntelShowcase, FeaturedGtmProjects (image-led gallery via `FeaturedProjectCard` + `ProjectVideoModal`), CapabilityGrid. `GtmArchitecture` stage cards use per-stage tones (`.gtm-stage--*`), SVG icons, radial/dot washes, animated connectors, approval-gate pulse, and a detail panel that inherits the active stage accent (styles in `src/index.css`). Featured gallery assets and Loom slots live on `homeGtm.featuredSlugs` / `homeGtm.loomSlots`; card copy resolves from products, projects, and `gtmProofs()`.
 - `src/components/editorial/RoleKeywords.tsx` — colored keyword chips for the role title line.
 - `src/components/editorial/PortraitFrame.tsx` — editorial double-mat frame for `person.portrait` (pine accent rail + corner ticks; photo unchanged). Styles in `.portrait-frame` (`src/index.css`). Used on the homepage hero.
 - `src/components/visual/` — composition primitives: `VisualSlot`, `LogoMark`/`LogoRow`, `FlowArrow`, `FlowBoard`, `MotionReveal`. Specimens on `/design-system`. Dotted ground is a fixed `body::before` layer so content columns stay transparent.

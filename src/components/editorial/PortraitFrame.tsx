@@ -1,8 +1,9 @@
 /**
- * Editorial frame for the public portrait: double hairline border, soft depth, pine accent.
+ * Editorial frame for the public portrait.
  *
- * Does not alter the photograph. Crops, aspect, and object-position stay on the caller’s
- * `imgClassName`. The frame is a decorative shell only.
+ * Double hairline border, soft non-card shadow, restrained pine accent rail, and
+ * corner brackets. Does not alter the photograph. Crop, aspect, and object-position
+ * stay on the caller’s `imgClassName`. The frame is a decorative shell only.
  *
  * Connects to:
  * - HomePage hero portrait; reusable on WhoIsAyushPage and AboutPage

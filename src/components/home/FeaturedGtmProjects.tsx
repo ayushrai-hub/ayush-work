@@ -1,19 +1,21 @@
 /**
- * Homepage strip of at most five GTM proofs with Loom placeholders and links.
+ * Homepage gallery of at most five featured GTM systems.
  *
- * Resolves titles and summaries from products.ts and projects.ts so the homepage
- * cannot invent a second biography of each system.
+ * Image-led cards resolve titles, links, and proof copy from products.ts,
+ * projects.ts, and gtm proofs so the homepage cannot invent a second biography.
+ * Loom walkthroughs open in a modal when a recording URL exists.
  *
  * Connects to:
- * - homeFeaturedProofs and getLoomSlot in src/content/homeGtm.ts
- * - VideoEmbed for walkthrough slots
+ * - homeFeaturedProofs in src/content/homeGtm.ts
+ * - FeaturedProjectCard, ProjectVideoModal
  * - HomePage section #gtm-projects
+ * - /explore-projects archive link
  */
 import { Link } from "react-router-dom";
-import VideoEmbed from "../editorial/VideoEmbed";
-import { getLoomSlot, homeFeaturedProofs } from "../../content";
+import { homeFeaturedProofs } from "../../content";
+import FeaturedProjectCard from "./FeaturedProjectCard";
 
-/** Featured GTM projects for the homepage. */
+/** Featured GTM projects gallery for the homepage. */
 export default function FeaturedGtmProjects() {
   const proofs = homeFeaturedProofs();
 
@@ -33,7 +35,7 @@ export default function FeaturedGtmProjects() {
             GTM systems I have shipped
           </h2>
           <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">
-            Five public systems. Each one states the problem, the build, and where it stops.
+            Five public systems. Each card shows the problem, the build, the stack, and where to go next.
           </p>
         </div>
         <Link to="/explore-projects" className="link-accent text-sm shrink-0">
@@ -41,63 +43,13 @@ export default function FeaturedGtmProjects() {
         </Link>
       </div>
 
-      <ol className="mt-10 divide-y divide-rule border-y border-rule">
-        {proofs.map((proof, index) => {
-          const loom = proof.loomId ? getLoomSlot(proof.loomId) : undefined;
-          return (
-            <li key={proof.slug} className="grid gap-6 py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-              <div>
-                <p className="font-mono text-xs text-ink-faint">
-                  {String(index + 1).padStart(2, "0")} · {proof.kind}
-                </p>
-                <h3 className="mt-2 font-display text-2xl text-ink">
-                  <Link to={proof.href} className="hover:text-accent">
-                    {proof.title}
-                  </Link>
-                </h3>
-                <p className="mt-3 max-w-measure text-ink-muted leading-relaxed">
-                  {proof.summary}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link to={proof.href} className="sheet-action">
-                    On this site
-                  </Link>
-                  {proof.githubUrl && (
-                    <a
-                      href={proof.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sheet-action"
-                    >
-                      GitHub
-                    </a>
-                  )}
-                  {proof.demoUrl && (
-                    <a
-                      href={proof.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sheet-action"
-                    >
-                      Live
-                    </a>
-                  )}
-                </div>
-              </div>
-              {loom && (
-                <VideoEmbed
-                  url={loom.url}
-                  title={loom.title}
-                  caption={loom.description}
-                  placeholderHeading={`${loom.title} · recording coming soon`}
-                  plannedTopics={[loom.description]}
-                  slot={`loom-${loom.id}`}
-                />
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      <ul className="featured-gallery mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {proofs.map((project) => (
+          <li key={project.slug} className="min-w-0">
+            <FeaturedProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

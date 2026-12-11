@@ -26,7 +26,7 @@ interface FooterColumn {
 }
 
 const FOOTER_STATEMENT =
-  "I build intelligent systems that connect business problems, data, software, and autonomous agents.";
+  "Building intelligent systems for revenue, automation and business operations.";
 
 const FOOTER_ROLE_LINE =
   "GTM Engineer · Revenue Systems · Agentic Automation";
@@ -132,9 +132,11 @@ function FooterNavLink({ link }: { link: FooterLink }) {
 /** Footer rendered on every route. */
 export default function SiteFooter() {
   return (
-    <footer className="site-footer mt-auto border-t border-rule">
+    <footer className="site-footer mt-auto">
+      <div className="site-footer__wash" aria-hidden="true" />
       <div className="site-shell site-footer__inner">
         <div className="site-footer__identity">
+          <div className="site-footer__mark" aria-hidden="true" />
           <p className="site-footer__name">{person.name}</p>
           <p className="site-footer__role">{FOOTER_ROLE_LINE}</p>
           <p className="site-footer__statement">{FOOTER_STATEMENT}</p>
@@ -171,11 +173,13 @@ export default function SiteFooter() {
           ))}
         </nav>
 
-        <div className="site-footer__rule" role="presentation" />
+        <div className="site-footer__rule site-footer__rule--bottom" role="presentation" />
 
         <div className="site-footer__bottom">
           <div className="site-footer__meta">
-            <span>© {copyrightYear} {person.name}.</span>
+            <span>
+              © {copyrightYear} {person.name}.
+            </span>
             <span className="site-footer__dot" aria-hidden="true">
               ·
             </span>

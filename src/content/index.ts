@@ -117,6 +117,9 @@ export type {
   GtmToolGroup,
   GtmCapabilityGroup,
   LoomSlot,
+  FeaturedProjectImage,
+  FeaturedProjectMeta,
+  FeaturedProjectCard,
 } from "./homeGtm";
 export {
   powPages,

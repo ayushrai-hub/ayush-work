@@ -47,7 +47,7 @@ export default function HomePage() {
 
       <section className="site-shell page-section pt-16 md:pt-24">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
-          <div>
+          <div className="hero-copy border border-rule bg-paper-elevated p-6 sm:p-8 md:p-10">
             <p className="font-mono text-xs tracking-wide text-ink-faint">
               GTM · Revenue Systems · Agentic AI
             </p>

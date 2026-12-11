@@ -10,6 +10,7 @@
  * - Markdown twins in src/lib/agent/markdown.ts
  * - Components under src/components/home/
  */
+import { gtmProofs } from "./gtm";
 import { getProductBySlug } from "./products";
 import { getProjectBySlug } from "./projects";
 
@@ -56,13 +57,34 @@ export interface LoomSlot {
   description: string;
   /** Loom share URL when recorded. Leave unset until the recording exists. */
   url?: string;
+  /** Optional still/thumbnail path under /public. Falls back to the project image. */
+  thumbnail?: string;
+}
+
+/** Screenshot or placeholder asset for a featured homepage card. */
+export interface FeaturedProjectImage {
+  /** Path under /public. Omit until a real capture is ready. */
+  src?: string;
+  alt: string;
+}
+
+/** Homepage gallery framing for one featured GTM system (assets + labels only). */
+export interface FeaturedProjectMeta {
+  slug: string;
+  kind: "product" | "project";
+  /** Short category chip shown on the card. */
+  categoryLabel: string;
+  /** Loom slot id in `homeGtm.loomSlots`. */
+  loomId: string;
+  /** Card hero image; omit `src` for a polished placeholder. */
+  image: FeaturedProjectImage;
 }
 
 /** Homepage GTM framing and reusable lists. */
 export const homeGtm = {
   identity: {
     roleLine: "GTM × Revenue Systems × Agentic AI",
-    headline: "I build intelligent GTM systems.",
+    headline: "I build GTM systems that bring revenue.",
     dek:
       "Fragmented research, messy account data, and repetitive revenue work become systems a team can run, audit, and improve. Business context first. Deterministic scoring where consistency matters. Agents where reasoning helps. A person before any write that sticks.",
     supporting:
@@ -306,14 +328,56 @@ export const homeGtm = {
       ],
     },
   ] as const satisfies readonly GtmCapabilityGroup[],
-  /** Homepage project order. Max five. */
+  /** Homepage project order. Max five. Gallery assets live here; facts resolve from products/projects/gtm. */
   featuredSlugs: [
-    { slug: "revenueroles", kind: "product" as const },
-    { slug: "gtm-strato", kind: "project" as const },
-    { slug: "revenue-intelligence-engine", kind: "project" as const },
-    { slug: "aiworks-leads", kind: "project" as const },
-    { slug: "relationship-intelligence-engine", kind: "project" as const },
-  ],
+    {
+      slug: "revenueroles",
+      kind: "product" as const,
+      categoryLabel: "Product",
+      loomId: "revenueroles",
+      image: {
+        src: "/images/work/revenueroles-homepage.png",
+        alt: "RevenueRoles homepage listing technical revenue roles",
+      },
+    },
+    {
+      slug: "gtm-strato",
+      kind: "project" as const,
+      categoryLabel: "Automation",
+      loomId: "gtm-strato",
+      image: {
+        alt: "GTM-Strato ICP Finder interface — screenshot coming soon",
+      },
+    },
+    {
+      slug: "revenue-intelligence-engine",
+      kind: "project" as const,
+      categoryLabel: "Intelligence Engine",
+      loomId: "revenue-intelligence-engine",
+      image: {
+        src: "/images/work/rie-03-scoring.jpg",
+        alt: "Revenue Intelligence Engine scoring stage on the operator console",
+      },
+    },
+    {
+      slug: "aiworks-leads",
+      kind: "project" as const,
+      categoryLabel: "Automation",
+      loomId: "aiworks-leads",
+      image: {
+        alt: "AIworks lead qualification pipeline — screenshot coming soon",
+      },
+    },
+    {
+      slug: "relationship-intelligence-engine",
+      kind: "project" as const,
+      categoryLabel: "Intelligence Engine",
+      loomId: "relationship-intelligence-engine",
+      image: {
+        alt: "Relationship Intelligence Engine dashboard — screenshot coming soon",
+      },
+    },
+  ] as const satisfies readonly FeaturedProjectMeta[],
   jobIntel: {
     title: "GTM job intelligence",
     summary:
@@ -356,6 +420,21 @@ export const homeGtm = {
       title: "GTM-Strato walkthrough",
       description: "Website facts, fit score, and outbound filters.",
       url: "https://www.loom.com/share/285ed7d8d59f4e27af8e116131dad4d5?t=101",
+    },
+    {
+      id: "revenue-intelligence-engine",
+      title: "Revenue Intelligence Engine walkthrough",
+      description: "Scoring, research, and the human approval gate on synthetic accounts.",
+    },
+    {
+      id: "aiworks-leads",
+      title: "AIworks leads walkthrough",
+      description: "Qualification rules, provenance checks, and immutable run folders.",
+    },
+    {
+      id: "relationship-intelligence-engine",
+      title: "Relationship Intelligence Engine walkthrough",
+      description: "Public-source discovery with verification state on every field.",
     },
     {
       id: "agents",
@@ -421,46 +500,109 @@ export function toolLogoUrl(domain: string, size = 64): string {
   return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=${size}`;
 }
 
-/** Featured homepage proofs resolved from products and projects. */
-export function homeFeaturedProofs() {
-  return homeGtm.featuredSlugs
-    .map((entry) => {
-      if (entry.kind === "product") {
-        const product = getProductBySlug(entry.slug);
-        if (!product) return null;
-        return {
-          slug: product.slug,
-          title: product.title,
-          summary: product.summary,
-          href: `/products/${product.slug}`,
-          githubUrl: product.githubUrl,
-          demoUrl: product.demoUrl,
-          kind: "product" as const,
-          loomId: entry.slug === "revenueroles" ? "revenueroles" : undefined,
-        };
-      }
-      const project = getProjectBySlug(entry.slug);
-      if (!project) return null;
-      return {
-        slug: project.slug,
-        title: project.title,
-        summary: project.summary,
-        href: `/work/${project.slug}`,
-        githubUrl: project.links?.github,
-        demoUrl: project.links?.demo,
-        kind: "project" as const,
-        loomId:
-          entry.slug === "gtm-strato"
-            ? "gtm-strato"
-            : entry.slug === "revenue-intelligence-engine"
-              ? "architecture"
-              : undefined,
-      };
-    })
-    .filter((item): item is NonNullable<typeof item> => item !== null);
-}
-
 /** Loom slot by id. */
 export function getLoomSlot(id: string): LoomSlot | undefined {
   return homeGtm.loomSlots.find((slot) => slot.id === id);
+}
+
+/** One featured homepage gallery card, facts resolved from products/projects/gtm proofs. */
+export interface FeaturedProjectCard {
+  slug: string;
+  title: string;
+  summary: string;
+  href: string;
+  githubUrl?: string;
+  demoUrl?: string;
+  kind: "product" | "project";
+  categoryLabel: string;
+  /** Short business-problem line from the GTM proof record. */
+  problem: string;
+  /** Concise build line from the GTM proof blurb. */
+  build: string;
+  technologies: readonly string[];
+  /** Scannable capability labels derived from proof `shows` headings. */
+  capabilities: readonly string[];
+  image: FeaturedProjectImage;
+  loomId: string;
+  loom?: LoomSlot;
+}
+
+/** First sentence of a longer proof string, trimmed for card scan. */
+function cardSentence(text: string, max = 160): string {
+  const clipped = text.trim().split(/(?<=\.)\s/)[0] ?? text.trim();
+  if (clipped.length <= max) return clipped;
+  return `${clipped.slice(0, max - 1).trimEnd()}…`;
+}
+
+/** Capability chip text from a long `shows` line (prefer the clause before a colon). */
+function capabilityLabel(show: string): string {
+  const head = show.split(":")[0]?.trim() ?? show.trim();
+  return head.length > 72 ? `${head.slice(0, 71).trimEnd()}…` : head;
+}
+
+/** Featured homepage proofs resolved from products, projects, and GTM proof copy. */
+export function homeFeaturedProofs(): FeaturedProjectCard[] {
+  const proofsBySlug = new Map(gtmProofs().map((proof) => [proof.slug, proof]));
+  const cards: FeaturedProjectCard[] = [];
+
+  for (const entry of homeGtm.featuredSlugs) {
+    const proof = proofsBySlug.get(entry.slug);
+    const loom = getLoomSlot(entry.loomId);
+    const image: FeaturedProjectImage = {
+      src: "src" in entry.image ? entry.image.src : undefined,
+      alt: entry.image.alt,
+    };
+
+    if (entry.kind === "product") {
+      const product = getProductBySlug(entry.slug);
+      if (!product) continue;
+      const technologies = proof?.stack?.length
+        ? proof.stack
+        : [product.architecture?.frontend, product.architecture?.backend].filter(
+            (value): value is string => Boolean(value),
+          );
+      cards.push({
+        slug: product.slug,
+        title: product.title,
+        summary: product.summary,
+        href: `/products/${product.slug}`,
+        githubUrl: product.githubUrl,
+        demoUrl: product.demoUrl,
+        kind: "product",
+        categoryLabel: entry.categoryLabel,
+        problem: cardSentence(proof?.problem ?? product.summary),
+        build: cardSentence(proof?.blurb ?? product.summary),
+        technologies,
+        capabilities: (proof?.shows ?? []).slice(0, 3).map(capabilityLabel),
+        image,
+        loomId: entry.loomId,
+        loom,
+      });
+      continue;
+    }
+
+    const project = getProjectBySlug(entry.slug);
+    if (!project) continue;
+    cards.push({
+      slug: project.slug,
+      title: project.title,
+      summary: project.summary,
+      href: project.relatedWorkSlug
+        ? `/work/${project.relatedWorkSlug}`
+        : `/projects#${project.slug}`,
+      githubUrl: project.links?.github,
+      demoUrl: project.links?.demo,
+      kind: "project",
+      categoryLabel: entry.categoryLabel,
+      problem: cardSentence(proof?.problem ?? project.summary),
+      build: cardSentence(proof?.blurb ?? project.summary),
+      technologies: (proof?.stack?.length ? proof.stack : project.technologies).slice(0, 6),
+      capabilities: (proof?.shows ?? []).slice(0, 3).map(capabilityLabel),
+      image,
+      loomId: entry.loomId,
+      loom,
+    });
+  }
+
+  return cards;
 }
