@@ -22,9 +22,9 @@ test.describe("human site", () => {
       .getAttribute("content");
     expect(description?.length ?? 0).toBeGreaterThan(50);
 
-    const primary = page.getByRole("navigation", { name: "Primary" });
+    const primary = page.getByRole("navigation", { name: "Primary", exact: true });
     for (const label of ["GTM", "Who is Ayush", "Work", "Products", "Projects", "About"]) {
-      await expect(primary.getByRole("link", { name: label })).toBeVisible();
+      await expect(primary.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
   });
 
@@ -118,8 +118,8 @@ test.describe("human site", () => {
   test("a page link opens the next page at the top", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.getByRole("contentinfo").getByRole("link", { name: "About" }).click();
-    await expect(page).toHaveURL(/\/about\/?$/);
+    await page.getByRole("contentinfo").getByRole("link", { name: "How I Work" }).click();
+    await expect(page).toHaveURL(/\/how-i-work\/?$/);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 

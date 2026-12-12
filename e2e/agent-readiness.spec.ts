@@ -20,7 +20,7 @@ test("homepage role view reorders sections without a second biography", async ({
   await expect(page.getByRole("heading", { level: 1, name: "Ayush Rai" })).toBeVisible();
   await page.getByRole("button", { name: "Hiring" }).click();
   await expect(page).toHaveURL(/audience=recruiter/);
-  await expect(page.getByRole("heading", { name: /Selected work/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /What I've done/i })).toBeVisible();
 });
 
 test("agent view links back to the human page and a markdown URL", async ({ page }) => {
