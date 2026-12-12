@@ -318,6 +318,34 @@ export function buildSearchIndex(): SearchItem[] {
   });
 
   items.push({
+    id: "page:ai-engineering-home",
+    title: "AI Engineer portfolio",
+    type: "capability",
+    summary:
+      "Hiring-focused AI engineering homepage: LLM evaluation, agents, retrieval, human-gated systems, POW labs, and verified project evidence.",
+    href: "/ai-engineering",
+    tags: ["ai", "llm", "agents", "evaluation", "rag", "portfolio"],
+  });
+
+  items.push({
+    id: "page:ai-engineering-about",
+    title: "About · AI engineering",
+    type: "capability",
+    summary: "Ayush Rai as an AI engineer: FoCDoT, Outlier, systems around the model, philosophy.",
+    href: "/ai-engineering/about",
+    tags: ["ai", "about", "focdot", "outlier"],
+  });
+
+  items.push({
+    id: "page:ai-engineering-skills",
+    title: "AI engineering skills",
+    type: "capability",
+    summary: "Skills and technologies for AI engineering with project evidence and honest depth labels.",
+    href: "/ai-engineering/skills",
+    tags: ["ai", "skills", "python", "fastapi", "mcp"],
+  });
+
+  items.push({
     id: "capability:fde",
     title: "Forward deployed engineering",
     type: "capability",

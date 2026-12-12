@@ -1,0 +1,133 @@
+/**
+ * `/ai-engineering/about` — AI engineering personal and professional profile.
+ *
+ * Connects to:
+ * - App.tsx; aiEngineeringAbout + experience/education content
+ * - AiEngineeringLayout chrome; ContactCta, PageSEO
+ */
+import { Link } from "react-router-dom";
+import PageSEO from "../components/site/PageSEO";
+import ContactCta from "../components/site/ContactCta";
+import PageHeader from "../components/editorial/PageHeader";
+import Prose from "../components/editorial/Prose";
+import SectionHeading from "../components/editorial/SectionHeading";
+import {
+  aiEngExperience,
+  aiEngineeringAbout,
+  aiEngineeringHome,
+} from "../content/aiEngineeringHome";
+import { education, person } from "../content";
+
+/** AI Engineering about page. */
+export default function AiEngineeringAboutPage() {
+  const about = aiEngineeringAbout;
+
+  return (
+    <>
+      <PageSEO
+        title="About · AI Engineer"
+        description={about.dek}
+        path={about.path}
+      />
+      <article>
+        <div className="site-shell page-section">
+          <PageHeader label="AI engineering" title="Ayush Rai" dek={about.dek} />
+
+          <section>
+            <SectionHeading title="Introduction" />
+            <Prose>
+              {about.intro.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
+            </Prose>
+          </section>
+
+          <section className="mt-14">
+            <SectionHeading title="Education" />
+            <ul className="space-y-4">
+              {education.map((item) => (
+                <li key={item.slug} className="border border-rule bg-paper-elevated p-4">
+                  <h3 className="font-medium text-ink">{item.degree}</h3>
+                  <p className="text-sm text-ink-muted">
+                    {item.institution}
+                    {item.location ? ` · ${item.location}` : ""}
+                  </p>
+                  {item.grade && (
+                    <p className="mt-1 font-mono text-xs text-ink-faint">{item.grade}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-14">
+            <SectionHeading title="AI engineering journey" />
+            <ol className="space-y-6">
+              {about.journey.map((step) => (
+                <li key={step.heading} className="border-l-2 border-rule pl-4">
+                  <h3 className="font-display text-xl text-ink">{step.heading}</h3>
+                  <p className="mt-2 max-w-measure text-sm leading-relaxed text-ink-muted">
+                    {step.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="mt-14">
+            <SectionHeading title="Experience" />
+            <ol className="space-y-6">
+              {aiEngExperience.map((role) => (
+                <li key={role.slug} id={role.slug} className="scroll-mt-24 border border-rule p-5">
+                  <h3 className="font-display text-xl text-ink">
+                    {role.title} · {role.organization}
+                  </h3>
+                  <p className="mt-1 font-mono text-xs text-ink-faint">
+                    {role.start} → {role.end}
+                  </p>
+                  <p className="mt-3 text-sm text-ink-muted">{role.narrative}</p>
+                </li>
+              ))}
+            </ol>
+            <Link to="/experience" className="btn-action mt-4">
+              Full experience dossier
+            </Link>
+          </section>
+
+          <section className="mt-14 border border-rule bg-paper-elevated p-6">
+            <SectionHeading title="Engineering philosophy" />
+            <p className="max-w-measure font-display text-xl text-ink">
+              {aiEngineeringHome.philosophyTitle}
+            </p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-ink-muted">
+              {aiEngineeringHome.philosophyPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-14">
+            <SectionHeading title="Contact" />
+            <p className="max-w-measure text-sm text-ink-muted">
+              Open to AI engineering roles focused on evaluation systems, LLM product backends,
+              agent tooling, and retrieval quality. Reach me at {person.email} or the links below.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link to="/contact" className="btn-primary">
+                Contact
+              </Link>
+              <Link to="/ai-engineering/data" className="btn-secondary">
+                Projects & data
+              </Link>
+              <Link to="/ai-engineering/skills" className="btn-secondary">
+                Skills
+              </Link>
+            </div>
+          </section>
+
+          <ContactCta prompt="For AI engineering opportunities or technical conversations, use contact or Calendly." />
+        </div>
+      </article>
+    </>
+  );
+}

@@ -1,10 +1,10 @@
 /**
  * Route table for the live site, shared by the browser app and the build-time prerenderer.
  *
- * AppRoutes renders every page lazily inside SiteLayout behind one Suspense fallback, including the
- * domain dossier paths, legacy redirects, and a NotFoundPage catch-all. App wraps it in a
- * BrowserRouter and loads Google Analytics once on mount; entry-server.tsx wraps AppRoutes in a
- * StaticRouter instead, so initGA never runs during prerender.
+ * AppRoutes renders pages behind one Suspense fallback. Most routes use SiteLayout (GTM site
+ * chrome). All `/ai-engineering/*` routes use AiEngineeringLayout (independent microsite chrome).
+ * App wraps routes in BrowserRouter and loads Google Analytics once on mount; entry-server.tsx
+ * wraps AppRoutes in a StaticRouter instead, so initGA never runs during prerender.
  *
  * Connects to:
  * - src/main.tsx renders App; src/entry-server.tsx renders AppRoutes. src/__tests__/App.test.tsx.
@@ -24,6 +24,7 @@ import {
   Routes,
 } from "react-router-dom";
 import SiteLayout from "./components/site/SiteLayout";
+import AiEngineeringLayout from "./components/ai-engineering/AiEngineeringLayout";
 import { initGA } from "./lib/analytics";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -61,6 +62,9 @@ const DevelopersPage = lazy(() => import("./pages/DevelopersPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const DomainPage = lazy(() => import("./pages/DomainPage"));
+const AiEngineeringHomePage = lazy(() => import("./pages/AiEngineeringHomePage"));
+const AiEngineeringAboutPage = lazy(() => import("./pages/AiEngineeringAboutPage"));
+const AiEngineeringSkillsPage = lazy(() => import("./pages/AiEngineeringSkillsPage"));
 const GtmPage = lazy(() => import("./pages/GtmPage"));
 const PowIndexPage = lazy(() => import("./pages/PowIndexPage"));
 const FdePowPage = lazy(() => import("./pages/FdePowPage"));
@@ -94,6 +98,14 @@ export function AppRoutes() {
   return (
       <Suspense fallback={<PageFallback />}>
         <Routes>
+          {/* Independent AI Engineering microsite — own header/footer, no GTM SiteHeader */}
+          <Route path="ai-engineering" element={<AiEngineeringLayout />}>
+            <Route index element={<AiEngineeringHomePage />} />
+            <Route path="about" element={<AiEngineeringAboutPage />} />
+            <Route path="skills" element={<AiEngineeringSkillsPage />} />
+            <Route path="*" element={<DomainPage />} />
+          </Route>
+
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
             <Route path="who-is-ayush" element={<WhoIsAyushPage />} />
@@ -150,8 +162,6 @@ export function AppRoutes() {
             <Route path="pow/ai-research-engineering" element={<AiResearchEngineeringPowPage />} />
             <Route path="pow/ai-research" element={<Navigate to="/pow/ai-research-engineering" replace />} />
             <Route path="pow/ai-data-scientist" element={<AiDataScientistPowPage />} />
-            <Route path="ai-engineering/*" element={<DomainPage />} />
-            <Route path="ai-engineering" element={<DomainPage />} />
             <Route path="software-engineering" element={<DomainPage />} />
             <Route path="software-services" element={<DomainPage />} />
             <Route path="gtm-revops" element={<DomainPage />} />

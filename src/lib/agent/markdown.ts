@@ -42,6 +42,13 @@ import {
   projects,
   recognition,
   renderDomainBody,
+  getDomainByPath,
+  aiEngineeringAbout,
+  aiEngineeringHome,
+  aiEngSkills,
+  aiEngSkillDepthLabels,
+  aiEngProjects,
+  aiEngStats,
   renderGtmBody,
   renderHowIWorkBody,
   POW_PATH,
@@ -983,6 +990,60 @@ function buildPages(): AgentPage[] {
   for (const page of domains) {
     pages.push(doc(page.path, page.h1, page.description, renderDomainBody(page)));
   }
+
+  // Keep /ai-engineering.md as the technical dossier twin (HTML homepage is separate).
+  const aiData = getDomainByPath("/ai-engineering/data");
+  if (aiData) {
+    pages.push(
+      doc(
+        "/ai-engineering",
+        aiData.h1,
+        aiData.description,
+        `${renderDomainBody(aiData)}\n\n> HTML hiring homepage: ${canonicalUrl("/ai-engineering")}. This Markdown twin is the evidence dossier (same body as /ai-engineering/data.md).`,
+      ),
+    );
+  }
+
+  pages.push(
+    doc(
+      "/ai-engineering/about",
+      "About · AI engineering",
+      aiEngineeringAbout.dek,
+      [
+        aiEngineeringAbout.intro.map((p) => p).join("\n\n"),
+        "## Journey",
+        ...aiEngineeringAbout.journey.map((step) => `### ${step.heading}\n\n${step.body}`),
+        "## Philosophy",
+        aiEngineeringHome.philosophyTitle,
+        ...aiEngineeringHome.philosophyPoints.map((point) => `- ${point}`),
+      ].join("\n\n"),
+    ),
+  );
+
+  pages.push(
+    doc(
+      "/ai-engineering/skills",
+      "Skills & tools · AI engineering",
+      "AI engineering skills with tools, application, evidence, and honest depth labels.",
+      [
+        "| Skill | Category | Tools | Application | Evidence | Depth |",
+        "| --- | --- | --- | --- | --- | --- |",
+        ...aiEngSkills.map(
+          (row) =>
+            `| ${row.skill} | ${row.category} | ${row.tools} | ${row.application} | ${row.evidence} | ${aiEngSkillDepthLabels[row.depth]} |`,
+        ),
+        "",
+        "## Featured projects (homepage)",
+        ...aiEngProjects.map(
+          (project) =>
+            `### ${project.number} ${project.title}\n\n${project.problem}\n\n${project.approach}\n\n${project.outcomes}`,
+        ),
+        "",
+        "## Stats",
+        ...aiEngStats.map((stat) => `- **${stat.value}** ${stat.label}: ${stat.context}`),
+      ].join("\n"),
+    ),
+  );
 
   return pages;
 }

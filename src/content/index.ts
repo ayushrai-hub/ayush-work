@@ -82,6 +82,26 @@ export {
   homeDomains,
   renderDomainBody,
 } from "./domains";
+export {
+  aiEngineeringHome,
+  aiEngineeringAbout,
+  aiEngineeringNav,
+  aiEngineeringUtilityNav,
+  aiEngStats,
+  aiEngDomainCards,
+  aiEngProjects,
+  aiEngMoreProjects,
+  aiEngPowLabs,
+  aiEngExperience,
+  aiEngSkills,
+  aiEngSkillDepthLabels,
+} from "./aiEngineeringHome";
+export type {
+  AiEngStat,
+  AiEngDomainCard,
+  AiEngProjectCard,
+  AiEngSkillRow,
+} from "./aiEngineeringHome";
 export type {
   DomainAgentAccess,
   DomainBenchmarkRow,

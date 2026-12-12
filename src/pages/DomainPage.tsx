@@ -1,7 +1,7 @@
 /**
- * Domain dossier pages: `/ai-engineering` and its children `/ai-engineering/{llm-evaluation,
+ * Domain dossier pages: `/ai-engineering/data` and its siblings `/ai-engineering/{llm-evaluation,
  * rlhf,llm-systems,agents,rag}`, `/software-engineering`, `/gtm-revops`, `/software-services`,
- * `/experience`, and `/open-source`.
+ * `/experience`, and `/open-source`. AI engineering routes render inside AiEngineeringLayout.
  *
  * Renders each `DomainRecord` in full engineering depth:
  * - Breadcrumbs, PageHeader, and evidence level badge
@@ -17,9 +17,9 @@
  * - Child sub-domains ("In this section"), concise prose sections, experience/repo lists, evidence, related links, reading, and named gaps.
  *
  * Connects to:
- * - Routed in src/App.tsx as `ai-engineering`, `ai-engineering/*`, `software-engineering`,
- *   `gtm-revops`, `software-services`, `experience`, and `open-source`. Every `domains[].path` is prerendered
- *   and listed in the sitemap via src/lib/publicRoutes.ts.
+ * - Routed in src/App.tsx under AiEngineeringLayout (`ai-engineering/*` dossiers) and SiteLayout
+ *   (`software-engineering`, `gtm-revops`, `software-services`, `experience`, `open-source`).
+ *   Every `domains[].path` is prerendered and listed in the sitemap via src/lib/publicRoutes.ts.
  * - Content from src/content (`getDomainByPath`, `childDomains`, `evidenceLevelLabels`,
  *   `domainSkillStatusLabels` from domains.ts; `experience`, `products`, `projects`, `person`,
  *   `pageUpdatedAt("domains")`) and src/lib/canonical.ts.
@@ -53,7 +53,7 @@ import { softwareServicesFaqNode, softwareServicesNode } from "../lib/structured
 /** Maps a domain dossier path to a primary visual record slug in `src/content/visuals.ts`. */
 const DOMAIN_VISUAL_SLUG: Record<string, string> = {
   "/gtm-revops": "revenueroles",
-  "/ai-engineering": "revenue-intelligence-engine",
+  "/ai-engineering/data": "revenue-intelligence-engine",
   "/ai-engineering/llm-evaluation": "gtm-strato",
   "/ai-engineering/rlhf": "aiworks-leads",
   "/ai-engineering/llm-systems": "medvoice",
@@ -99,16 +99,24 @@ export default function DomainPage() {
   const page = getDomainByPath(pathname);
   if (!page) return <NotFoundPage />;
 
-  const crumbs = [{ name: "Home", path: "/" }];
+  const isAiMicrosite = page.path.startsWith("/ai-engineering");
+  const crumbs = isAiMicrosite
+    ? [{ name: "AI Engineering", path: "/ai-engineering" }]
+    : [{ name: "Home", path: "/" }];
   const parts = page.path.split("/").filter(Boolean);
   let acc = "";
   for (const part of parts) {
     acc += `/${part}`;
+    if (acc === "/ai-engineering") continue;
     const match = getDomainByPath(acc);
     crumbs.push({ name: match?.title ?? part, path: acc });
   }
 
-  const children = childDomains(page.path);
+  /** Topic children hang under /ai-engineering/; the data dossier is a sibling, not a parent. */
+  const children =
+    page.path === "/ai-engineering/data"
+      ? childDomains("/ai-engineering").filter((child) => child.path !== page.path)
+      : childDomains(page.path);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [

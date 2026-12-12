@@ -177,13 +177,13 @@ export const evidenceLevelLabels: Record<EvidenceLevel, string> = {
  */
 export const domains: DomainRecord[] = [
   {
-    path: "/ai-engineering",
-    title: "AI engineering",
-    h1: "AI engineering",
+    path: "/ai-engineering/data",
+    title: "AI engineering data",
+    h1: "AI engineering · projects & data",
     label: "AI × Automation × GTM × Revenue",
     showOnHome: true,
     description:
-      "Ayush Rai on AI engineering: LLM evaluation rubrics, RLHF preference data, fact-vs-hypothesis grounding, deterministic 100-point scoring, and human-gated AI products.",
+      "Ayush Rai on AI engineering: LLM evaluation rubrics, RLHF preference data, fact-vs-hypothesis grounding, deterministic 100-point scoring, and human-gated AI products. Technical evidence dossier (homepage lives at /ai-engineering).",
     dek: "Models propose; deterministic code and human gates decide what sticks. Contract LLM evaluation plus shipped revenue and billing workflows.",
     evidenceLevel: "mixed",
     stats: [
@@ -311,6 +311,10 @@ export const domains: DomainRecord[] = [
         links: [
           { href: "/work/gtm-strato", label: "Case study" },
           { href: "https://github.com/ayushrai-hub/GTM-Strato", label: "GitHub repo" },
+          {
+            href: "https://www.loom.com/share/285ed7d8d59f4e27af8e116131dad4d5?t=101",
+            label: "Loom walkthrough",
+          },
           { href: "/gtm#gtm-gtm-strato", label: "GTM showcase" },
         ],
       },
@@ -386,7 +390,7 @@ export const domains: DomainRecord[] = [
         heading: "Operating rule: the model is not the system of record",
         paragraphs: [
           "Across every AI build on this site, the boundary is identical: language models read messy text, propose candidate fields, or draft research summaries at temperature 0. They never assign priority scores, compute tax, merge duplicate identities, or write directly to an external database without a deterministic check and a human gate.",
-          "The child pages below split contract evaluation work (/ai-engineering/llm-evaluation, /ai-engineering/rlhf) from product architectures (/ai-engineering/llm-systems, /ai-engineering/agents) and boundary investigations (/ai-engineering/rag).",
+          "The hiring homepage is /ai-engineering. This page is the evidence dossier. Topic pages split contract evaluation (/ai-engineering/llm-evaluation, /ai-engineering/rlhf) from product architectures (/ai-engineering/llm-systems, /ai-engineering/agents) and boundary investigations (/ai-engineering/rag).",
         ],
       },
     ],
@@ -418,6 +422,9 @@ export const domains: DomainRecord[] = [
       },
     ],
     related: [
+      { href: "/ai-engineering", label: "AI engineering home" },
+      { href: "/ai-engineering/about", label: "About (AI engineering)" },
+      { href: "/ai-engineering/skills", label: "Skills & tools" },
       { href: "/ai-engineering/llm-evaluation", label: "LLM evaluation" },
       { href: "/ai-engineering/rlhf", label: "RLHF and preference feedback" },
       { href: "/ai-engineering/llm-systems", label: "LLM systems" },
@@ -674,7 +681,8 @@ export const domains: DomainRecord[] = [
     ],
     related: [
       { href: "/ai-engineering/rlhf", label: "RLHF and preference feedback" },
-      { href: "/ai-engineering", label: "AI engineering hub" },
+      { href: "/ai-engineering/data", label: "AI engineering data" },
+      { href: "/ai-engineering", label: "AI engineering home" },
       { href: "/work/medvoice", label: "MedVoice, where the model does not decide" },
       { href: "/pow/ai-benchmark", label: "EVALFORGE demonstration" },
       { href: "/pow/ai-research-engineering", label: "Harbor Meter research lab" },
@@ -905,7 +913,8 @@ export const domains: DomainRecord[] = [
       { href: "/ai-engineering/llm-evaluation", label: "LLM evaluation" },
       { href: "/pow/ai-benchmark", label: "EVALFORGE benchmark lab" },
       { href: "/notes/eval-is-the-job", label: "Evaluation is the job" },
-      { href: "/ai-engineering", label: "AI engineering hub" },
+      { href: "/ai-engineering/data", label: "AI engineering data" },
+      { href: "/ai-engineering", label: "AI engineering home" },
     ],
     reading: [
       {
@@ -1171,7 +1180,8 @@ export const domains: DomainRecord[] = [
     ],
     related: [
       { href: "/ai-engineering/agents", label: "Agents" },
-      { href: "/ai-engineering", label: "AI engineering hub" },
+      { href: "/ai-engineering/data", label: "AI engineering data" },
+      { href: "/ai-engineering", label: "AI engineering home" },
       { href: "/gtm", label: "GTM engineering" },
       { href: "/products", label: "Products" },
     ],
@@ -1397,7 +1407,8 @@ export const domains: DomainRecord[] = [
     related: [
       { href: "/ai-engineering/llm-systems", label: "LLM systems" },
       { href: "/ai-engineering/llm-evaluation", label: "LLM evaluation" },
-      { href: "/ai-engineering", label: "AI engineering hub" },
+      { href: "/ai-engineering/data", label: "AI engineering data" },
+      { href: "/ai-engineering", label: "AI engineering home" },
       { href: "/pow/agentic-ai", label: "Agentic AI proof of work" },
       { href: "/gtm", label: "GTM engineering" },
     ],
@@ -1614,7 +1625,8 @@ export const domains: DomainRecord[] = [
       },
     ],
     related: [
-      { href: "/ai-engineering", label: "AI engineering hub" },
+      { href: "/ai-engineering/data", label: "AI engineering data" },
+      { href: "/ai-engineering", label: "AI engineering home" },
       { href: "/pow/ai-research-engineering", label: "AI research engineering POW" },
       { href: "/research", label: "Research" },
       { href: "/ai-engineering/llm-evaluation", label: "LLM evaluation" },

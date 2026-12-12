@@ -121,7 +121,7 @@ The REST API, `/ask`, and MCP server are public and unauthenticated. See `/auth.
 
 ## Domains
 
-Evidence-backed dossiers live under `/ai-engineering`, `/software-engineering`, `/gtm-revops`, `/software-services`, `/experience`, and `/open-source`. They are generated from `src/content/domains.ts`. There is no `/ai-engineering/inference` or `/software-engineering/distributed-systems` page: those topics are gaps, not empty URLs. There is no published SDK package or OAuth login. Pricing for the public API is documented at `/pricing.md` (free; no paid tiers).
+AI Engineering hiring homepage is `/ai-engineering` (about `/ai-engineering/about`, skills `/ai-engineering/skills`). The evidence dossier that used to live at `/ai-engineering` is at `/ai-engineering/data`; `/ai-engineering.md` remains that technical dossier twin. Other evidence-backed dossiers live under `/software-engineering`, `/gtm-revops`, `/software-services`, `/experience`, and `/open-source` (`src/content/domains.ts`). There is no `/ai-engineering/inference` or `/software-engineering/distributed-systems` page: those topics are gaps, not empty URLs. There is no published SDK package or OAuth login. Pricing for the public API is documented at `/pricing.md` (free; no paid tiers).
 
 ## Working in this repo
 

@@ -110,6 +110,9 @@ export default function HomePage() {
               <Link to="/gtm" className="btn-primary">
                 GTM engineering
               </Link>
+              <Link to="/ai-engineering" className="btn-secondary">
+                AI Engineering
+              </Link>
               <a href="#gtm-architecture" className="btn-secondary">
                 Systems architecture
               </a>
