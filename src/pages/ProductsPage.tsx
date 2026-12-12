@@ -64,10 +64,10 @@ function ProductRow({ product }: { product: Product }) {
           />
         </div>
       )}
-      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <p className="mt-3 flex flex-wrap gap-2">
         <Link
           to={`/products/${product.slug}`}
-          className="link-accent"
+          className="btn-action"
           aria-label={`${product.title} product detail`}
         >
           Product detail
@@ -77,10 +77,10 @@ function ProductRow({ product }: { product: Product }) {
             href={product.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-accent"
+            className="btn-action"
             aria-label={`${product.title} live site`}
           >
-            Live site
+            Live site ↗
           </a>
         )}
         {product.githubUrl && (
@@ -88,22 +88,22 @@ function ProductRow({ product }: { product: Product }) {
             href={product.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-accent"
+            className="btn-action"
             aria-label={`${product.title} source repository`}
           >
-            Source repository
+            Source repository ↗
           </a>
         )}
         {product.log.length > 0 && (
           <Link
             to={`/products/${product.slug}/log`}
-            className="link-accent"
+            className="btn-action"
             aria-label={`${product.title} build log`}
           >
             Build log
           </Link>
         )}
-        <WorkflowExploreButton slug={product.slug} className="link-accent" />
+        <WorkflowExploreButton slug={product.slug} className="btn-action" />
       </p>
     </li>
   );

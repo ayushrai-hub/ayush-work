@@ -96,21 +96,17 @@ export default function ExploreProjectsPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-ink-muted">
-            Full indexes:{" "}
-            <Link to="/work" className="link-accent">
+          <nav className="mt-6 flex flex-wrap gap-2" aria-label="Full indexes">
+            <Link to="/work" className="btn-action">
               Work
             </Link>
-            ,{" "}
-            <Link to="/products" className="link-accent">
+            <Link to="/products" className="btn-action">
               Products
             </Link>
-            ,{" "}
-            <Link to="/projects" className="link-accent">
+            <Link to="/projects" className="btn-action">
               Projects
             </Link>
-            .
-          </p>
+          </nav>
         </section>
       </article>
     </>

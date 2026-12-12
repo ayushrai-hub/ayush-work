@@ -43,7 +43,7 @@ import type { Run } from "../lib/orbit/types";
 /** External link that opens in a new tab. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );
@@ -114,7 +114,7 @@ export default function AgenticPowPage() {
           <p className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <ExternalLink href={person.primaryProfiles.github}>GitHub</ExternalLink>
             <ExternalLink href={person.primaryProfiles.linkedin}>LinkedIn</ExternalLink>
-            <Link to="/" className="link-underline">ayushrai.site</Link>
+            <Link to="/" className="btn-action">ayushrai.site</Link>
           </p>
           <div className="mt-6">
             <PowNav />
@@ -276,7 +276,7 @@ export default function AgenticPowPage() {
                 <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                   {item.links.map((link) => (
                     link.href.startsWith("/")
-                      ? <Link key={link.href} to={link.href} className="link-underline">{link.label}</Link>
+                      ? <Link key={link.href} to={link.href} className="btn-action">{link.label}</Link>
                       : <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>
                   ))}
                 </p>
@@ -295,7 +295,7 @@ export default function AgenticPowPage() {
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <ExternalLink href={person.primaryProfiles.github}>GitHub</ExternalLink>
             <ExternalLink href={person.primaryProfiles.linkedin}>LinkedIn</ExternalLink>
-            <Link to="/" className="link-underline">Personal site</Link>
+            <Link to="/" className="btn-action">Personal site</Link>
           </p>
         </section>
       </article>

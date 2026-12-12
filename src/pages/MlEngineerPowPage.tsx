@@ -28,7 +28,7 @@ import { canonicalUrl, personId, websiteId } from "../lib/canonical";
 /** External profile link. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );
@@ -92,7 +92,7 @@ export default function MlEngineerPowPage() {
             <ExternalLink href={person.primaryProfiles.linkedin}>LinkedIn</ExternalLink>
           </li>
           <li>
-            <Link to="/" className="link-underline">
+            <Link to="/" className="btn-action">
               {person.siteUrl.replace("https://", "")}
             </Link>
           </li>
@@ -112,7 +112,7 @@ export default function MlEngineerPowPage() {
             ["#retraining", "Retraining"],
             ["#architecture", "Architecture"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="link-underline text-ink-muted">
+            <a key={href} href={href} className="btn-action text-ink-muted">
               {label}
             </a>
           ))}

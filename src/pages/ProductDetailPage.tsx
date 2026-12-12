@@ -93,15 +93,15 @@ export default function ProductDetailPage() {
           <p>{product.stageExplanation}</p>
         </Prose>
 
-        <p className="mb-10 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <p className="mb-10 flex flex-wrap gap-2">
           {product.demoUrl && (
             <a
               href={product.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-accent"
+              className="btn-action"
             >
-              Live site
+              Live site ↗
             </a>
           )}
           {product.githubUrl && (
@@ -109,25 +109,22 @@ export default function ProductDetailPage() {
               href={product.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-accent"
+              className="btn-action"
             >
-              Source repository
+              Source repository ↗
             </a>
           )}
           {product.relatedWorkSlug && (
-            <Link
-              to={`/work/${product.relatedWorkSlug}`}
-              className="link-accent"
-            >
+            <Link to={`/work/${product.relatedWorkSlug}`} className="btn-action">
               Case study
             </Link>
           )}
           {product.log.length > 0 && (
-            <Link to={`/products/${product.slug}/log`} className="link-accent">
+            <Link to={`/products/${product.slug}/log`} className="btn-action">
               Build log
             </Link>
           )}
-          <WorkflowExploreButton slug={product.slug} className="link-accent" />
+          <WorkflowExploreButton slug={product.slug} className="btn-action" />
         </p>
 
         {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (
@@ -246,7 +243,7 @@ export default function ProductDetailPage() {
             <Prose>
               <p>
                 No verified build-log entries yet.{" "}
-                <Link to={`/products/${product.slug}/log`} className="link-accent">
+                <Link to={`/products/${product.slug}/log`} className="btn-action">
                   The log page
                 </Link>{" "}
                 stays empty until a date is backed by a repository record or a
@@ -262,7 +259,7 @@ export default function ProductDetailPage() {
         />
 
         <p className="mt-12">
-          <Link to="/products" className="link-accent">
+          <Link to="/products" className="btn-action">
             All products
           </Link>
         </p>

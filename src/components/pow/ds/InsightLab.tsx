@@ -201,7 +201,7 @@ export default function InsightLab() {
               {visible.map((row) => (
                 <tr key={row.id} className="border-b border-rule">
                   <td className="px-2 py-1.5">
-                    <button type="button" className="link-underline" onClick={() => setOpenId(row.id)}>
+                    <button type="button" className="btn-action" onClick={() => setOpenId(row.id)}>
                       {row.productName}
                     </button>
                   </td>

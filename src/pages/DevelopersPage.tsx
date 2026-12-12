@@ -89,16 +89,16 @@ export default function DevelopersPage() {
         ))}
         <section className="mt-10">
           <SectionHeading title="Resources" />
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap gap-2">
             {RESOURCES.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="link-accent">
+                <a href={item.href} className="btn-action">
                   {item.label}
                 </a>
               </li>
             ))}
             <li>
-              <Link to="/" className="link-accent">
+              <Link to="/" className="btn-action">
                 Back to the site
               </Link>
             </li>

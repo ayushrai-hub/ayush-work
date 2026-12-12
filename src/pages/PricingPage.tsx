@@ -100,17 +100,17 @@ export default function PricingPage() {
           </Prose>
         </section>
 
-        <nav className="mt-12 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Pricing related">
-          <a href="/pricing.md" className="link-underline">
+        <nav className="mt-12 flex flex-wrap gap-2" aria-label="Pricing related">
+          <a href="/pricing.md" className="btn-action">
             pricing.md
           </a>
-          <a href="/auth.md" className="link-underline">
+          <a href="/auth.md" className="btn-action">
             auth.md
           </a>
-          <Link to="/developers" className="link-underline">
+          <Link to="/developers" className="btn-action">
             Developers
           </Link>
-          <a href="/openapi.json" className="link-underline">
+          <a href="/openapi.json" className="btn-action">
             OpenAPI
           </a>
         </nav>

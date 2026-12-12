@@ -78,10 +78,10 @@ export default function ProductLogPage() {
         )}
 
         <p className="mt-12 flex flex-wrap gap-4">
-          <Link to={`/products/${product.slug}`} className="link-accent">
+          <Link to={`/products/${product.slug}`} className="btn-action">
             ← Product overview
           </Link>
-          <Link to="/products" className="link-accent">
+          <Link to="/products" className="btn-action">
             All products
           </Link>
         </p>

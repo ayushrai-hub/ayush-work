@@ -147,7 +147,7 @@ describe("AI data scientist page", () => {
     await renderPage();
     expect(screen.getByText(/Northline Goods is fictional/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Data" })).toHaveAttribute("href", "/pow/ai-data-scientist");
-    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/ayushrai-hub");
+    expect(screen.getAllByRole("link", { name: "GitHub" })[0]).toHaveAttribute("href", "https://github.com/ayushrai-hub");
     const margin = screen.getByText(/Assumed contribution margin:/);
     expect(margin.textContent).toContain("272.00");
     await user.clear(screen.getByLabelText("Candidate price"));

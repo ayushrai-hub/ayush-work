@@ -114,7 +114,7 @@ function CountBar({
 /** External link that opens in a new tab. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );
@@ -166,7 +166,7 @@ export default function ResearchNotebook() {
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {JUMPS.map(([id, label]) => (
             <li key={id}>
-              <a href={`#${id}`} className="link-underline">
+              <a href={`#${id}`} className="btn-action">
                 {label}
               </a>
             </li>
@@ -509,7 +509,7 @@ export default function ResearchNotebook() {
           <ul className="mt-2 space-y-2 text-sm">
             {sliceRows.map((row) => (
               <li key={row.id}>
-                <button type="button" className="link-underline text-left" onClick={() => setOpenId(row.id)}>
+                <button type="button" className="btn-action text-left" onClick={() => setOpenId(row.id)}>
                   {row.id}
                 </button>
                 <span className="text-ink-muted">, {row.question}</span>

@@ -86,24 +86,24 @@ export default function AiResearchEngineeringPowPage() {
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <li>
-              <a href={person.primaryProfiles.github} className="link-underline" target="_blank" rel="noopener noreferrer">
+              <a href={person.primaryProfiles.github} className="btn-action" target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
             </li>
             <li>
-              <a href={person.primaryProfiles.linkedin} className="link-underline" target="_blank" rel="noopener noreferrer">
+              <a href={person.primaryProfiles.linkedin} className="btn-action" target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
             </li>
             <li>
-              <Link to="/" className="link-underline">
+              <Link to="/" className="btn-action">
                 ayushrai.site
               </Link>
             </li>
             <li>
               <a
                 href="https://github.com/ayushrai-hub/OpenAI-RLHF"
-                className="link-underline"
+                className="btn-action"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -111,7 +111,7 @@ export default function AiResearchEngineeringPowPage() {
               </a>
             </li>
             <li>
-              <a href="https://agenyra.space/" className="link-underline" target="_blank" rel="noopener noreferrer">
+              <a href="https://agenyra.space/" className="btn-action" target="_blank" rel="noopener noreferrer">
                 AGENYRA
               </a>
             </li>

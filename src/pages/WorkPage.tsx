@@ -85,11 +85,7 @@ export default function WorkPage() {
               type="button"
               onClick={() => setFilter(f.value)}
               aria-pressed={filter === f.value}
-              className={`rounded-sm px-3 py-1.5 text-sm border transition-colors ${
-                filter === f.value
-                  ? "border-ink bg-ink text-paper-elevated"
-                  : "border-rule text-ink-muted hover:border-ink hover:text-ink"
-              }`}
+              className={`btn ${filter === f.value ? "btn-active" : ""}`}
             >
               {f.label}
             </button>

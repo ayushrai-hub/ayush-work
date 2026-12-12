@@ -72,51 +72,51 @@ export default function HomePage() {
               className="mt-3"
             />
             <nav
-              className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
+              className="mt-5 flex flex-wrap items-center gap-2"
               aria-label="Primary links"
             >
               <a
                 href={person.primaryProfiles.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline"
+                className="btn-action"
               >
-                GitHub
+                GitHub ↗
               </a>
               <a
                 href={person.primaryProfiles.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline"
+                className="btn-action"
               >
-                LinkedIn
+                LinkedIn ↗
               </a>
-              <a href={`mailto:${person.email}`} className="link-underline">
-                Email
+              <a href={`mailto:${person.email}`} className="btn-action">
+                Email ↗
               </a>
               <a
                 href={person.primaryProfiles.cal}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline"
+                className="btn-action"
               >
-                Calendly
+                Calendly ↗
               </a>
-              <Link to="/who-is-ayush" className="link-underline">
+              <Link to="/who-is-ayush" className="btn-action">
                 Who is Ayush?
               </Link>
             </nav>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-2">
               <Link to="/gtm" className="btn-primary">
                 GTM engineering
               </Link>
               <a href="#gtm-architecture" className="btn-secondary">
                 Systems architecture
               </a>
-              <Link to="/contact" className="btn-ghost">
+              <Link to="/contact" className="btn-secondary">
                 Contact
               </Link>
-              <Link to="/explore-projects" className="btn-ghost">
+              <Link to="/explore-projects" className="btn-secondary">
                 All projects
               </Link>
             </div>

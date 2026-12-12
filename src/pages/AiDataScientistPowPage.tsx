@@ -28,13 +28,13 @@ function External({ href, children }: { href: string; children: string }) {
   const external = href.startsWith("http");
   if (!external) {
     return (
-      <Link to={href} className="link-underline">
+      <Link to={href} className="btn-action">
         {children}
       </Link>
     );
   }
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );

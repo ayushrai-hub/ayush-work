@@ -50,7 +50,7 @@ const EVIDENCE_LABEL: Record<CloudEvidence, string> = {
 /** External link that opens in a new tab. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );

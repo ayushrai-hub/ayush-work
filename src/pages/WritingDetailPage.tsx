@@ -47,7 +47,7 @@ export default function WritingDetailPage() {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-accent"
+                className="btn-action"
               >
                 Open on original publication
               </a>
@@ -74,7 +74,7 @@ export default function WritingDetailPage() {
         <PageHeader title={item.title} dek={item.summary} />
         <EmptyNote />
         <p className="mt-8">
-          <Link to="/writing" className="link-accent">
+          <Link to="/writing" className="btn-action">
             ← Writing
           </Link>
         </p>

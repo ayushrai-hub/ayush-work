@@ -72,13 +72,13 @@ const DOMAIN_VISUAL_SLUG: Record<string, string> = {
 function CrumbLink({ href, children }: { href: string; children: string }) {
   if (href.startsWith("http")) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+      <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
         {children}
       </a>
     );
   }
   return (
-    <Link to={href} className="link-underline">
+    <Link to={href} className="btn-action">
       {children}
     </Link>
   );
@@ -156,7 +156,7 @@ export default function DomainPage() {
                 {index === crumbs.length - 1 ? (
                   <span className="text-ink">{crumb.name}</span>
                 ) : (
-                  <Link to={crumb.path} className="link-underline">
+                  <Link to={crumb.path} className="btn-action">
                     {crumb.name}
                   </Link>
                 )}
@@ -520,7 +520,7 @@ export default function DomainPage() {
                 </code>
                 <p className="mt-1 text-xs text-ink-muted">
                   POST <code>/api/mcp</code> or <code>/api/mcp/docs</code> ·{" "}
-                  <Link to="/developers" className="link-underline">
+                  <Link to="/developers" className="btn-action">
                     Developer docs
                   </Link>
                 </p>
@@ -612,7 +612,7 @@ export default function DomainPage() {
                     href={repo.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline font-medium"
+                    className="btn-action font-medium"
                   >
                     {repo.label}
                   </a>

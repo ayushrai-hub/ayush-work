@@ -44,7 +44,7 @@ export default function WritingPage() {
                 href={person.primaryProfiles.medium}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-accent"
+                className="btn-action"
               >
                 Medium
               </a>

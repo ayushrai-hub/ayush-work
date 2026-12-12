@@ -153,7 +153,7 @@ export default function AboutPage() {
             </div>
           </div>
           <p className="mt-6 text-sm">
-            <Link to="/how-i-work" className="link-accent">
+            <Link to="/how-i-work" className="btn-action">
               See the full learning playbook, reading habits, and all video slots
             </Link>
           </p>
@@ -201,7 +201,7 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <Link to="/education" className="link-accent text-sm mt-4 inline-block">
+          <Link to="/education" className="btn-action mt-4">
             Full education list
           </Link>
         </section>
@@ -223,7 +223,7 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <Link to="/leadership" className="link-accent text-sm mt-4 inline-block">
+          <Link to="/leadership" className="btn-action mt-4">
             More leadership
           </Link>
         </section>
@@ -252,7 +252,7 @@ export default function AboutPage() {
         <ContactCta prompt="For hiring, contract evaluation, or product-building conversations, use contact, resume, or Calendly." />
 
         <p className="mt-12">
-          <Link to="/timeline" className="link-accent">
+          <Link to="/timeline" className="btn-action">
             Explore timeline
           </Link>
         </p>

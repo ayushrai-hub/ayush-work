@@ -75,15 +75,15 @@ export default function WorkDetailPage() {
           ]}
         />
 
-        <p className="mb-8 flex flex-wrap gap-4 text-sm">
+        <p className="mb-8 flex flex-wrap gap-2">
           {item.links?.demo && (
             <a
               href={item.links.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-accent"
+              className="btn-action"
             >
-              Live / demo
+              Live / demo ↗
             </a>
           )}
           {item.links?.github && (
@@ -91,9 +91,9 @@ export default function WorkDetailPage() {
               href={item.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-accent"
+              className="btn-action"
             >
-              Source repository
+              Source repository ↗
             </a>
           )}
           {products
@@ -102,12 +102,12 @@ export default function WorkDetailPage() {
               <Link
                 key={product.slug}
                 to={`/products/${product.slug}`}
-                className="link-accent"
+                className="btn-action"
               >
                 Product page
               </Link>
             ))}
-          <WorkflowExploreButton slug={item.slug} className="link-accent" />
+          <WorkflowExploreButton slug={item.slug} className="btn-action" />
         </p>
 
         {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (
@@ -169,7 +169,7 @@ export default function WorkDetailPage() {
         />
 
         <p className="mt-12">
-          <Link to="/work" className="link-accent">
+          <Link to="/work" className="btn-action">
             ← All work
           </Link>
         </p>

@@ -56,7 +56,7 @@ export default function NowPage() {
         <NowList title="Priorities" items={now.priorities} />
 
         <p className="mt-8">
-          <Link to="/" className="link-accent">
+          <Link to="/" className="btn-action">
             ← Home
           </Link>
         </p>

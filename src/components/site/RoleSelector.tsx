@@ -43,11 +43,7 @@ export default function RoleSelector() {
             type="button"
             aria-pressed={current === audience.id}
             onClick={() => select(audience.id)}
-            className={`rounded-sm border px-3 py-1.5 text-sm transition-colors ${
-              current === audience.id
-                ? "border-ink bg-ink text-paper-elevated"
-                : "border-rule text-ink-muted hover:border-ink hover:text-ink"
-            }`}
+            className={`btn ${current === audience.id ? "btn-active" : ""}`}
           >
             {audience.label}
           </button>

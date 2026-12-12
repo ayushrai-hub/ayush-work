@@ -89,13 +89,13 @@ export default function AgentView() {
         <h1 className="font-display text-3xl text-ink">No agent view for this page</h1>
         <p className="mt-4 max-w-measure text-ink-muted">
           This path does not have a Markdown twin. The index of pages that do is{" "}
-          <a href="/llms.txt" className="link-accent">
+          <a href="/llms.txt" className="btn-action">
             llms.txt
           </a>
           .
         </p>
         <p className="mt-6">
-          <Link to={pathname} className="link-accent">
+          <Link to={pathname} className="btn-action">
             Human view
           </Link>
         </p>
@@ -114,13 +114,13 @@ export default function AgentView() {
       </Helmet>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h1 className="font-display text-3xl text-ink">Agent view</h1>
-        <Link to={pathname} className="link-accent text-sm">
+        <Link to={pathname} className="btn-action">
           Human view
         </Link>
       </div>
       <p className="mt-3 max-w-measure text-sm text-ink-muted">
         The same public copy as this page, as Markdown. Direct URL:{" "}
-        <a href={filePath} className="link-accent">
+        <a href={filePath} className="btn-action">
           {filePath}
         </a>
       </p>

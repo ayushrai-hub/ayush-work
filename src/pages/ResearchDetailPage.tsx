@@ -102,7 +102,7 @@ export default function ResearchDetailPage() {
         )}
 
         <p className="mt-12">
-          <Link to="/research" className="link-accent">
+          <Link to="/research" className="btn-action">
             ← All research
           </Link>
         </p>

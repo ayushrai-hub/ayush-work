@@ -140,11 +140,7 @@ export default function ContactPage() {
                 role="radio"
                 aria-checked={intent === i.id}
                 onClick={() => setIntent(i.id)}
-                className={`rounded-sm border px-3 py-1.5 text-sm ${
-                  intent === i.id
-                    ? "border-ink bg-ink text-paper-elevated"
-                    : "border-rule text-ink-muted hover:border-ink"
-                }`}
+                className={`btn ${intent === i.id ? "btn-active" : ""}`}
               >
                 {i.label}
               </button>
@@ -223,7 +219,7 @@ export default function ContactPage() {
           </div>
           <p className="text-sm text-ink-muted">
             The form sends your message by email and does not store it. See{" "}
-            <Link to="/privacy" className="link-accent">
+            <Link to="/privacy" className="btn-action">
               privacy
             </Link>
             .

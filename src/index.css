@@ -170,67 +170,112 @@
     text-decoration-color: var(--accent);
   }
 
-  /* Base button; the btn-* variants below @apply it. */
+  /*
+   * Shared button system — technical-docs chips.
+   * Light paper fill, thin grey border, monospace label, square-ish corners.
+   * Variants keep the same identity; primary is only a stronger border/ink weight.
+   */
   .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, var(--rule));
+    border-radius: 0.125rem;
+    background: color-mix(in srgb, var(--bg-elevated) 92%, var(--ink) 2%);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-decoration: none;
     white-space: nowrap;
-    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out);
+  }
+
+  .btn:hover {
+    border-color: color-mix(in srgb, var(--ink) 32%, var(--rule));
+    background: color-mix(in srgb, var(--bg-elevated) 82%, var(--ink) 5%);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 
   .btn-primary {
     @apply btn;
-    white-space: nowrap;
-    border: 1px solid color-mix(in srgb, var(--accent) 70%, var(--ink));
-    background: var(--accent);
-    color: var(--bg-elevated);
-    box-shadow: 0 1px 0 color-mix(in srgb, #fff 18%, transparent) inset;
-    transition:
-      background-color var(--dur-short) var(--ease-out),
-      border-color var(--dur-short) var(--ease-out),
-      box-shadow var(--dur-short) var(--ease-out);
+    border-color: color-mix(in srgb, var(--ink) 28%, var(--rule));
+    background: var(--bg-elevated);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent);
   }
 
   .btn-primary:hover {
-    background: color-mix(in srgb, var(--accent) 82%, var(--ink));
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--ink));
-    box-shadow: 0 8px 20px -14px color-mix(in srgb, var(--accent) 65%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 42%, var(--rule));
+    background: color-mix(in srgb, var(--bg-elevated) 88%, var(--ink) 4%);
+    color: var(--ink);
   }
 
   .btn-secondary {
     @apply btn;
-    white-space: nowrap;
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--rule));
-    background: color-mix(in srgb, var(--bg-elevated) 88%, var(--accent) 4%);
-    color: var(--ink);
-    transition:
-      background-color var(--dur-short) var(--ease-out),
-      border-color var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out),
-      box-shadow var(--dur-short) var(--ease-out);
   }
 
   .btn-secondary:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
-    background: color-mix(in srgb, var(--accent-soft) 70%, var(--bg-elevated));
+    border-color: color-mix(in srgb, var(--ink) 32%, var(--rule));
+    background: color-mix(in srgb, var(--bg-elevated) 82%, var(--ink) 5%);
     color: var(--ink);
-    box-shadow: 0 6px 16px -14px color-mix(in srgb, var(--ink) 35%, transparent);
   }
 
   .btn-ghost {
     @apply btn;
-    white-space: nowrap;
-    border: 1px solid transparent;
+    border-color: transparent;
     background: transparent;
     color: var(--ink-muted);
-    transition:
-      color var(--dur-short) var(--ease-out),
-      background-color var(--dur-short) var(--ease-out),
-      border-color var(--dur-short) var(--ease-out);
+    box-shadow: none;
   }
 
   .btn-ghost:hover {
+    border-color: color-mix(in srgb, var(--ink) 16%, var(--rule));
+    background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
     color: var(--ink);
-    border-color: color-mix(in srgb, var(--rule) 80%, var(--accent) 20%);
-    background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  }
+
+  /* Compact action chip (project rows, featured cases, workflow CTA). */
+  .btn-action {
+    @apply btn;
+    min-height: 2rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  /* Pressed / selected filter chips stay in the same family. */
+  .btn[aria-pressed="true"],
+  .btn-active {
+    border-color: color-mix(in srgb, var(--ink) 40%, var(--rule));
+    background: color-mix(in srgb, var(--ink) 7%, var(--bg-elevated));
+    color: var(--ink);
+  }
+
+  .btn[aria-pressed="true"]:hover,
+  .btn-active:hover {
+    border-color: color-mix(in srgb, var(--ink) 48%, var(--rule));
+    background: color-mix(in srgb, var(--ink) 10%, var(--bg-elevated));
   }
 
   .meta-row {
@@ -1119,24 +1164,20 @@
    * Featured GTM case studies (#gtm-projects only).
    * Transparent rows on the dotted canvas — media frames get border + soft shadow,
    * never a solid white slab behind the copy column.
-   * Tech tags and action buttons borrow the tinted stage-box language from `.gtm-stage`.
+   * Action buttons use the shared `.btn` / `.btn-action` system.
    */
   .featured-case {
     --featured-case-accent: var(--accent);
-  }
-
-  .featured-case__tag,
-  .featured-case__action {
-    border: 1px solid color-mix(in srgb, var(--featured-case-accent) 38%, var(--rule));
-    background: color-mix(in srgb, var(--featured-case-accent) 12%, var(--bg-elevated));
-    color: var(--ink);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
   }
 
   .featured-case__tag {
     display: inline-flex;
     align-items: center;
     padding: 0.28rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, var(--rule));
+    border-radius: 0.125rem;
+    background: color-mix(in srgb, var(--bg-elevated) 92%, var(--ink) 2%);
+    color: var(--ink);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.65rem;
     line-height: 1.2;
@@ -1144,30 +1185,7 @@
   }
 
   .featured-case__action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.45rem 0.75rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.72rem;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    text-transform: none;
-    transition:
-      border-color var(--dur-short) var(--ease-out),
-      background-color var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out),
-      box-shadow var(--dur-short) var(--ease-out);
-  }
-
-  .featured-case__action:hover,
-  .featured-case__action:focus-visible {
-    border-color: color-mix(in srgb, var(--featured-case-accent) 70%, var(--rule));
-    background: color-mix(in srgb, var(--featured-case-accent) 22%, var(--bg-elevated));
-    color: var(--ink);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent),
-      0 8px 18px -14px color-mix(in srgb, var(--featured-case-accent) 45%, transparent);
+    @apply btn-action;
   }
 
   /* Featured case media chrome lives on MediaFrame (.media-frame*). */
@@ -1467,24 +1485,11 @@
     background: var(--accent-soft);
   }
 
-  /* Compact action in a table cell. Sits on top of link-underline. */
+  /* Compact action in a table cell — same family as `.btn-action`. */
   .sheet-action {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--rule);
-    background: var(--bg);
-    padding: 0.15rem 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    text-decoration: none;
-    color: var(--ink);
-    transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-  }
-
-  .sheet-action:hover {
-    border-color: var(--ink);
-    background: var(--accent-soft);
-    text-decoration: none;
+    @apply btn-action;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.55rem;
   }
 
   .skip-link {

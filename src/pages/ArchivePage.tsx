@@ -40,7 +40,7 @@ export default function ArchivePage() {
                   href={item.pointer}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-accent text-sm mt-2 inline-block"
+                  className="btn-action text-sm mt-2 inline-block"
                 >
                   Open
                 </a>

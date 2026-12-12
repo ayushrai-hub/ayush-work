@@ -67,13 +67,13 @@ function FindingDetail({ finding }: { finding: DeliveryFinding }) {
     <div className="mt-6">
       <p className="font-mono text-xs uppercase tracking-label text-ink-faint">{finding.verdict}</p>
       <p className="mt-2 text-sm">
-        <a href={finding.href} className="link-underline" target="_blank" rel="noopener noreferrer">
+        <a href={finding.href} className="btn-action" target="_blank" rel="noopener noreferrer">
           Repository
         </a>
         {finding.live ? (
           <>
             {" · "}
-            <a href={finding.live} className="link-underline" target="_blank" rel="noopener noreferrer">
+            <a href={finding.live} className="btn-action" target="_blank" rel="noopener noreferrer">
               Live site
             </a>
           </>

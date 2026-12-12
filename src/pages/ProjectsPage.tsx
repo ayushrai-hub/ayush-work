@@ -94,11 +94,7 @@ export default function ProjectsPage() {
               type="button"
               onClick={() => setDomain(f.value)}
               aria-pressed={domain === f.value}
-              className={`rounded-sm px-3 py-1.5 text-sm border transition-colors ${
-                domain === f.value
-                  ? "border-ink bg-ink text-paper-elevated"
-                  : "border-rule text-ink-muted hover:border-ink hover:text-ink"
-              }`}
+              className={`btn ${domain === f.value ? "btn-active" : ""}`}
             >
               {f.label}
             </button>
@@ -112,11 +108,7 @@ export default function ProjectsPage() {
               type="button"
               onClick={() => setKind(f.value)}
               aria-pressed={kind === f.value}
-              className={`rounded-sm px-3 py-1.5 text-sm border transition-colors ${
-                kind === f.value
-                  ? "border-ink bg-ink text-paper-elevated"
-                  : "border-rule text-ink-muted hover:border-ink hover:text-ink"
-              }`}
+              className={`btn ${kind === f.value ? "btn-active" : ""}`}
             >
               {f.label}
             </button>
@@ -176,9 +168,9 @@ export default function ProjectsPage() {
                         </details>
                       );
                     })()}
-                    <p className="mt-2 flex flex-wrap gap-3 text-sm">
+                    <p className="mt-2 flex flex-wrap gap-2">
                       {p.relatedWorkSlug && (
-                        <Link to={`/work/${p.relatedWorkSlug}`} className="link-accent">
+                        <Link to={`/work/${p.relatedWorkSlug}`} className="btn-action">
                           Case study
                         </Link>
                       )}
@@ -187,9 +179,9 @@ export default function ProjectsPage() {
                           href={p.links.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-accent"
+                          className="btn-action"
                         >
-                          Demo
+                          Demo ↗
                         </a>
                       )}
                       {p.links?.github && (
@@ -197,12 +189,12 @@ export default function ProjectsPage() {
                           href={p.links.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-accent"
+                          className="btn-action"
                         >
-                          GitHub
+                          GitHub ↗
                         </a>
                       )}
-                      <WorkflowExploreButton slug={p.slug} className="link-accent" />
+                      <WorkflowExploreButton slug={p.slug} className="btn-action" />
                     </p>
                   </li>
                 ))}
@@ -230,18 +222,18 @@ export default function ProjectsPage() {
                     <span>{projectTypeLabels[p.type] ?? p.type}</span>
                   </p>
                   <p className="text-sm text-ink-muted">{p.summary}</p>
-                  <p className="mt-2 flex flex-wrap gap-3 text-sm">
+                  <p className="mt-2 flex flex-wrap gap-2">
                     {p.links?.demo && (
                       <a
                         href={p.links.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-accent"
+                        className="btn-action"
                       >
-                        Archive link
+                        Archive link ↗
                       </a>
                     )}
-                    <WorkflowExploreButton slug={p.slug} className="link-accent" />
+                    <WorkflowExploreButton slug={p.slug} className="btn-action" />
                   </p>
                 </li>
               ))}

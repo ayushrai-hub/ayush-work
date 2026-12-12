@@ -37,14 +37,14 @@ export default function JobIntelShowcase() {
           </h2>
           <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">{summary}</p>
           <p className="mt-4 max-w-measure text-sm text-ink-faint leading-relaxed">{note}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-2">
             <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
             >
-              Open live table
+              Open live table ↗
             </a>
             <a
               href={githubUrl}
@@ -52,9 +52,9 @@ export default function JobIntelShowcase() {
               rel="noopener noreferrer"
               className="btn-secondary"
             >
-              GitHub
+              GitHub ↗
             </a>
-            <Link to={productHref} className="btn-ghost">
+            <Link to={productHref} className="btn-secondary">
               Product page
             </Link>
           </div>

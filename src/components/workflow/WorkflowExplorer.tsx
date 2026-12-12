@@ -127,7 +127,7 @@ export default function WorkflowExplorer({ open, onClose, workflow }: WorkflowEx
                 href={workflow.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-rule px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:border-ink hover:text-ink"
+                className="btn-action"
               >
                 GitHub ↗
               </a>
@@ -137,7 +137,7 @@ export default function WorkflowExplorer({ open, onClose, workflow }: WorkflowEx
                 href={workflow.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-rule px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:border-ink hover:text-ink"
+                className="btn-action"
               >
                 Live ↗
               </a>
@@ -146,7 +146,7 @@ export default function WorkflowExplorer({ open, onClose, workflow }: WorkflowEx
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="border border-rule px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:border-ink hover:text-ink"
+              className="btn-action"
               aria-label="Close workflow explorer"
             >
               Close
@@ -230,7 +230,7 @@ function ToolbarButton({ onClick, label }: { onClick: () => void; label: string 
     <button
       type="button"
       onClick={onClick}
-      className="border border-rule px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wide text-ink-muted transition-colors hover:border-accent hover:text-ink"
+      className="btn-action"
     >
       {label}
     </button>

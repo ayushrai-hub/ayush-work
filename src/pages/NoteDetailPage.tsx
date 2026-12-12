@@ -43,7 +43,7 @@ export default function NoteDetailPage() {
           <p>{note.body}</p>
         </Prose>
         <p className="mt-12">
-          <Link to="/notes" className="link-accent">
+          <Link to="/notes" className="btn-action">
             ← All notes
           </Link>
         </p>

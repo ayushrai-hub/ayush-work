@@ -108,7 +108,7 @@ export default function MediaLightbox({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="shrink-0 border border-rule px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:border-ink hover:text-ink"
+            className="btn-action shrink-0"
             aria-label="Close"
           >
             Close

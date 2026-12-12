@@ -51,8 +51,8 @@ function ExternalLink({
   className?: string;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`link-underline ${className}`.trim()}>
-      {children}
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`btn-action ${className}`.trim()}>
+      {children} ↗
     </a>
   );
 }
@@ -219,7 +219,7 @@ export default function GtmPage() {
                 {proofs.map((proof) => (
                   <tr key={proof.slug} className="align-top">
                     <th scope="row" className="px-4 py-3.5 font-medium text-ink">
-                      <a href={`#gtm-${proof.slug}`} className="link-underline">
+                      <a href={`#gtm-${proof.slug}`} className="btn-action">
                         {proof.title}
                       </a>
                     </th>
@@ -507,15 +507,15 @@ export default function GtmPage() {
                   )}
 
                   <nav
-                    className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm"
+                    className="mt-5 flex flex-wrap gap-2"
                     aria-label={`${proof.title} links`}
                   >
                     {proof.demoUrl && <ExternalLink href={proof.demoUrl}>Live</ExternalLink>}
                     {proof.githubUrl && <ExternalLink href={proof.githubUrl}>GitHub</ExternalLink>}
-                    <Link to={proof.href} className="link-underline">
+                    <Link to={proof.href} className="btn-action">
                       {proof.kind === "product" ? "Product page" : "Case study"}
                     </Link>
-                    <WorkflowExploreButton slug={proof.slug} className="link-underline" />
+                    <WorkflowExploreButton slug={proof.slug} className="btn-action" />
                   </nav>
                 </li>
               );
@@ -568,7 +568,7 @@ export default function GtmPage() {
                       {wf.href.startsWith("http") ? (
                         <ExternalLink href={wf.href}>{wf.implementedIn}</ExternalLink>
                       ) : (
-                        <Link to={wf.href} className="link-underline">
+                        <Link to={wf.href} className="btn-action">
                           {wf.implementedIn}
                         </Link>
                       )}
@@ -579,13 +579,13 @@ export default function GtmPage() {
             </table>
           </div>
           <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <Link to="/pow/revops-engineering" className="link-accent">
+            <Link to="/pow/revops-engineering" className="btn-action">
               REVFLOW revenue operations workbench →
             </Link>
-            <Link to="/pow/fde" className="link-accent">
+            <Link to="/pow/fde" className="btn-action">
               RELAY forward-deployed account workflow →
             </Link>
-            <Link to="/gtm-revops" className="link-accent">
+            <Link to="/gtm-revops" className="btn-action">
               GTM &amp; RevOps dossier →
             </Link>
           </p>

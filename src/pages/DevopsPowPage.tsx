@@ -35,7 +35,7 @@ import { canonicalUrl, personId, websiteId } from "../lib/canonical";
 /** External profile link. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} className="link-underline" target="_blank" rel="noopener noreferrer">
+    <a href={href} className="btn-action" target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   );

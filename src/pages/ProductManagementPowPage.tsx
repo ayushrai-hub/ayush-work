@@ -31,7 +31,7 @@ import { canonicalUrl, personId, websiteId } from "../lib/canonical";
 /** External link that opens in a new tab. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );
@@ -237,7 +237,7 @@ export default function ProductManagementPowPage() {
                           {link.label}
                         </ExternalLink>
                       ) : (
-                        <Link key={link.href} to={link.href} className="link-underline">
+                        <Link key={link.href} to={link.href} className="btn-action">
                           {link.label}
                         </Link>
                       ),
@@ -253,15 +253,15 @@ export default function ProductManagementPowPage() {
               I care about understanding the problem, making the trade-offs explicit, and shipping something useful.
             </p>
             <nav aria-label="Closing links" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              <Link to="/" className="link-underline">
+              <Link to="/" className="btn-action">
                 Main website
               </Link>
               <ExternalLink href={person.primaryProfiles.github}>GitHub</ExternalLink>
               <ExternalLink href={person.primaryProfiles.linkedin}>LinkedIn</ExternalLink>
-              <Link to="/pow/fde" className="link-underline">
+              <Link to="/pow/fde" className="btn-action">
                 FDE proof of work
               </Link>
-              <Link to={PRODUCT_MANAGEMENT_PATH} className="link-underline">
+              <Link to={PRODUCT_MANAGEMENT_PATH} className="btn-action">
                 Product management proof of work
               </Link>
             </nav>

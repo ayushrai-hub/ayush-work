@@ -87,11 +87,7 @@ export default function MediaGallery({
               type="button"
               aria-pressed={active}
               onClick={() => setActiveIndex(idx)}
-              className={`rounded-sm border px-2.5 py-1 text-xs transition-colors ${
-                active
-                  ? "border-ink bg-ink text-paper-elevated"
-                  : "border-rule bg-paper-elevated text-ink-muted hover:border-ink hover:text-ink"
-              }`}
+              className={`btn-action ${active ? "btn-active" : ""}`}
             >
               {item.label}
             </button>

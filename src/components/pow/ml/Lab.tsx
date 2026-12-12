@@ -1064,7 +1064,7 @@ export default function MlLab() {
             <article key={item.id} className="border-t border-rule pt-4">
               <h3 className="text-xl text-ink">
                 {item.href ? (
-                  <a href={item.href} className="link-underline" target="_blank" rel="noopener noreferrer">
+                  <a href={item.href} className="btn-action" target="_blank" rel="noopener noreferrer">
                     {item.title}
                   </a>
                 ) : (

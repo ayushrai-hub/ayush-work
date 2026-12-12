@@ -47,7 +47,7 @@ describe("AI benchmark engineering page", { timeout: 40000 }, () => {
     expect(screen.getAllByText(/Synthetic demonstration results/).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /^FDE$/ })).toHaveAttribute("href", "/pow/fde");
     expect(screen.getByRole("link", { name: /^Product$/ })).toHaveAttribute("href", "/pow/product-management");
-    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/ayushrai-hub");
+    expect(screen.getAllByRole("link", { name: "GitHub" })[0]).toHaveAttribute("href", "https://github.com/ayushrai-hub");
     expect(screen.getAllByText("6/8").length).toBeGreaterThan(0);
     expect(screen.getAllByText("3/8").length).toBeGreaterThan(0);
   });

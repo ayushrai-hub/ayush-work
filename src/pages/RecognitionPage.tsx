@@ -59,7 +59,7 @@ export default function RecognitionPage() {
                   href={r.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-accent text-sm mt-2 inline-block"
+                  className="btn-action text-sm mt-2 inline-block"
                 >
                   Credential
                 </a>

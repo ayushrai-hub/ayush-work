@@ -30,7 +30,7 @@ export default function MissingRecord({ title, dek, backTo, backLabel }: Missing
       <PageSEO title={title} description={dek ?? "This record does not exist."} path="/404" noIndex />
       <div className="site-shell page-section">
         <PageHeader title={title} dek={dek} />
-        <Link to={backTo} className="link-accent">
+        <Link to={backTo} className="btn-action">
           {backLabel}
         </Link>
       </div>

@@ -36,7 +36,7 @@ import { canonicalUrl, personId, websiteId } from "../lib/canonical";
 /** External link that opens in a new tab. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );
@@ -53,7 +53,7 @@ function ProofLinks({ items }: { items: FdeProofLink[] }) {
             item.href.startsWith("http") ? (
               <ExternalLink href={item.href}>{item.label}</ExternalLink>
             ) : (
-              <Link to={item.href} className="link-underline">
+              <Link to={item.href} className="btn-action">
                 {item.label}
               </Link>
             )
@@ -267,7 +267,7 @@ export default function FdePowPage() {
                 {proofs.map((proof) => (
                   <tr key={proof.slug} className="align-top">
                     <th scope="row" className="px-4 py-3.5 font-medium text-ink">
-                      <a href={`#fde-${proof.slug}`} className="link-underline">
+                      <a href={`#fde-${proof.slug}`} className="btn-action">
                         {proof.title}
                       </a>
                     </th>
@@ -280,7 +280,7 @@ export default function FdePowPage() {
                     </td>
                     <td className="px-4 py-3.5">
                       <span className="flex flex-wrap gap-x-3 gap-y-1">
-                        <Link to={proof.href} className="link-underline">
+                        <Link to={proof.href} className="btn-action">
                           Details
                         </Link>
                         {proof.githubUrl && (
@@ -293,7 +293,7 @@ export default function FdePowPage() {
                 ))}
                 <tr className="align-top bg-paper-elevated/40">
                   <th scope="row" className="px-4 py-3.5 font-medium text-ink">
-                    <Link to={FDE_RELAY_PATH} className="link-underline">
+                    <Link to={FDE_RELAY_PATH} className="btn-action">
                       {fdePow.relayName}
                     </Link>
                   </th>
@@ -309,7 +309,7 @@ export default function FdePowPage() {
                     <EvidenceBadge evidence="blueprint" />
                   </td>
                   <td className="px-4 py-3.5">
-                    <Link to={FDE_RELAY_PATH} className="link-underline">
+                    <Link to={FDE_RELAY_PATH} className="btn-action">
                       Open project
                     </Link>
                   </td>
@@ -372,7 +372,7 @@ export default function FdePowPage() {
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                  <Link to={proof.href} className="link-underline">
+                  <Link to={proof.href} className="btn-action">
                     Read on this site
                   </Link>
                   {proof.githubUrl && (
@@ -423,11 +423,11 @@ export default function FdePowPage() {
               ))}
               <p className="mt-5 border-t border-rule pt-4 text-xs text-ink-muted">
                 Full timeline and credentials live on{" "}
-                <Link to="/about" className="link-underline">
+                <Link to="/about" className="btn-action">
                   /about
                 </Link>{" "}
                 and{" "}
-                <Link to="/resume" className="link-underline">
+                <Link to="/resume" className="btn-action">
                   /resume
                 </Link>
                 .

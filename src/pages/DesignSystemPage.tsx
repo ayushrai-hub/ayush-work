@@ -81,15 +81,21 @@ export default function DesignSystemPage() {
 
         <section>
           <h2 className="font-display text-xl text-ink font-semibold mb-4">Buttons</h2>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary">
               Primary
             </button>
             <button type="button" className="btn-secondary">
               Secondary
             </button>
+            <button type="button" className="btn-action">
+              Compact action
+            </button>
             <button type="button" className="btn-ghost">
               Ghost
+            </button>
+            <button type="button" className="btn btn-active" aria-pressed="true">
+              Selected
             </button>
           </div>
           <p className="mt-6">

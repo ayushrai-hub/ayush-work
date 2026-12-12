@@ -72,15 +72,24 @@ describe("GTM portfolio", () => {
       const scope = within(item as HTMLElement);
       expect(scope.getByRole("heading", { level: 3, name: proof.title })).toBeInTheDocument();
       if (proof.githubUrl) {
-        expect(scope.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", proof.githubUrl);
+        expect(scope.getByRole("link", { name: "GitHub ↗" })).toHaveAttribute(
+          "href",
+          proof.githubUrl,
+        );
       }
       if (proof.demoUrl) {
-        expect(scope.getByRole("link", { name: "Live" })).toHaveAttribute("href", proof.demoUrl);
+        expect(scope.getByRole("link", { name: "Live ↗" })).toHaveAttribute(
+          "href",
+          proof.demoUrl,
+        );
       }
     }
     for (const group of gtmPortfolio.resources.groups) {
       for (const resource of group.items) {
-        expect(screen.getByRole("link", { name: resource.label })).toHaveAttribute("href", resource.href);
+        expect(screen.getByRole("link", { name: `${resource.label} ↗` })).toHaveAttribute(
+          "href",
+          resource.href,
+        );
       }
     }
   }, 15000);

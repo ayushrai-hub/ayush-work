@@ -50,7 +50,7 @@ export default function PrinciplesPage() {
         <p className="mt-12 max-w-measure border-t border-rule pt-8 text-sm text-ink-muted">
           Want the practical side—how I learn unfamiliar tech fast, handle feedback, work with
           teams, and live work snapshots &amp; videos?{" "}
-          <Link to="/how-i-work" className="link-accent">
+          <Link to="/how-i-work" className="btn-action">
             Read How I work
           </Link>
           .

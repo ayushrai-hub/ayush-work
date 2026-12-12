@@ -94,7 +94,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
         )}
 
         <div className="mt-7 flex flex-wrap gap-2">
-          <Link to={project.href} className="featured-case__action">
+          <Link to={project.href} className="btn-action">
             On this site
           </Link>
           {project.githubUrl && (
@@ -102,9 +102,9 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="featured-case__action"
+              className="btn-action"
             >
-              GitHub
+              GitHub <span aria-hidden="true">↗</span>
             </a>
           )}
           {project.demoUrl && (
@@ -112,17 +112,17 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="featured-case__action"
+              className="btn-action"
             >
-              Live
+              Live <span aria-hidden="true">↗</span>
             </a>
           )}
           {loomUrl && (
-            <button type="button" className="featured-case__action" onClick={openVideo}>
+            <button type="button" className="btn-action" onClick={openVideo}>
               Watch walkthrough
             </button>
           )}
-          <WorkflowExploreButton slug={project.slug} className="featured-case__action" />
+          <WorkflowExploreButton slug={project.slug} className="btn-action" />
         </div>
       </div>
 
@@ -245,7 +245,7 @@ function CaseStudyMedia({
           {canEnhance ? (
             <button
               type="button"
-              className="featured-case__action"
+              className="btn-action"
               aria-pressed={enhanced}
               onClick={(e) => {
                 e.stopPropagation();

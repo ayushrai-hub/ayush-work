@@ -36,7 +36,7 @@ import { canonicalUrl, personId, websiteId } from "../lib/canonical";
 /** External link that opens in a new tab. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );
@@ -118,7 +118,7 @@ export default function RevopsPowPage() {
           {" · "}
           <ExternalLink href={person.primaryProfiles.linkedin}>LinkedIn</ExternalLink>
           {" · "}
-          <Link to="/" className="link-underline">
+          <Link to="/" className="btn-action">
             Personal site
           </Link>
           {" · "}
@@ -331,31 +331,31 @@ export default function RevopsPowPage() {
         <Section id="related" number="T" title="Related projects">
           <ul className="max-w-measure space-y-4 text-ink-muted">
             <li>
-              <Link to="/products/revenueroles" className="link-underline text-ink">RevenueRoles</Link>
+              <Link to="/products/revenueroles" className="btn-action text-ink">RevenueRoles</Link>
               {" "}
               {revenueRoles!.summary} It is relevant here as ingestion, normalization, and conservative deduplication of job postings. It is not a CRM.
             </li>
             <li>
-              <Link to="/work/revenue-intelligence-engine" className="link-underline text-ink">Revenue Intelligence Engine</Link>
+              <Link to="/work/revenue-intelligence-engine" className="btn-action text-ink">Revenue Intelligence Engine</Link>
               {" "}
               {engine!.summary}
             </li>
             {gtmStrato && (
               <li>
-                <Link to="/work/gtm-strato" className="link-underline text-ink">GTM-Strato (ICP Finder)</Link>
+                <Link to="/work/gtm-strato" className="btn-action text-ink">GTM-Strato (ICP Finder)</Link>
                 {" "}
                 {gtmStrato.summary}
               </li>
             )}
             {aiworksLeads && (
               <li>
-                <Link to="/work/aiworks-leads" className="link-underline text-ink">AIworks Lead Research &amp; Qualification Pipeline</Link>
+                <Link to="/work/aiworks-leads" className="btn-action text-ink">AIworks Lead Research &amp; Qualification Pipeline</Link>
                 {" "}
                 {aiworksLeads.summary}
               </li>
             )}
             <li>
-              <Link to="/products/agenyra" className="link-underline text-ink">AGENYRA</Link>
+              <Link to="/products/agenyra" className="btn-action text-ink">AGENYRA</Link>
               {" "}
               {agenyra!.summary} It is not a revenue-operations platform. The public site is a waitlist and an explanation.
             </li>
@@ -389,13 +389,13 @@ export default function RevopsPowPage() {
           <ul className="mt-4 space-y-2 text-sm">
             <li><ExternalLink href={person.primaryProfiles.github}>GitHub</ExternalLink></li>
             <li><ExternalLink href={person.primaryProfiles.linkedin}>LinkedIn</ExternalLink></li>
-            <li><Link to="/" className="link-underline">Personal website</Link></li>
+            <li><Link to="/" className="btn-action">Personal website</Link></li>
             <li><ExternalLink href="https://revenueroles.in">RevenueRoles</ExternalLink></li>
             <li><ExternalLink href={revopsCaseStudy.demo}>Revenue Intelligence Engine</ExternalLink></li>
-            <li><Link to="/pow/fde" className="link-underline">Forward deployed engineering</Link></li>
-            <li><Link to="/pow/product-management" className="link-underline">Product management</Link></li>
-            <li><Link to="/pow/ai-benchmark" className="link-underline">Benchmark engineering</Link></li>
-            <li><Link to="/pow/agentic-ai" className="link-underline">Agentic AI engineering</Link></li>
+            <li><Link to="/pow/fde" className="btn-action">Forward deployed engineering</Link></li>
+            <li><Link to="/pow/product-management" className="btn-action">Product management</Link></li>
+            <li><Link to="/pow/ai-benchmark" className="btn-action">Benchmark engineering</Link></li>
+            <li><Link to="/pow/agentic-ai" className="btn-action">Agentic AI engineering</Link></li>
           </ul>
         </Section>
       </article>

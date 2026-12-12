@@ -7,6 +7,7 @@
  * Connects to:
  * - DomainPage, WorkDetailPage, AboutPage.
  * - Depends on `person` from src/content.
+ * - Shared `.btn` / `.btn-action` design system in src/index.css
  */
 
 import { Link } from "react-router-dom";
@@ -30,42 +31,42 @@ export default function ContactCta({ title = "Next step", prompt }: ContactCtaPr
       <h2 className="font-display text-2xl text-ink">{title}</h2>
       <p className="mt-3 max-w-measure text-ink-muted">{prompt}</p>
       <nav
-        className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
+        className="mt-5 flex flex-wrap items-center gap-2"
         aria-label="Opportunity actions"
       >
-        <Link to="/contact" className="link-underline">
+        <Link to="/contact" className="btn-action">
           Contact
         </Link>
         <a
           href={person.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline"
+          className="btn-action"
         >
-          Resume
+          Resume ↗
         </a>
         <a
           href={person.primaryProfiles.cal}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline"
+          className="btn-action"
         >
-          Calendly
+          Calendly ↗
         </a>
-        <a href={`mailto:${person.email}`} className="link-underline">
-          Email
+        <a href={`mailto:${person.email}`} className="btn-action">
+          Email ↗
         </a>
         <a
           href={person.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline"
+          className="btn-action"
         >
-          WhatsApp
+          WhatsApp ↗
         </a>
       </nav>
       <p className="mt-5">
-        <Link to="/contact" className="btn-secondary">
+        <Link to="/contact" className="btn-primary">
           Contact page
         </Link>
       </p>

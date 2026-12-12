@@ -135,7 +135,7 @@ export default function RevopsWorkbench() {
               visible.map((record) => (
                 <tr key={record.id} className={record.id === selected.id ? "bg-accent-soft/40" : undefined}>
                   <td className="px-3 py-2">
-                    <button type="button" data-act="select" data-id={record.id} onClick={click} className="link-underline text-left">
+                    <button type="button" data-act="select" data-id={record.id} onClick={click} className="btn-action text-left">
                       {record.accountName || "(missing company)"}
                     </button>
                   </td>

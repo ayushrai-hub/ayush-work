@@ -278,7 +278,7 @@ describe("RELAY FDE proof of work (/pow/fde/relay)", () => {
       "href",
       "https://cashmaker-two.vercel.app",
     );
-    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+    expect(screen.getAllByRole("link", { name: "LinkedIn" })[0]).toHaveAttribute(
       "href",
       "https://www.linkedin.com/in/ayushrai02/",
     );

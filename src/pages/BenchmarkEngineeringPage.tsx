@@ -216,11 +216,11 @@ export default function BenchmarkEngineeringPage() {
                 <h3 className="text-lg text-ink">
                   {item.href ? (
                     item.href.startsWith("/") ? (
-                      <Link to={item.href} className="link-underline">
+                      <Link to={item.href} className="btn-action">
                         {item.title}
                       </Link>
                     ) : (
-                      <a href={item.href} className="link-underline" target="_blank" rel="noopener noreferrer">
+                      <a href={item.href} className="btn-action" target="_blank" rel="noopener noreferrer">
                         {item.title}
                       </a>
                     )

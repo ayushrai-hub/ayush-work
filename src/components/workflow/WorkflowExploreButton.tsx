@@ -24,7 +24,7 @@ export interface WorkflowExploreButtonProps {
 /** Single compact CTA that opens the shared workflow explorer. */
 export default function WorkflowExploreButton({
   slug,
-  className = "featured-case__action",
+  className = "btn-action",
 }: WorkflowExploreButtonProps) {
   const workflow = getWorkflowBySlug(slug);
   const [open, setOpen] = useState(false);

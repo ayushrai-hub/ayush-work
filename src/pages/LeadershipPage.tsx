@@ -53,7 +53,7 @@ export default function LeadershipPage() {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-accent text-sm mt-2 inline-block"
+                  className="btn-action text-sm mt-2 inline-block"
                 >
                   Link
                 </a>

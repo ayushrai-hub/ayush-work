@@ -89,14 +89,14 @@ class ErrorBoundary extends Component<Props, State> {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           {!stale && (
-            <button type="button" onClick={this.retry} className="link-accent">
+            <button type="button" onClick={this.retry} className="btn-action">
               Try again
             </button>
           )}
-          <button type="button" onClick={this.reload} className="link-accent">
+          <button type="button" onClick={this.reload} className="btn-action">
             Reload page
           </button>
-          <a href="/" className="link-accent">
+          <a href="/" className="btn-action">
             Go to the homepage
           </a>
         </div>

@@ -39,7 +39,7 @@ export default function FeaturedGtmProjects() {
             with a screenshot or walkthrough on the right.
           </p>
         </div>
-        <Link to="/explore-projects" className="link-accent text-sm shrink-0">
+        <Link to="/explore-projects" className="btn-action shrink-0">
           Explore all projects
         </Link>
       </div>

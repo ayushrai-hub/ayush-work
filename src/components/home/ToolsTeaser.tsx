@@ -41,7 +41,7 @@ export default function ToolsTeaser() {
           </p>
         </div>
         <div className="md:justify-self-end">
-          <Link to="/skills-and-tools" className="btn-primary inline-flex">
+          <Link to="/skills-and-tools" className="btn-primary">
             Skills and tools ↗
           </Link>
         </div>

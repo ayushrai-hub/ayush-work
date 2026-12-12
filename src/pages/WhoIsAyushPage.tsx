@@ -127,32 +127,32 @@ export default function WhoIsAyushPage() {
 
         <section className="mt-16">
           <SectionHeading title="Go deeper" />
-          <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Related pages">
+          <nav className="flex flex-wrap gap-2" aria-label="Related pages">
             {who.links.map((link) => (
-              <Link key={link.href} to={link.href} className="link-underline">
+              <Link key={link.href} to={link.href} className="btn-action">
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <div className="mt-6 flex flex-wrap gap-2">
             <a
               href={person.primaryProfiles.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline"
+              className="btn-action"
             >
-              GitHub
+              GitHub ↗
             </a>
             <a
               href={person.primaryProfiles.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline"
+              className="btn-action"
             >
-              LinkedIn
+              LinkedIn ↗
             </a>
-            <a href={`mailto:${person.email}`} className="link-underline">
-              {person.email}
+            <a href={`mailto:${person.email}`} className="btn-action">
+              Email ↗
             </a>
           </div>
         </section>

@@ -33,7 +33,7 @@ export default function SectionHeading({
         {title}
       </Tag>
       {link && (
-        <Link to={link.to} className="link-accent text-sm shrink-0">
+        <Link to={link.to} className="btn-action text-sm shrink-0">
           {link.label}
         </Link>
       )}

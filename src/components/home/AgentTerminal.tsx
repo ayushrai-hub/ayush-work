@@ -66,7 +66,7 @@ export default function AgentTerminal() {
 
       <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Agent documents">
         {links.map((link) => (
-          <a key={link.href} href={link.href} className="link-underline">
+          <a key={link.href} href={link.href} className="btn-action">
             {link.label}
           </a>
         ))}

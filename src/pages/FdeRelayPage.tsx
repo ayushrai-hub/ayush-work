@@ -39,7 +39,7 @@ import { canonicalUrl, personId, websiteId } from "../lib/canonical";
 /** External link that opens in a new tab. */
 function ExternalLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn-action">
       {children}
     </a>
   );
@@ -96,7 +96,7 @@ export default function FdeRelayPage() {
       />
       <article className="site-shell page-section">
         <p className="mb-6 text-sm text-ink-muted">
-          <Link to={FDE_PATH} className="link-underline">
+          <Link to={FDE_PATH} className="btn-action">
             ← Back to FDE portfolio
           </Link>
         </p>
@@ -280,7 +280,7 @@ export default function FdeRelayPage() {
                   {item.links.map((link) => (
                     <li key={link.href}>
                       {link.href.startsWith("/") ? (
-                        <Link to={link.href} className="link-underline text-sm">
+                        <Link to={link.href} className="btn-action text-sm">
                           {link.label}
                         </Link>
                       ) : (
@@ -300,7 +300,7 @@ export default function FdeRelayPage() {
           </h2>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             <li>
-              <Link to={FDE_PATH} className="link-underline text-sm">
+              <Link to={FDE_PATH} className="btn-action text-sm">
                 FDE portfolio
               </Link>
             </li>
@@ -311,12 +311,12 @@ export default function FdeRelayPage() {
               <ExternalLink href={person.primaryProfiles.linkedin}>LinkedIn</ExternalLink>
             </li>
             <li>
-              <Link to="/" className="link-underline text-sm">
+              <Link to="/" className="btn-action text-sm">
                 Portfolio
               </Link>
             </li>
             <li>
-              <Link to="/pow/product-management" className="link-underline text-sm">
+              <Link to="/pow/product-management" className="btn-action text-sm">
                 Product management proof of work
               </Link>
             </li>

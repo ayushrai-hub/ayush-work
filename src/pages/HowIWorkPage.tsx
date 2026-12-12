@@ -204,17 +204,17 @@ export default function HowIWorkPage() {
 
         <ContactCta prompt="Want to see how I'd approach a specific technical or product bottleneck on your team? Reach out directly or book a call." />
 
-        <nav className="mt-12 flex flex-wrap gap-6 text-sm" aria-label="Related pages">
-          <Link to="/about" className="link-accent">
+        <nav className="mt-12 flex flex-wrap gap-2" aria-label="Related pages">
+          <Link to="/about" className="btn-action">
             About & background
           </Link>
-          <Link to="/principles" className="link-accent">
+          <Link to="/principles" className="btn-action">
             Working principles
           </Link>
-          <Link to="/pow" className="link-accent">
+          <Link to="/pow" className="btn-action">
             Proof of work
           </Link>
-          <Link to="/now" className="link-accent">
+          <Link to="/now" className="btn-action">
             What I’m doing now
           </Link>
         </nav>
