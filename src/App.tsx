@@ -1,8 +1,9 @@
 /**
  * Route table for the live site, shared by the browser app and the build-time prerenderer.
  *
- * AppRoutes renders pages behind one Suspense fallback. Most routes use SiteLayout (GTM site
- * chrome). All `/ai-engineering/*` routes use AiEngineeringLayout (independent microsite chrome).
+ * AppRoutes renders pages behind one Suspense fallback. Most routes use SiteLayout (GTM-first
+ * main site). `/ai-engineering/*` uses AiEngineeringLayout. `/pow/*` role pages use
+ * DomainMicrositeLayout (independent domain chrome). `/pow` index stays on SiteLayout.
  * App wraps routes in BrowserRouter and loads Google Analytics once on mount; entry-server.tsx
  * wraps AppRoutes in a StaticRouter instead, so initGA never runs during prerender.
  *
@@ -25,6 +26,7 @@ import {
 } from "react-router-dom";
 import SiteLayout from "./components/site/SiteLayout";
 import AiEngineeringLayout from "./components/ai-engineering/AiEngineeringLayout";
+import DomainMicrositeLayout from "./components/domain/DomainMicrositeLayout";
 import { initGA } from "./lib/analytics";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -98,12 +100,44 @@ export function AppRoutes() {
   return (
       <Suspense fallback={<PageFallback />}>
         <Routes>
-          {/* Independent AI Engineering microsite — own header/footer, no GTM SiteHeader */}
+          {/* Independent AI Engineering microsite — unchanged dedicated chrome */}
           <Route path="ai-engineering" element={<AiEngineeringLayout />}>
             <Route index element={<AiEngineeringHomePage />} />
             <Route path="about" element={<AiEngineeringAboutPage />} />
             <Route path="skills" element={<AiEngineeringSkillsPage />} />
             <Route path="*" element={<DomainPage />} />
+          </Route>
+
+          {/* POW role microsites — own domain navbar/footer (not GTM SiteHeader).
+              `/pow` index stays on SiteLayout; only role paths use this chrome. */}
+          <Route element={<DomainMicrositeLayout />}>
+            <Route path="pow/founding-engineer" element={<FoundingEngineerPowPage />} />
+            <Route path="pow/ai-benchmark" element={<BenchmarkEngineeringPage />} />
+            <Route
+              path="pow/benchmark-engineering"
+              element={<Navigate to="/pow/ai-benchmark" replace />}
+            />
+            <Route path="pow/fde" element={<FdePowPage />} />
+            <Route path="pow/fde/relay" element={<FdeRelayPage />} />
+            <Route path="pow/agentic-ai" element={<AgenticPowPage />} />
+            <Route path="pow/revops-engineering" element={<RevopsPowPage />} />
+            <Route
+              path="pow/revenue-operations"
+              element={<Navigate to="/pow/revops-engineering" replace />}
+            />
+            <Route path="pow/product-management" element={<ProductManagementPowPage />} />
+            <Route path="pow/ml-engineer" element={<MlEngineerPowPage />} />
+            <Route path="pow/devops-engineer" element={<DevopsPowPage />} />
+            <Route path="pow/cloud-engineer" element={<CloudEngineerPowPage />} />
+            <Route
+              path="pow/ai-research-engineering"
+              element={<AiResearchEngineeringPowPage />}
+            />
+            <Route
+              path="pow/ai-research"
+              element={<Navigate to="/pow/ai-research-engineering" replace />}
+            />
+            <Route path="pow/ai-data-scientist" element={<AiDataScientistPowPage />} />
           </Route>
 
           <Route element={<SiteLayout />}>
@@ -143,25 +177,7 @@ export function AppRoutes() {
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="gtm" element={<GtmPage />} />
             <Route path="pow" element={<PowIndexPage />} />
-            <Route path="pow/founding-engineer" element={<FoundingEngineerPowPage />} />
-            <Route path="pow/ai-benchmark" element={<BenchmarkEngineeringPage />} />
-            <Route
-              path="pow/benchmark-engineering"
-              element={<Navigate to="/pow/ai-benchmark" replace />}
-            />
             <Route path="fde" element={<Navigate to="/pow/fde" replace />} />
-            <Route path="pow/fde" element={<FdePowPage />} />
-            <Route path="pow/fde/relay" element={<FdeRelayPage />} />
-            <Route path="pow/agentic-ai" element={<AgenticPowPage />} />
-            <Route path="pow/revops-engineering" element={<RevopsPowPage />} />
-            <Route path="pow/revenue-operations" element={<Navigate to="/pow/revops-engineering" replace />} />
-            <Route path="pow/product-management" element={<ProductManagementPowPage />} />
-            <Route path="pow/ml-engineer" element={<MlEngineerPowPage />} />
-            <Route path="pow/devops-engineer" element={<DevopsPowPage />} />
-            <Route path="pow/cloud-engineer" element={<CloudEngineerPowPage />} />
-            <Route path="pow/ai-research-engineering" element={<AiResearchEngineeringPowPage />} />
-            <Route path="pow/ai-research" element={<Navigate to="/pow/ai-research-engineering" replace />} />
-            <Route path="pow/ai-data-scientist" element={<AiDataScientistPowPage />} />
             <Route path="software-engineering" element={<DomainPage />} />
             <Route path="software-services" element={<DomainPage />} />
             <Route path="gtm-revops" element={<DomainPage />} />

@@ -191,7 +191,7 @@ describe("RELAY FDE proof of work (/pow/fde/relay)", () => {
       "href",
       "https://github.com/ayushrai-hub",
     );
-    expect(screen.getAllByRole("link", { name: "POW" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "All domains" }).length).toBeGreaterThan(0);
     expect(screen.getByText(/Select a synthetic account/)).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "This page does not exist yet." })).not.toBeInTheDocument();
   });

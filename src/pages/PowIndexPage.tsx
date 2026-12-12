@@ -23,7 +23,7 @@ export default function PowIndexPage() {
         <PageHeader
           label="Proof of work"
           title={powIndexTitle}
-          dek="Each page is one role. It links the work that exists and labels demonstrations as demonstrations."
+          dek="Each entry opens that engineering domain’s homepage or microsite. Demonstrations stay labeled as demonstrations."
           updated={pageUpdatedAt("pow")}
         />
         <ul className="border-b border-rule">
@@ -33,7 +33,9 @@ export default function PowIndexPage() {
                 <span className="text-xs text-ink-faint" aria-hidden="true">
                   {item.short}
                 </span>
-                <h2 className="mt-1 font-display text-xl text-ink group-hover:underline">{item.label}</h2>
+                <h2 className="mt-1 font-display text-xl text-ink group-hover:underline">
+                  {item.label}
+                </h2>
               </Link>
               <p className="mt-2 max-w-measure text-ink-muted">{item.note}</p>
             </li>

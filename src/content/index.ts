@@ -165,6 +165,17 @@ export {
 } from "./powPages";
 export type { PowPageLink, PowMenuLink } from "./powPages";
 export {
+  engineeringDomains,
+  powMicrositeDomains,
+  getDomainByPathname,
+  domainSwitcherLinks,
+} from "./engineeringDomains";
+export type {
+  EngineeringDomain,
+  DomainNavItem,
+  DomainLayoutKind,
+} from "./engineeringDomains";
+export {
   foundingEngineer,
   foundingCases,
   renderFoundingEngineerBody,

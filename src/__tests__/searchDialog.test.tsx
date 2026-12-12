@@ -166,6 +166,10 @@ describe("SiteHeader POW menu", () => {
 
     fireEvent.mouseEnter(group);
     expect(within(header).getByRole("link", { name: "GTM engineering" })).toHaveAttribute("href", "/gtm");
+    expect(within(header).getByRole("link", { name: "AI engineering" })).toHaveAttribute(
+      "href",
+      "/ai-engineering",
+    );
     expect(within(header).getByRole("link", { name: "Forward deployed engineering" })).toHaveAttribute(
       "href",
       "/pow/fde",

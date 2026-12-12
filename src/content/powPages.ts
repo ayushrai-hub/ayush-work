@@ -61,6 +61,8 @@ export const powPages: readonly PowPageLink[] = [
 const POW_NOTES: Record<string, string> = {
   "/gtm":
     "Revenue data pipelines, scoring, and what is built versus still being learned.",
+  "/ai-engineering":
+    "AI Engineering microsite: evaluation, agents, retrieval, skills, and evidence dossier.",
   "/pow/fde":
     "FDE skill tables, shipped AI and data systems, experience, and the RELAY proof-of-work deep dive.",
   "/pow/product-management":
@@ -92,11 +94,23 @@ const gtmMenuLink: PowPageLink = {
   short: "GTM",
 };
 
+/** AI Engineering microsite — primary nav also links here; included for POW domain discovery. */
+const aiEngineeringMenuLink: PowPageLink = {
+  to: "/ai-engineering",
+  label: "AI engineering",
+  short: "AI",
+};
+
 /**
  * Roles shown in the header POW menu and on /pow.
- * GTM is first. The rest follow `powPages`.
+ * GTM first, AI Engineering second, then the /pow series pages.
+ * There is no separate “GM Engineering” domain in this codebase (GTM covers that label).
  */
-export const powMenu: readonly PowMenuLink[] = [gtmMenuLink, ...powPages].map((link) => {
+export const powMenu: readonly PowMenuLink[] = [
+  gtmMenuLink,
+  aiEngineeringMenuLink,
+  ...powPages,
+].map((link) => {
   const note = POW_NOTES[link.to];
   if (!note) throw new Error(`powMenu: missing note for ${link.to}`);
   return { ...link, note };
