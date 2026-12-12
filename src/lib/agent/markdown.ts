@@ -55,6 +55,9 @@ import {
   powIndexTitle,
   powIndexDescription,
   renderPowIndexBody,
+  powMicrositeDomains,
+  getDomainPortfolio,
+  renderDomainPortfolioMarkdown,
   fdePortfolio,
   fdePow,
   renderFdeBody,
@@ -986,6 +989,35 @@ function buildPages(): AgentPage[] {
       renderAiDataScientistBody(),
     ),
   );
+
+  for (const domain of powMicrositeDomains) {
+    const portfolio = getDomainPortfolio(domain.id);
+    if (!portfolio) continue;
+    pages.push(
+      doc(
+        `${domain.homePath}/about`,
+        `About · ${domain.label}`,
+        portfolio.about.dek,
+        renderDomainPortfolioMarkdown("about", portfolio),
+      ),
+    );
+    pages.push(
+      doc(
+        `${domain.homePath}/skills`,
+        `Skills & tools · ${domain.label}`,
+        `Tools and capabilities for ${domain.label}, with honest usage status.`,
+        renderDomainPortfolioMarkdown("skills", portfolio),
+      ),
+    );
+    pages.push(
+      doc(
+        `${domain.homePath}/projects`,
+        `Products & projects · ${domain.label}`,
+        `Products and projects for ${domain.label} with honest status and media placeholders.`,
+        renderDomainPortfolioMarkdown("projects", portfolio),
+      ),
+    );
+  }
 
   for (const page of domains) {
     pages.push(doc(page.path, page.h1, page.description, renderDomainBody(page)));

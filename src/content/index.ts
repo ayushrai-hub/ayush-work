@@ -176,6 +176,16 @@ export type {
   DomainLayoutKind,
 } from "./engineeringDomains";
 export {
+  domainPortfolios,
+  getDomainPortfolio,
+  renderDomainPortfolioMarkdown,
+} from "./domainPortfolios";
+export type {
+  DomainPortfolio,
+  DomainProjectEntry,
+  DomainCardEntry,
+} from "./domainPortfolios";
+export {
   foundingEngineer,
   foundingCases,
   renderFoundingEngineerBody,

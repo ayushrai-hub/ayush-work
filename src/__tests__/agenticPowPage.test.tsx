@@ -85,8 +85,12 @@ describe("agentic proof of work", { timeout: 20000 }, () => {
     const failures = document.getElementById("failures");
     expect(failures).not.toBeNull();
     expect((failures as HTMLElement).textContent).toMatch(/Unverified/);
-    await user.click(screen.getByRole("tab", { name: "Retry versus escalation" }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("One retry");
+    const decisions = document.getElementById("decisions");
+    expect(decisions).not.toBeNull();
+    await user.click(
+      within(decisions as HTMLElement).getByRole("tab", { name: "Retry versus escalation" }),
+    );
+    expect(within(decisions as HTMLElement).getByRole("tabpanel")).toHaveTextContent("One retry");
     const architecture = screen.getByRole("button", { name: "Result verifier" });
     await user.click(architecture);
     expect(architecture).toHaveAttribute("aria-pressed", "true");

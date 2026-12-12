@@ -30,8 +30,19 @@ describe("engineeringDomains", () => {
     expect(getDomainByPathname("/pow/fde/relay")?.id).toBe("fde");
   });
 
+  it("gives every POW microsite About, Skills, and Projects satellites", () => {
+    for (const domain of powMicrositeDomains) {
+      const paths = domain.nav.map((item) => item.to);
+      expect(paths).toContain(`${domain.homePath}/about`);
+      expect(paths).toContain(`${domain.homePath}/skills`);
+      expect(paths).toContain(`${domain.homePath}/projects`);
+      expect(getDomainByPathname(`${domain.homePath}/skills`)?.id).toBe(domain.id);
+    }
+  });
+
   it("does not invent a GM Engineering domain (GTM covers that label)", () => {
     expect(engineeringDomains.some((d) => /gm engineering/i.test(d.label))).toBe(false);
     expect(engineeringDomains.some((d) => d.short === "GTM")).toBe(true);
   });
 });
+

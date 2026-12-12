@@ -60,7 +60,9 @@ describe("AI benchmark engineering page", { timeout: 40000 }, () => {
     await renderBenchmark();
     fireEvent.click(screen.getByRole("button", { name: /Failed cases are often more informative/ }));
     expect(screen.getByText(/Profile East’s fee answer/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /06/ }));
+    const lifecycle = document.getElementById("lifecycle");
+    expect(lifecycle).not.toBeNull();
+    fireEvent.click(within(lifecycle as HTMLElement).getByRole("button", { name: /06/ }));
     expect(screen.getByText(/Apply exact match/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Structured reasoning" }));
     expect(screen.getByText(/Exact match when the answer is a single defined string/)).toBeInTheDocument();

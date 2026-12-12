@@ -24,9 +24,11 @@ import {
   Route,
   Routes,
 } from "react-router-dom";
+import { Fragment } from "react";
 import SiteLayout from "./components/site/SiteLayout";
 import AiEngineeringLayout from "./components/ai-engineering/AiEngineeringLayout";
 import DomainMicrositeLayout from "./components/domain/DomainMicrositeLayout";
+import { powMicrositeDomains } from "./content/engineeringDomains";
 import { initGA } from "./lib/analytics";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -81,6 +83,9 @@ const CloudEngineerPowPage = lazy(() => import("./pages/CloudEngineerPowPage"));
 const AgenticPowPage = lazy(() => import("./pages/AgenticPowPage"));
 const RevopsPowPage = lazy(() => import("./pages/RevopsPowPage"));
 const AiDataScientistPowPage = lazy(() => import("./pages/AiDataScientistPowPage"));
+const DomainAboutPage = lazy(() => import("./pages/DomainAboutPage"));
+const DomainSkillsPage = lazy(() => import("./pages/DomainSkillsPage"));
+const DomainProjectsPage = lazy(() => import("./pages/DomainProjectsPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 /** Suspense placeholder shown while a lazy page chunk loads. */
@@ -138,6 +143,16 @@ export function AppRoutes() {
               element={<Navigate to="/pow/ai-research-engineering" replace />}
             />
             <Route path="pow/ai-data-scientist" element={<AiDataScientistPowPage />} />
+            {powMicrositeDomains.map((domain) => {
+              const base = domain.homePath.replace(/^\//, "");
+              return (
+                <Fragment key={domain.id}>
+                  <Route path={`${base}/about`} element={<DomainAboutPage />} />
+                  <Route path={`${base}/skills`} element={<DomainSkillsPage />} />
+                  <Route path={`${base}/projects`} element={<DomainProjectsPage />} />
+                </Fragment>
+              );
+            })}
           </Route>
 
           <Route element={<SiteLayout />}>

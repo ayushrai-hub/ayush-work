@@ -7,7 +7,7 @@
  *
  * Connects to:
  * - App.tsx parent for /pow/* role routes (not /pow index)
- * - DomainHeader, DomainFooter
+ * - DomainHeader, DomainFooter, DomainHomeExtras
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Outlet, useLocation, useSearchParams } from "react-router-dom";
@@ -19,6 +19,7 @@ import PortfolioWebMcp from "../site/PortfolioWebMcp";
 import ScrollManager from "../site/ScrollManager";
 import DomainHeader from "./DomainHeader";
 import DomainFooter from "./DomainFooter";
+import DomainHomeExtras from "./DomainHomeExtras";
 import {
   getDomainByPathname,
   type EngineeringDomain,
@@ -49,6 +50,15 @@ export default function DomainMicrositeLayout() {
   const domain = useMemo(() => {
     return getDomainByPathname(location.pathname) ?? FALLBACK_DOMAIN;
   }, [location.pathname]);
+
+  const pathNorm =
+    location.pathname.length > 1
+      ? location.pathname.replace(/\/+$/, "")
+      : location.pathname;
+  const showHomeExtras =
+    !agentView &&
+    domain.id !== "pow-fallback" &&
+    pathNorm === domain.homePath;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -82,7 +92,14 @@ export default function DomainMicrositeLayout() {
       <DomainHeader onOpenSearch={openSearch} domain={domain} />
       <main id="main" className="flex-1">
         <ErrorBoundary resetKey={`${location.pathname}${location.search}`}>
-          {agentView ? <AgentView /> : <Outlet />}
+          {agentView ? (
+            <AgentView />
+          ) : (
+            <>
+              <Outlet />
+              {showHomeExtras ? <DomainHomeExtras domain={domain} /> : null}
+            </>
+          )}
         </ErrorBoundary>
       </main>
       <DomainFooter domain={domain} />

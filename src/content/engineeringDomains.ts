@@ -21,6 +21,34 @@ export interface DomainNavItem {
   end?: boolean;
 }
 
+
+/** Standard satellite nav for a POW microsite (About / Skills / Projects). */
+function powUniverseNav(
+  homePath: string,
+  extras: readonly DomainNavItem[] = [],
+): readonly DomainNavItem[] {
+  return [
+    { to: homePath, label: "Home", end: true },
+    { to: `${homePath}/about`, label: "About" },
+    { to: `${homePath}/skills`, label: "Skills & Tools" },
+    { to: `${homePath}/projects`, label: "Products & Projects" },
+    ...extras,
+  ];
+}
+
+/** Standard child paths for About / Skills / Projects satellites. */
+function powUniverseChildren(
+  homePath: string,
+  extras: readonly string[] = [],
+): readonly string[] {
+  return [
+    `${homePath}/about`,
+    `${homePath}/skills`,
+    `${homePath}/projects`,
+    ...extras,
+  ];
+}
+
 /** Layout chrome used for this domain. */
 export type DomainLayoutKind = "main-site" | "ai-microsite" | "pow-microsite";
 
@@ -107,17 +135,13 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Forward Deployed",
     note: "FDE skill tables, shipped systems, and the RELAY deep dive.",
-    nav: [
-      { to: "/pow/fde", label: "Home", end: true },
-      { to: "/pow/fde#fde-tech-skills", label: "Skills" },
-      { to: "/pow/fde#fde-projects-table", label: "Projects" },
-      { to: "/pow/fde#fde-experience", label: "Experience" },
+    nav: powUniverseNav("/pow/fde", [
       { to: "/pow/fde/relay", label: "RELAY" },
-    ],
-    childPaths: ["/pow/fde/relay"],
+    ]),
+    childPaths: powUniverseChildren("/pow/fde", ["/pow/fde/relay"]),
     toneClass: "gtm-stage--discovery",
     contentStatus:
-      "Homepage + RELAY child exist. No separate About/Skills routes — sections live on /pow/fde.",
+      "Homepage + RELAY + About/Skills/Projects satellites. Labs remain on /pow/fde.",
   },
   {
     id: "product",
@@ -127,15 +151,10 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Product",
     note: "RevenueRoles case study with hypotheses labeled separately.",
-    nav: [
-      { to: "/pow/product-management", label: "Home", end: true },
-      { to: "/pow/product-management#case-study", label: "Case study" },
-      { to: "/pow/product-management#discovery", label: "Discovery" },
-      { to: "/pow/product-management#prioritize", label: "Prioritize" },
-      { to: "/pow/product-management#experiment", label: "Experiments" },
-    ],
+    nav: powUniverseNav("/pow/product-management"),
+    childPaths: powUniverseChildren("/pow/product-management"),
     toneClass: "gtm-stage--agents",
-    contentStatus: "Single POW page with section anchors. No separate About/Skills routes.",
+    contentStatus: "POW lab home + About/Skills/Projects satellites.",
   },
   {
     id: "devops",
@@ -145,15 +164,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / DevOps",
     note: "Local delivery simulation; repo workflows labeled separately.",
-    nav: [
-      { to: "/pow/devops-engineer", label: "Home", end: true },
-      { to: "/pow/devops-engineer#principles", label: "Principles" },
-      { to: "/pow/devops-engineer#pipeline", label: "Pipeline" },
-      { to: "/pow/devops-engineer#gates", label: "Gates" },
+    nav: powUniverseNav("/pow/devops-engineer", [
       { to: "/pow/devops-engineer#evidence", label: "Evidence" },
-    ],
+    ]),
+    childPaths: powUniverseChildren("/pow/devops-engineer"),
     toneClass: "gtm-stage--slate",
-    contentStatus: "Single POW page. No separate Skills directory page.",
+    contentStatus: "POW lab home + About/Skills/Projects satellites.",
   },
   {
     id: "cloud",
@@ -163,15 +179,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Cloud",
     note: "Deployment and ops with repository evidence vs local lab.",
-    nav: [
-      { to: "/pow/cloud-engineer", label: "Home", end: true },
+    nav: powUniverseNav("/pow/cloud-engineer", [
       { to: "/pow/cloud-engineer#cloud-operations-lab", label: "Lab" },
-      { to: "/pow/cloud-engineer#deployments", label: "Deployments" },
-      { to: "/pow/cloud-engineer#infrastructure-as-code", label: "IaC" },
-      { to: "/pow/cloud-engineer#containers", label: "Containers" },
-    ],
+    ]),
+    childPaths: powUniverseChildren("/pow/cloud-engineer"),
     toneClass: "gtm-stage--discovery",
-    contentStatus: "Single POW page with Cloud Operations Lab.",
+    contentStatus: "POW lab home + About/Skills/Projects satellites.",
   },
   {
     id: "benchmark",
@@ -181,15 +194,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Benchmark",
     note: "EVALFORGE synthetic evaluation demonstration.",
-    nav: [
-      { to: "/pow/ai-benchmark", label: "Home", end: true },
-      { to: "/pow/ai-benchmark#playground", label: "Playground" },
-      { to: "/pow/ai-benchmark#scoring", label: "Scoring" },
-      { to: "/pow/ai-benchmark#results", label: "Results" },
-      { to: "/pow/ai-benchmark#reliability", label: "Reliability" },
-    ],
+    nav: powUniverseNav("/pow/ai-benchmark", [
+      { to: "/ai-engineering/data", label: "Data & Evidence" },
+    ]),
+    childPaths: powUniverseChildren("/pow/ai-benchmark"),
     toneClass: "gtm-stage--intel",
-    contentStatus: "EVALFORGE workbench on one route. Related AI dossier: /ai-engineering/data.",
+    contentStatus: "EVALFORGE home + satellites. Evidence dossier: /ai-engineering/data.",
   },
   {
     id: "agents",
@@ -199,15 +209,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Agentic AI",
     note: "ORBIT deterministic agent-control simulation.",
-    nav: [
-      { to: "/pow/agentic-ai", label: "Home", end: true },
-      { to: "/pow/agentic-ai#workbench", label: "Workbench" },
-      { to: "/pow/agentic-ai#tools", label: "Tools" },
-      { to: "/pow/agentic-ai#approval", label: "Approval" },
-      { to: "/pow/agentic-ai#architecture", label: "Architecture" },
-    ],
+    nav: powUniverseNav("/pow/agentic-ai", [
+      { to: "/ai-engineering/agents", label: "Data & Evidence" },
+    ]),
+    childPaths: powUniverseChildren("/pow/agentic-ai"),
     toneClass: "gtm-stage--outbound",
-    contentStatus: "ORBIT lab on one route. Topic dossier: /ai-engineering/agents.",
+    contentStatus: "ORBIT home + satellites. Evidence dossier: /ai-engineering/agents.",
   },
   {
     id: "revops",
@@ -217,15 +224,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / RevOps",
     note: "REVFLOW synthetic revenue-operations workbench.",
-    nav: [
-      { to: "/pow/revops-engineering", label: "Home", end: true },
-      { to: "/pow/revops-engineering#workbench", label: "Workbench" },
-      { to: "/pow/revops-engineering#scoring", label: "Scoring" },
-      { to: "/pow/revops-engineering#case-study", label: "Case study" },
-      { to: "/pow/revops-engineering#architecture", label: "Architecture" },
-    ],
+    nav: powUniverseNav("/pow/revops-engineering", [
+      { to: "/gtm-revops", label: "Data & Evidence" },
+    ]),
+    childPaths: powUniverseChildren("/pow/revops-engineering"),
     toneClass: "gtm-stage--business",
-    contentStatus: "REVFLOW on one route. Related dossier: /gtm-revops.",
+    contentStatus: "REVFLOW home + satellites. Evidence dossier: /gtm-revops.",
   },
   {
     id: "research",
@@ -235,13 +239,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Research",
     note: "Prepared Harbor Meter retrieval experiment.",
-    nav: [
-      { to: "/pow/ai-research-engineering", label: "Home", end: true },
-      { to: "/pow/ai-research-engineering#philosophy", label: "Philosophy" },
-      { to: "/pow/ai-research-engineering#workbench", label: "Workbench" },
-    ],
+    nav: powUniverseNav("/pow/ai-research-engineering", [
+      { to: "/ai-engineering/rag", label: "Data & Evidence" },
+    ]),
+    childPaths: powUniverseChildren("/pow/ai-research-engineering"),
     toneClass: "gtm-stage--measure",
-    contentStatus: "Harbor Meter notebook on one route. Related: /ai-engineering/rag.",
+    contentStatus: "Harbor Meter home + satellites. Evidence: /ai-engineering/rag.",
   },
   {
     id: "founding",
@@ -251,14 +254,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Founding",
     note: "Zero-to-one engineering; BUILDLOG kept synthetic.",
-    nav: [
-      { to: "/pow/founding-engineer", label: "Home", end: true },
+    nav: powUniverseNav("/pow/founding-engineer", [
       { to: "/pow/founding-engineer#buildlog", label: "BUILDLOG" },
-      { to: "/pow/founding-engineer#case-studies", label: "Case studies" },
-      { to: "/pow/founding-engineer#stack-heading", label: "Stack" },
-    ],
+    ]),
+    childPaths: powUniverseChildren("/pow/founding-engineer"),
     toneClass: "gtm-stage--agents",
-    contentStatus: "Single POW page with BUILDLOG and case studies.",
+    contentStatus: "BUILDLOG home + About/Skills/Projects satellites.",
   },
   {
     id: "ml",
@@ -268,11 +269,10 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / ML Engineering",
     note: "Synthetic demand lifecycle lab in the browser.",
-    nav: [
-      { to: "/pow/ml-engineer", label: "Home", end: true },
-    ],
+    nav: powUniverseNav("/pow/ml-engineer"),
+    childPaths: powUniverseChildren("/pow/ml-engineer"),
     toneClass: "gtm-stage--measure",
-    contentStatus: "ML Lifecycle Lab page. Section ids vary; home nav only until anchors are standardized.",
+    contentStatus: "ML Lifecycle Lab + About/Skills/Projects satellites.",
   },
   {
     id: "data",
@@ -282,13 +282,12 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     layout: "pow-microsite",
     brand: "Ayush Rai / Data Science",
     note: "Insight Lab synthetic retail analysis.",
-    nav: [
-      { to: "/pow/ai-data-scientist", label: "Home", end: true },
-    ],
+    nav: powUniverseNav("/pow/ai-data-scientist"),
+    childPaths: powUniverseChildren("/pow/ai-data-scientist"),
     toneClass: "gtm-stage--intel",
-    contentStatus: "Insight Lab page. No separate Skills/About routes.",
+    contentStatus: "Insight Lab + About/Skills/Projects satellites.",
   },
-] as const;
+];
 
 /** Domains that use DomainMicrositeLayout (excludes GTM + AI Engineering). */
 export const powMicrositeDomains: readonly EngineeringDomain[] =

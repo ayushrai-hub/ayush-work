@@ -12,11 +12,19 @@
  * - src/content/{domains,notes,products,research,work,writing}.ts.
  */
 import { domains } from "../content/domains";
+import { powMicrositeDomains } from "../content/engineeringDomains";
 import { notes } from "../content/notes";
 import { products } from "../content/products";
 import { research } from "../content/research";
 import { work } from "../content/work";
 import { writing } from "../content/writing";
+
+/** About / Skills / Projects satellites for every POW microsite. */
+const POW_SATELLITE_PAGES = powMicrositeDomains.flatMap((domain) => [
+  `${domain.homePath}/about`,
+  `${domain.homePath}/skills`,
+  `${domain.homePath}/projects`,
+]);
 
 /** Hand-maintained indexable top-level pages routed in src/App.tsx (`/design-system` is added in prerenderRoutes). */
 const STATIC_PAGES = [
@@ -64,7 +72,8 @@ const STATIC_PAGES = [
   "/pow/cloud-engineer",
   "/pow/ml-engineer",
   "/pow/ai-data-scientist",
-] as const;
+  ...POW_SATELLITE_PAGES,
+];
 
 /** HTML routes that belong in the sitemap. Product logs are included only when they have entries. */
 export function sitemapRoutes(): string[] {

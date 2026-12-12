@@ -48,6 +48,8 @@ import { ML_ENGINEER_PATH, mlEngineerDescription } from "./mlEngineerPow";
 import { AGENTIC_PATH, agenticPowDescription } from "./agenticPow";
 import { REVOPS_DESCRIPTION, REVOPS_PATH } from "./revopsPow";
 import { AI_DATA_SCIENTIST_PATH, aiDataScientistDescription } from "./aiDataScientist";
+import { powMicrositeDomains } from "./engineeringDomains";
+import { getDomainPortfolio } from "./domainPortfolios";
 
 /**
  * Flatten all searchable content into `SearchItem`s. href values match routes
@@ -470,6 +472,35 @@ export function buildSearchIndex(): SearchItem[] {
     href: POW_PATH,
     tags: ["capability", "pow", "proof of work", "gtm", "fde", "roles"],
   });
+
+  for (const domain of powMicrositeDomains) {
+    const portfolio = getDomainPortfolio(domain.id);
+    if (!portfolio) continue;
+    items.push({
+      id: `capability:${domain.id}-about`,
+      title: `About · ${domain.label}`,
+      type: "capability",
+      summary: portfolio.about.dek,
+      href: `${domain.homePath}/about`,
+      tags: ["capability", domain.short.toLowerCase(), "about", "profile"],
+    });
+    items.push({
+      id: `capability:${domain.id}-skills`,
+      title: `Skills & tools · ${domain.label}`,
+      type: "capability",
+      summary: `Tool directory for ${domain.label}.`,
+      href: `${domain.homePath}/skills`,
+      tags: ["capability", domain.short.toLowerCase(), "skills", "tools"],
+    });
+    items.push({
+      id: `capability:${domain.id}-projects`,
+      title: `Products & projects · ${domain.label}`,
+      type: "capability",
+      summary: `Project showcase for ${domain.label}.`,
+      href: `${domain.homePath}/projects`,
+      tags: ["capability", domain.short.toLowerCase(), "projects", "products"],
+    });
+  }
 
   return items;
 }
