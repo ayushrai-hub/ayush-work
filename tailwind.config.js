@@ -14,6 +14,18 @@
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
+  /* Keep Layer-2 tint variants even if a call site builds the class dynamically. */
+  safelist: [
+    'reading-surface--neutral',
+    'reading-surface--warm',
+    'reading-surface--green',
+    'reading-surface--blue',
+    'reading-surface--rose',
+    'copy-block--warm',
+    'copy-block--green',
+    'copy-block--blue',
+    'copy-block--flush',
+  ],
   theme: {
     screens: {
       xs: '320px',

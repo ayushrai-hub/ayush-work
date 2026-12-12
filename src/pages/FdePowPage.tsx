@@ -11,12 +11,14 @@
  * - Routed in src/App.tsx as `pow/fde` (with `/fde` redirecting here); prerendered via STATIC_PAGES.
  * - Content from src/content (`fdePortfolio`, `fdeProofs`, `fdeEvidenceLabels`, `fdePow`,
  *   `FDE_RELAY_PATH`, `experience`, `education`, `pageUpdatedAt`, `person`).
+ * - ReadingSurface / copy-block for section and breakdown prose on the dotted canvas.
  * - Markdown twin `/pow/fde.md` from `renderFdeBody` in src/lib/agent/markdown.ts.
  */
 import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
 import PowNav from "../components/pow/PowNav";
 import {
@@ -351,7 +353,7 @@ export default function FdePowPage() {
                   <h3 className="font-display text-xl text-ink">{proof.title}</h3>
                   <EvidenceBadge evidence={proof.evidence} />
                 </div>
-                <p className="mt-2 max-w-measure text-sm leading-relaxed text-ink">
+                <p className="copy-block copy-block--flush mt-2 text-sm text-ink">
                   {proof.blurb}
                 </p>
                 <p className="mt-2 font-mono text-xs text-ink-faint">
@@ -364,7 +366,7 @@ export default function FdePowPage() {
                       {proof.demonstrates}
                     </p>
                   </div>
-                  <div className="border border-rule p-4">
+                  <div className="border border-rule bg-paper p-4">
                     <p className="font-mono text-xs text-ink-faint">Explicit limits</p>
                     <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
                       {proof.limit}
@@ -399,12 +401,14 @@ export default function FdePowPage() {
                       {role.start} – {role.end} · {role.location}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{role.narrative}</p>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-muted">
-                    {role.highlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
+                  <ReadingSurface variant="neutral" flush className="mt-2">
+                    <p className="text-sm leading-relaxed text-ink-muted">{role.narrative}</p>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-muted">
+                      {role.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </ReadingSurface>
                 </li>
               ))}
             </ul>

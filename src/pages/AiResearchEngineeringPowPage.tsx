@@ -131,7 +131,7 @@ export default function AiResearchEngineeringPowPage() {
         >
           <ul className="space-y-4">
             {philosophyPairs.map((pair) => (
-              <li key={pair.left} className="border border-rule p-4">
+              <li key={pair.left} className="border border-rule bg-paper p-4">
                 <p className="text-ink">
                   {pair.left} <span className="text-ink-faint">and</span> {pair.right}
                 </p>
@@ -140,14 +140,16 @@ export default function AiResearchEngineeringPowPage() {
             ))}
           </ul>
           <h3 className="mt-8 font-display text-lg">What the method has to name</h3>
-          <ul className="mt-3 space-y-3">
-            {practiceNotes.map((item) => (
-              <li key={item.title} className="text-sm">
-                <span className="text-ink">{item.title}. </span>
-                <span className="text-ink-muted">{item.note}</span>
-              </li>
-            ))}
-          </ul>
+          <ReadingSurface variant="neutral" flush className="mt-3">
+            <ul className="space-y-3">
+              {practiceNotes.map((item) => (
+                <li key={item.title} className="text-sm">
+                  <span className="text-ink">{item.title}. </span>
+                  <span className="text-ink-muted">{item.note}</span>
+                </li>
+              ))}
+            </ul>
+          </ReadingSurface>
           <ReadingSurface variant="blue" flush className="mt-4">
             <p className="max-w-measure text-sm text-ink-muted">
               <StatusMark kind="open" />{" "}

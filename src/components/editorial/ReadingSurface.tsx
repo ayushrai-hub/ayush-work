@@ -17,6 +17,18 @@ export type ReadingSurfaceVariant =
   | "blue"
   | "rose";
 
+/**
+ * Static class map so Tailwind content scan keeps every tint rule.
+ * Dynamic `reading-surface--${variant}` strings are purged from @layer CSS.
+ */
+const VARIANT_CLASS: Record<ReadingSurfaceVariant, string> = {
+  neutral: "reading-surface--neutral",
+  warm: "reading-surface--warm",
+  green: "reading-surface--green",
+  blue: "reading-surface--blue",
+  rose: "reading-surface--rose",
+};
+
 /** Props for ReadingSurface. */
 export interface ReadingSurfaceProps {
   children: ReactNode;
@@ -40,7 +52,7 @@ export default function ReadingSurface({
 }: ReadingSurfaceProps) {
   const classes = [
     "reading-surface",
-    `reading-surface--${variant}`,
+    VARIANT_CLASS[variant],
     rail ? "reading-surface--rail" : "",
     flush ? "reading-surface--flush" : "",
     className,

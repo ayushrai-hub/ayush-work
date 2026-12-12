@@ -171,7 +171,7 @@ export default function FdeRelayPage() {
           </p>
           <ol className="mt-8 grid gap-3 md:grid-cols-5">
             {fdeProblemSteps.map((step, index) => (
-              <li key={step.id} className="border border-rule p-4">
+              <li key={step.id} className="border border-rule bg-paper p-4">
                 <p className="font-mono text-xs text-ink-faint">0{index + 1}</p>
                 <h3 className="mt-2 font-display text-base leading-snug text-ink">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.body}</p>

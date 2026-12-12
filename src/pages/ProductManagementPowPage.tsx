@@ -9,9 +9,11 @@
  * Connects to:
  * - Routed as `pow/product-management` in src/App.tsx. Prerendered in src/lib/publicRoutes.ts.
  * - Markdown twin via `renderProductManagementBody` in src/lib/agent/markdown.ts.
+ * - ReadingSurface / copy-block for hero and list prose on the dotted canvas.
  * - Components in src/components/pow/. PageSEO, and canonical helpers.
  */
 import { Link } from "react-router-dom";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import PageSEO from "../components/site/PageSEO";
 import { EngineeringChain, RoadmapBoard } from "../components/pow/PmDelivery";
 import { CaseStudyPanel, DiscoveryPanel, FrameworkPanel, JourneyPanel } from "../components/pow/PmExplore";
@@ -70,7 +72,7 @@ export default function ProductManagementPowPage() {
             I work across problem discovery, product strategy, prioritization, engineering, and measurement
             to build products that solve practical problems.
           </p>
-          <p className="mt-6 max-w-measure border-l-2 border-accent pl-4 text-ink">
+          <p className="copy-block copy-block--green mt-6 border-l-2 border-accent pl-4 text-ink">
             Start with the problem. Make the trade-offs explicit. Ship the smallest useful solution. Measure
             what happens. Improve from evidence.
           </p>
@@ -82,7 +84,7 @@ export default function ProductManagementPowPage() {
               View my products
             </Link>
           </div>
-          <p className="mt-6 max-w-measure text-sm leading-relaxed text-ink-faint">
+          <p className="copy-block copy-block--flush mt-6 text-sm text-ink-faint">
             Ayush Rai. This is a working notebook about{" "}
             <ExternalLink href="https://revenueroles.in/">RevenueRoles</ExternalLink>, not a record of a
             product-management title or of commercial results. Inventory figures are the live site’s own
@@ -213,7 +215,7 @@ export default function ProductManagementPowPage() {
                     <h3 className="font-display text-lg text-ink">{item.title}</h3>
                     <StatusMark kind={item.status} />
                   </div>
-                  <p className="mt-2 max-w-measure leading-relaxed text-ink-muted">{item.body}</p>
+                  <p className="copy-block copy-block--flush mt-2">{item.body}</p>
                 </li>
               ))}
             </ul>
@@ -229,7 +231,7 @@ export default function ProductManagementPowPage() {
               {otherWork.map((item) => (
                 <li key={item.title} className="py-5">
                   <h3 className="font-display text-xl text-ink">{item.title}</h3>
-                  <p className="mt-2 max-w-measure leading-relaxed text-ink-muted">{item.demonstrates}</p>
+                  <p className="copy-block copy-block--flush mt-2">{item.demonstrates}</p>
                   <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                     {item.links.map((link) =>
                       link.external ? (
@@ -249,9 +251,11 @@ export default function ProductManagementPowPage() {
           </NotebookSection>
 
           <NotebookSection id="close" number="14" title="Close">
-            <p className="max-w-measure font-display text-2xl leading-snug text-ink">
-              I care about understanding the problem, making the trade-offs explicit, and shipping something useful.
-            </p>
+            <ReadingSurface variant="green" rail flush>
+              <p className="font-display text-2xl leading-snug text-ink">
+                I care about understanding the problem, making the trade-offs explicit, and shipping something useful.
+              </p>
+            </ReadingSurface>
             <nav aria-label="Closing links" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <Link to="/" className="btn-action">
                 Main website

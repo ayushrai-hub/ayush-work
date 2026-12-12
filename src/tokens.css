@@ -1,4 +1,12 @@
+/*
+ * Purpose: Single source of truth for the site visual system (light + dark).
+ * Mechanism: Semantic CSS custom properties on :root / .dark / [data-mode="dark"].
+ * Connects to: index.css components, Tailwind paper/ink/accent maps, ThemeContext.
+ */
+
 :root {
+  color-scheme: light;
+
   /* Hallmark space scale */
   --space-3xs: 2px;
   --space-2xs: 4px;
@@ -21,64 +29,171 @@
 
   /* Layout and layering */
   --container: 70rem;
+  --measure: 40rem;
   --z-sticky: 40;
   --z-dropdown: 50;
   --z-modal: 100;
 
-  /* Light theme color tokens (brand: warm editorial paper, deep umber ink, pine accent) */
-  --bg: #f3f2f0;
-  --bg-elevated: #faf9f7;
-  --ink: #1a1a1a;
-  --ink-muted: #3f3d3a;
-  --ink-faint: #5e5b56;
-  --rule: #d4d0c8;
-  --accent: #2c5f4e;
-  --accent-soft: #e4efe9;
-  --signal: #9a3412;
-  --focus: #1d4ed8;
+  /* ── Semantic page + surfaces (light) ── */
+  --page-bg: #f3f2f0;
+  --surface-primary: #faf9f7;
+  --surface-secondary: #eeeee9;
 
-  /* Dotted technical-paper grid. Size is the dot radius; space is the cell. */
-  --dot-size: 1.35px;
-  --dot-space: 22px;
-  --dot-color: rgba(26, 26, 26, 0.34);
-
-  /* Reading surfaces — muted tint fills for editorial/technical prose (Layer 2). */
   --surface-green: #e6f1eb;
   --surface-blue: #e9eef9;
   --surface-rose: #f7e8e9;
   --surface-neutral: #f0efeb;
   --surface-warm: #f3eee5;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #3f3d3a;
+  --text-muted: #5e5b56;
+
+  --border-primary: #d4d0c8;
+  --border-secondary: #e2e0d8;
   --border-green: #c3d5c9;
   --border-blue: #c7d2e8;
   --border-rose: #e3c9cc;
   --border-neutral: #d6d3cc;
   --border-warm: #ddd4c4;
+
+  --accent-primary: #2c5f4e;
+  --accent-soft: #e4efe9;
+  --accent-blue: #496da7;
+  --accent-rose: #a45e68;
+  --signal: #9a3412;
+  --focus-ring: #1d4ed8;
+
+  /* Stage accents — workflow / GTM card rails */
+  --stage-business: #c2410c;
+  --stage-discovery: #2563eb;
+  --stage-intel: #0d9488;
+  --stage-outbound: #e11d48;
+  --stage-measure: #4f46e5;
+  --stage-slate: #64748b;
+
+  /* Dotted technical-paper canvas */
+  --dot-size: 1.25px;
+  --dot-space: 22px;
+  --dot-color: rgba(26, 26, 26, 0.28);
+
+  /* Buttons */
+  --btn-bg: color-mix(in srgb, var(--surface-primary) 94%, var(--text-primary) 2%);
+  --btn-text: var(--text-primary);
+  --btn-border: color-mix(in srgb, var(--text-primary) 16%, var(--border-primary));
+  --btn-hover-bg: color-mix(in srgb, var(--surface-primary) 84%, var(--text-primary) 5%);
+  --btn-hover-border: color-mix(in srgb, var(--text-primary) 32%, var(--border-primary));
+  --btn-inset-highlight: color-mix(in srgb, #ffffff 42%, transparent);
+  --btn-radius: 0.125rem;
+  --btn-min-height: 2.75rem;
+  --btn-pad-y: 0.5rem;
+  --btn-pad-x: 0.9rem;
+  --btn-font-size: 0.72rem;
+
+  /* Fluid type + surface padding */
+  --type-display: clamp(2rem, 4vw, 3.25rem);
+  --type-title: clamp(1.5rem, 2.5vw, 2.1rem);
+  --type-section: clamp(1.25rem, 2vw, 1.65rem);
+  --type-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --type-small: clamp(0.875rem, 0.95vw, 0.9375rem);
+  --leading-body: 1.7;
+  --leading-tight: 1.15;
+  --surface-pad: clamp(0.85rem, 2.2vw, 1.25rem);
+  --surface-pad-x: clamp(0.9rem, 2.4vw, 1.35rem);
+
+  /* Legacy aliases — Tailwind + existing CSS keep working */
+  --bg: var(--page-bg);
+  --bg-elevated: var(--surface-primary);
+  --ink: var(--text-primary);
+  --ink-muted: var(--text-secondary);
+  --ink-faint: var(--text-muted);
+  --rule: var(--border-primary);
+  --accent: var(--accent-primary);
+  --focus: var(--focus-ring);
 }
 
-/* Dark theme tokens (brand: charcoal canvas, pale warm ink, seafoam accent) */
+/* ── Dark theme — solid editorial charcoal, not inverted light ── */
 .dark,
 [data-mode="dark"] {
-  --bg: #161615;
-  --bg-elevated: #1e1e1c;
-  --ink: #f0eee8;
-  --ink-muted: #c4c0b6;
-  --ink-faint: #8e8b83;
-  --rule: #3a3834;
-  --accent: #7eb89a;
+  color-scheme: dark;
+
+  --page-bg: #141715;
+  --surface-primary: #1c211e;
+  --surface-secondary: #242b27;
+
+  --surface-green: #20352b;
+  --surface-blue: #222d40;
+  --surface-rose: #38272d;
+  --surface-neutral: #252a27;
+  --surface-warm: #332e26;
+
+  --text-primary: #edf0eb;
+  --text-secondary: #c0c8c0;
+  --text-muted: #929d94;
+
+  --border-primary: #3c4941;
+  --border-secondary: #303a34;
+  --border-green: #3a5446;
+  --border-blue: #3a4660;
+  --border-rose: #554049;
+  --border-neutral: #3a4340;
+  --border-warm: #4a4338;
+
+  --accent-primary: #8fc5a4;
   --accent-soft: #24352e;
+  --accent-blue: #9ab8ed;
+  --accent-rose: #e1a1aa;
   --signal: #e07a4a;
-  --focus: #93c5fd;
+  --focus-ring: #a2d2b2;
 
-  --dot-color: rgba(240, 238, 232, 0.22);
+  --stage-business: #e8a06a;
+  --stage-discovery: #8eb4f0;
+  --stage-intel: #6ebfa8;
+  --stage-outbound: #e1a1aa;
+  --stage-measure: #a5b4fc;
+  --stage-slate: #94a3b8;
 
-  --surface-green: color-mix(in srgb, #0d9488 18%, var(--bg-elevated));
-  --surface-blue: color-mix(in srgb, #2563eb 16%, var(--bg-elevated));
-  --surface-rose: color-mix(in srgb, #e11d48 14%, var(--bg-elevated));
-  --surface-neutral: color-mix(in srgb, #64748b 14%, var(--bg-elevated));
-  --surface-warm: color-mix(in srgb, #c2410c 12%, var(--bg-elevated));
-  --border-green: color-mix(in srgb, #0d9488 36%, var(--rule));
-  --border-blue: color-mix(in srgb, #2563eb 36%, var(--rule));
-  --border-rose: color-mix(in srgb, #e11d48 34%, var(--rule));
-  --border-neutral: color-mix(in srgb, #64748b 36%, var(--rule));
-  --border-warm: color-mix(in srgb, #c2410c 34%, var(--rule));
+  --dot-size: 1.1px;
+  --dot-space: 24px;
+  --dot-color: rgba(237, 240, 235, 0.14);
+
+  --btn-bg: color-mix(in srgb, var(--surface-primary) 90%, var(--text-primary) 4%);
+  --btn-text: var(--text-primary);
+  --btn-border: color-mix(in srgb, var(--text-primary) 18%, var(--border-primary));
+  --btn-hover-bg: color-mix(in srgb, var(--surface-secondary) 88%, var(--text-primary) 6%);
+  --btn-hover-border: color-mix(in srgb, var(--text-primary) 28%, var(--border-primary));
+  --btn-inset-highlight: color-mix(in srgb, #ffffff 8%, transparent);
+
+  --bg: var(--page-bg);
+  --bg-elevated: var(--surface-primary);
+  --ink: var(--text-primary);
+  --ink-muted: var(--text-secondary);
+  --ink-faint: var(--text-muted);
+  --rule: var(--border-primary);
+  --accent: var(--accent-primary);
+  --focus: var(--focus-ring);
+}
+
+/* Mobile density: slightly larger dots spacing so pattern stays subtle */
+@media (max-width: 639px) {
+  :root {
+    --dot-space: 20px;
+    --dot-size: 1.1px;
+    --btn-min-height: 2.75rem;
+  }
+
+  .dark,
+  [data-mode="dark"] {
+    --dot-space: 22px;
+    --dot-size: 1px;
+    --dot-color: rgba(237, 240, 235, 0.12);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --btn-min-height: 2.25rem;
+    --btn-pad-y: 0.45rem;
+    --btn-pad-x: 0.85rem;
+  }
 }

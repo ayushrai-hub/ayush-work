@@ -10,13 +10,15 @@
  * - Routed in src/App.tsx as `pow/ai-benchmark`. `pow/benchmark-engineering` redirects there.
  * - Prerendered from src/lib/publicRoutes.ts. Markdown via renderBenchmarkBody.
  * - Content from src/content/benchmarkEngineering.ts. Components in
- *   src/components/benchmark/. PageSEO, PageHeader, SectionHeading, ContactCta.
+ *   src/components/benchmark/. ReadingSurface / copy-block for prose on the dotted canvas.
+ *   PageSEO, PageHeader, SectionHeading, ContactCta.
  */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
 import DatasetInspector from "../components/benchmark/DatasetInspector";
 import LifecyclePanel from "../components/benchmark/LifecyclePanel";
@@ -72,12 +74,14 @@ export default function BenchmarkEngineeringPage() {
           dek={benchmarkPage.support}
           updated={pageUpdatedAt("pow")}
         />
-        <p className="max-w-measure text-ink-muted leading-relaxed">
-          {benchmarkPage.projectName}, {benchmarkPage.projectLine}. {benchmarkPage.status} The
-          walkthrough covers how a task is specified, how a dataset is checked, how a response is
-          scored, and how a small sample should be read. It does not establish that a benchmark is
-          valid because the page has charts.
-        </p>
+        <ReadingSurface variant="neutral" rail flush>
+          <p className="text-ink-muted leading-relaxed">
+            {benchmarkPage.projectName}, {benchmarkPage.projectLine}. {benchmarkPage.status} The
+            walkthrough covers how a task is specified, how a dataset is checked, how a response is
+            scored, and how a small sample should be read. It does not establish that a benchmark is
+            valid because the page has charts.
+          </p>
+        </ReadingSurface>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#playground" className="btn-primary">
             Explore the benchmark
@@ -133,14 +137,16 @@ export default function BenchmarkEngineeringPage() {
 
         <section className="mt-16" id="specification">
           <SectionHeading number="03" title="Benchmark specification" />
-          <div className="max-w-measure space-y-3 text-sm leading-relaxed text-ink-muted">
-            <p><span className="text-ink">Name. </span>{benchmarkSpec.name}</p>
-            <p><span className="text-ink">Question. </span>{benchmarkSpec.question}</p>
-            <p><span className="text-ink">Capability. </span>{benchmarkSpec.capability}</p>
-            <p><span className="text-ink">Unit. </span>{benchmarkSpec.unit}</p>
-            <p><span className="text-ink">Output. </span>{benchmarkSpec.outputFormat}</p>
-            <p><span className="text-ink">Acceptance. </span>{benchmarkSpec.acceptance}</p>
-          </div>
+          <ReadingSurface variant="blue" flush>
+            <div className="max-w-measure space-y-3 text-sm leading-relaxed text-ink-muted">
+              <p><span className="text-ink">Name. </span>{benchmarkSpec.name}</p>
+              <p><span className="text-ink">Question. </span>{benchmarkSpec.question}</p>
+              <p><span className="text-ink">Capability. </span>{benchmarkSpec.capability}</p>
+              <p><span className="text-ink">Unit. </span>{benchmarkSpec.unit}</p>
+              <p><span className="text-ink">Output. </span>{benchmarkSpec.outputFormat}</p>
+              <p><span className="text-ink">Acceptance. </span>{benchmarkSpec.acceptance}</p>
+            </div>
+          </ReadingSurface>
           <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Task category">
             <button
               type="button"
@@ -176,11 +182,13 @@ export default function BenchmarkEngineeringPage() {
             ))}
           </ul>
           <h3 className="mt-8 font-display text-xl text-ink">Known limitations</h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-muted">
-            {benchmarkSpec.limitations.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <ReadingSurface variant="warm" flush className="mt-3">
+            <ul className="list-disc space-y-2 pl-5 text-sm text-ink-muted">
+              {benchmarkSpec.limitations.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </ReadingSurface>
         </section>
 
         <section className="mt-16" id="dataset">
@@ -210,33 +218,35 @@ export default function BenchmarkEngineeringPage() {
 
         <section className="mt-16" id="provenance">
           <SectionHeading number="09" title="What is verified, what is demonstrated, what is later" />
-          <div className="max-w-measure space-y-6">
-            {benchmarkPriorWork.map((item) => (
-              <article key={item.title}>
-                <h3 className="text-lg text-ink">
-                  {item.href ? (
-                    item.href.startsWith("/") ? (
-                      <Link to={item.href} className="btn-action">
-                        {item.title}
-                      </Link>
+          <ReadingSurface variant="neutral" flush>
+            <div className="max-w-measure space-y-6">
+              {benchmarkPriorWork.map((item) => (
+                <article key={item.title}>
+                  <h3 className="text-lg text-ink">
+                    {item.href ? (
+                      item.href.startsWith("/") ? (
+                        <Link to={item.href} className="btn-action">
+                          {item.title}
+                        </Link>
+                      ) : (
+                        <a href={item.href} className="btn-action" target="_blank" rel="noopener noreferrer">
+                          {item.title}
+                        </a>
+                      )
                     ) : (
-                      <a href={item.href} className="btn-action" target="_blank" rel="noopener noreferrer">
-                        {item.title}
-                      </a>
-                    )
-                  ) : (
-                    item.title
-                  )}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
-              </article>
-            ))}
-            <p className="text-sm leading-relaxed text-ink-muted">
-              The pass counts above are the demonstration. A later phase can supply an EvaluationRun
-              from a service. This phase does not queue jobs, store traces from a runner, or send
-              prompts to a model API.
-            </p>
-          </div>
+                      item.title
+                    )}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+                </article>
+              ))}
+              <p className="text-sm leading-relaxed text-ink-muted">
+                The pass counts above are the demonstration. A later phase can supply an EvaluationRun
+                from a service. This phase does not queue jobs, store traces from a runner, or send
+                prompts to a model API.
+              </p>
+            </div>
+          </ReadingSurface>
         </section>
 
         <ContactCta prompt="If you want to talk about evaluation design, rubric rules, or a system that has to show its work, write or schedule a call." />
