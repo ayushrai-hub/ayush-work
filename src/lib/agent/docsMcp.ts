@@ -3,17 +3,21 @@
  *
  * This is the learn surface. The portfolio server at `/api/mcp` is the do surface (projects and
  * search tools). Tools here return the same Markdown twins and lexical search results as the site.
- * Nothing is written.
- *
- * Only the server lives here because it needs `@modelcontextprotocol/sdk`. Identity, paths, the
- * Server Card, and the catalog entry live in `docsMcpCard.ts` (re-exported below) so the Vercel
- * Edge middleware can use them without bundling the SDK.
+ * Nothing is written. Unknown tools and zod-invalid arguments are JSON-RPC `-32602` with
+ * `data.code` (same split as the portfolio MCP). Successful calls return JSON text plus matching
+ * `structuredContent` / `outputSchema`.
  *
  * Connects to:
  * - `mcpHttp.ts` serves it at POST /api/mcp/docs, with a Server Card at /api/mcp/docs/server-card.
  * - `docsMcpCard.ts` for identity and card. `markdown.ts` and `search.ts` supply data.
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import {
+  CallToolRequestSchema,
+  ErrorCode,
+  McpError,
+  type CallToolResult,
+} from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { DOCS_MCP_INSTRUCTIONS, DOCS_MCP_SERVER_INFO } from "./docsMcpCard";
 import { getAgentPage, listAgentPages } from "./markdown";
@@ -21,19 +25,66 @@ import { searchPayload } from "./search";
 
 export * from "./docsMcpCard";
 
-/** Tool result whose text block is indented JSON. */
-function text(value: unknown) {
-  return { content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }] };
-}
-
-/** Tool result flagged isError. */
-function toolError(message: string, code: string) {
+/** Tool result with JSON text and matching structuredContent. */
+function structured(value: Record<string, unknown>): CallToolResult {
   return {
-    isError: true as const,
-    content: [{ type: "text" as const, text: `${code}: ${message}` }],
-    structuredContent: { error: { code, message } },
+    content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }],
+    structuredContent: value,
   };
 }
+
+/** Tool result flagged isError with a stable code in structuredContent. */
+function toolError(message: string, code: string): CallToolResult {
+  const payload = { error: { code, message } };
+  return {
+    isError: true,
+    content: [{ type: "text" as const, text: `${code}: ${message}` }],
+    structuredContent: payload,
+  };
+}
+
+/** Human-readable summary of zod issues. */
+function describeIssues(issues: z.core.$ZodIssue[]): string {
+  return issues.map((issue) => `${issue.path.join(".") || "arguments"}: ${issue.message}`).join("; ");
+}
+
+const listPagesOutput = {
+  pages: z.array(
+    z.object({
+      path: z.string(),
+      title: z.string(),
+      description: z.string(),
+    }),
+  ),
+} as const;
+
+const getPageOutput = {
+  path: z.string(),
+  title: z.string(),
+  markdown: z.string(),
+} as const;
+
+const searchDocsOutput = {
+  query: z.string(),
+  match: z.string(),
+  ranking: z.string(),
+  results: z.array(
+    z
+      .object({
+        id: z.string(),
+        title: z.string(),
+        summary: z.string().optional(),
+        type: z.string().optional(),
+        href: z.string().optional(),
+        tags: z.array(z.string()).optional(),
+      })
+      .passthrough(),
+  ),
+  nextCursor: z.string().nullable(),
+} as const;
+
+type ToolShape = z.ZodRawShape;
+type ToolRunner = (args: Record<string, unknown>) => CallToolResult | Promise<CallToolResult>;
 
 /**
  * A new unconnected docs server. The caller attaches a transport.
@@ -41,16 +92,33 @@ function toolError(message: string, code: string) {
  */
 export function createDocsMcpServer() {
   const server = new McpServer({ ...DOCS_MCP_SERVER_INFO }, { instructions: DOCS_MCP_INSTRUCTIONS });
+  const tools = new Map<string, { schema: z.ZodObject<ToolShape>; run: ToolRunner }>();
 
-  server.registerTool(
+  const registerTool = <S extends ToolShape, O extends ToolShape>(
+    name: string,
+    config: {
+      description: string;
+      inputSchema: S;
+      outputSchema: O;
+      annotations: { readOnlyHint: boolean };
+    },
+    run: (args: z.infer<z.ZodObject<S>>) => CallToolResult | Promise<CallToolResult>,
+  ) => {
+    server.registerTool(name, config, run as never);
+    tools.set(name, { schema: z.object(config.inputSchema), run: run as ToolRunner });
+  };
+
+  registerTool(
     "list_pages",
     {
-      description: "List published Markdown pages: path, title, and description. Same pages as llms.txt.",
+      description:
+        "List every published Markdown twin on ayushrai.site (path, title, description). Use this when you need an inventory of pages before fetching one with get_page. Same coverage as /llms.txt. Returns { pages: [{ path, title, description }] }.",
       inputSchema: {},
+      outputSchema: listPagesOutput,
       annotations: { readOnlyHint: true },
     },
     async () =>
-      text({
+      structured({
         pages: listAgentPages().map((page) => ({
           path: page.path,
           title: page.title,
@@ -59,35 +127,76 @@ export function createDocsMcpServer() {
       }),
   );
 
-  server.registerTool(
+  registerTool(
     "get_page",
     {
-      description: "Return one published page as Markdown. path is a site path such as /about or /developers.",
+      description:
+        "Return one published page as Markdown when you already know the site path (for example /about or /developers). Use after list_pages or a search hit. Returns { path, title, markdown }. Unknown paths return isError with code not_found.",
       inputSchema: {
-        path: z.string().describe("Site path, with or without a trailing slash"),
+        path: z
+          .string()
+          .describe("Site path such as /about or /developers, with or without a trailing slash"),
       },
+      outputSchema: getPageOutput,
       annotations: { readOnlyHint: true },
     },
     async ({ path }) => {
       const page = getAgentPage(path.startsWith("/") ? path : `/${path}`);
       if (!page) return toolError(`No published page at ${path}.`, "not_found");
-      return text({ path: page.path, title: page.title, markdown: page.markdown });
+      return structured({ path: page.path, title: page.title, markdown: page.markdown });
     },
   );
 
-  server.registerTool(
+  registerTool(
     "search_docs",
     {
       description:
-        "Lexical search over the published site index, the same function as GET /api/v1/search. Not semantic search.",
+        "Lexical search over the published site index when you need pages by keyword (work, products, projects, research, notes). Same ranking as GET /api/v1/search — not semantic. Returns { query, match, ranking, results, nextCursor }. Prefer short keywords over full sentences.",
       inputSchema: {
-        query: z.string().max(200).describe("Search text. Empty returns the default slice."),
-        limit: z.number().int().min(1).max(20).optional(),
+        query: z
+          .string()
+          .max(200)
+          .describe("Search text. Empty returns the dialog's default first slice."),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(20)
+          .optional()
+          .describe("Maximum results to return (1–20). Defaults to the API default slice size."),
       },
+      outputSchema: searchDocsOutput,
       annotations: { readOnlyHint: true },
     },
-    async ({ query, limit }) => text(searchPayload(query, { limit })),
+    async ({ query, limit }) => structured(searchPayload(query, { limit }) as Record<string, unknown>),
   );
+
+  server.server.setRequestHandler(CallToolRequestSchema, async (request) => {
+    const { name, arguments: rawArgs } = request.params;
+    const tool = tools.get(name);
+    if (!tool) {
+      throw new McpError(
+        ErrorCode.InvalidParams,
+        `Unknown tool "${name}". Call tools/list for the available tools.`,
+        { code: "unknown_tool", tools: [...tools.keys()] },
+      );
+    }
+    const parsed = tool.schema.safeParse(rawArgs ?? {});
+    if (!parsed.success) {
+      throw new McpError(
+        ErrorCode.InvalidParams,
+        `Invalid arguments for ${name}: ${describeIssues(parsed.error.issues)}`,
+        {
+          code: "invalid_arguments",
+          issues: parsed.error.issues.map((issue) => ({
+            path: issue.path.join("."),
+            message: issue.message,
+          })),
+        },
+      );
+    }
+    return tool.run(parsed.data);
+  });
 
   return server;
 }

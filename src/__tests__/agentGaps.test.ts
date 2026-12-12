@@ -135,6 +135,25 @@ describe("docs MCP", () => {
     const missing = await call("get_page", { path: "/no-such-page" });
     expect(missing.result?.isError).toBe(true);
 
+    const unknown = await handleMcpRequest(
+      new Request(`${ORIGIN}/api/mcp/docs`, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 9,
+          method: "tools/call",
+          params: { name: "no_such_tool", arguments: {} },
+        }),
+      }),
+      DOCS_HTTP_SURFACE,
+    );
+    const unknownBody = (await unknown.json()) as {
+      error?: { code: number; message: string; data?: { code?: string } };
+    };
+    expect(unknownBody.error?.code).toBe(-32602);
+    expect(unknownBody.error?.data?.code).toBe("unknown_tool");
+
     const card = await handleMcpRequest(new Request(`${ORIGIN}/api/mcp/docs/server-card`), DOCS_HTTP_SURFACE);
     expect(card.status).toBe(200);
     expect((await card.json()).name).toBe("site.ayushrai/docs");

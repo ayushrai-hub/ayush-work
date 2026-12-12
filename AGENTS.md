@@ -31,7 +31,7 @@ Do not use it for:
 - Index: `https://www.ayushrai.site/llms.txt`
 - One-file dump, generated from the same pages: `https://www.ayushrai.site/llms-full.txt`
 
-Content negotiation: send `Accept: text/markdown` and do not send `text/html`. The response is `text/markdown` with `Vary: Accept`. An unknown path returns 404 with a Markdown body that points to `llms.txt` and the sitemap. The stable contract is the `.md` URL. `llms.txt` is a discovery file, not a promise of extra indexing.
+Content negotiation: send `Accept: text/markdown` and do not send `text/html`. The response is `text/markdown` with `Vary: Accept, User-Agent`. Known agent user-agents (`Claude-User`, `Perplexity-User`, `ChatGPT-User`, and related bots) also receive Markdown when they send `Accept: */*` or omit Accept; an explicit `Accept: text/html` still returns HTML. An unknown path returns 404 with a Markdown body that points to `llms.txt` and the sitemap. The stable contract is the `.md` URL. `llms.txt` is a discovery file, not a promise of extra indexing.
 
 On the site, "Agent view" shows that Markdown with copy and download. "Role view" on the homepage only reorders existing work for a reader. It does not change the Markdown.
 
@@ -45,7 +45,7 @@ OpenAPI: `https://www.ayushrai.site/openapi.json`
 API catalog (RFC 9727): `https://www.ayushrai.site/.well-known/api-catalog`
 Developer docs: `https://www.ayushrai.site/developers`
 
-The API is free, public, and needs no key. `/api/sandbox/v1/*` is an alias of the same public reads (same records, no writes, no separate dataset). There is no paid tier. `POST /api/v1/batch` runs up to 8 of those reads in one call. `POST /api/send-email` and the batch accept an optional `Idempotency-Key` header.
+The API is free, public, and needs no key. `/api/sandbox/v1/*` is an alias of the same public reads (same records, no writes, no separate dataset); docs: `/sandbox` and `/sandbox.md`. Responses carry `X-Api-Environment: sandbox`. There is no paid tier. `POST /api/v1/batch` runs up to 8 of those reads in one call. `POST /api/send-email` and the batch accept an optional `Idempotency-Key` header.
 
 ## Errors and rate limits
 

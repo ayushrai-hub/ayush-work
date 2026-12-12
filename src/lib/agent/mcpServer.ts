@@ -131,13 +131,22 @@ export function createPortfolioMcpServer() {
     "list_projects",
     {
       description:
-        "List public projects from Ayush Rai's site. Archived records are omitted unless includeArchive is true. Same records and cursor as GET /api/v1/projects.",
+        "List public projects from Ayush Rai's portfolio when you need a browsable page of work. Archived records are omitted unless includeArchive is true. Same records and cursor as GET /api/v1/projects. Returns { projects, count, nextCursor }.",
       inputSchema: {
-        category: z.string().optional().describe("Project category, such as tooling"),
-        type: z.string().optional().describe("Project type, such as open-source"),
-        limit: z.number().int().min(1).max(20).optional(),
-        cursor: z.string().optional().describe("nextCursor from a previous call"),
-        includeArchive: z.boolean().optional(),
+        category: z.string().optional().describe("Project category filter, such as tooling or data"),
+        type: z.string().optional().describe("Project type filter, such as open-source"),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(20)
+          .optional()
+          .describe("Page size from 1 to 20. Defaults to the API page size."),
+        cursor: z.string().optional().describe("Opaque nextCursor from a previous list_projects call"),
+        includeArchive: z
+          .boolean()
+          .optional()
+          .describe("When true, include archived projects that are normally omitted"),
       },
       outputSchema: listProjectsOutput,
       annotations: { readOnlyHint: true },
@@ -167,10 +176,13 @@ export function createPortfolioMcpServer() {
     "get_project",
     {
       description:
-        "Fetch one public project by slug. Archived projects require includeArchive. Same record as GET /api/v1/projects/{slug}.",
+        "Fetch one public project by slug when you already know the id (for example overlay-text-box). Archived projects require includeArchive. Same record as GET /api/v1/projects/{slug}. Returns { project } or isError not_found.",
       inputSchema: {
         slug: z.string().describe("Project slug, such as overlay-text-box"),
-        includeArchive: z.boolean().optional(),
+        includeArchive: z
+          .boolean()
+          .optional()
+          .describe("When true, allow fetching an archived project by slug"),
       },
       outputSchema: getProjectOutput,
       annotations: { readOnlyHint: true },
@@ -188,10 +200,17 @@ export function createPortfolioMcpServer() {
     "compare_projects",
     {
       description:
-        "Compare two to four public projects by slug. Rejects duplicates. Archived projects are reported as missing unless includeArchive is true. Same comparison as GET /api/v1/compare?slugs= (archive=1).",
+        "Compare two to four public projects side by side by slug when an agent needs shared fields across entries. Rejects duplicates. Archived projects are reported as missing unless includeArchive is true. Same as GET /api/v1/compare?slugs=. Returns { projects, missing }.",
       inputSchema: {
-        slugs: z.array(z.string()).min(2).max(4).describe("Two to four project slugs"),
-        includeArchive: z.boolean().optional(),
+        slugs: z
+          .array(z.string())
+          .min(2)
+          .max(4)
+          .describe("Two to four distinct project slugs to compare"),
+        includeArchive: z
+          .boolean()
+          .optional()
+          .describe("When true, resolve archived slugs instead of listing them under missing"),
       },
       outputSchema: compareProjectsOutput,
       annotations: { readOnlyHint: true },
@@ -207,12 +226,24 @@ export function createPortfolioMcpServer() {
     "search_portfolio",
     {
       description:
-        "Search Ayush Rai's public site index: work, products, projects, research, and notes. Lexical match only, the same function as GET /api/v1/search. Not semantic search. Pass nextCursor back as cursor for the next page.",
+        "Search Ayush Rai's public site index (work, products, projects, research, notes) when you need hits by short keywords. Lexical match only — the same function as GET /api/v1/search, not semantic search. Pass nextCursor back as cursor for the next page. Returns { query, match, ranking, results, nextCursor }.",
       inputSchema: {
-        query: z.string().max(200).describe("Search text. Empty returns the default slice."),
-        type: z.string().optional().describe("Optional record type, such as work or research"),
-        limit: z.number().int().min(1).max(20).optional().describe("Results per page"),
-        cursor: z.string().optional().describe("nextCursor from a previous call"),
+        query: z
+          .string()
+          .max(200)
+          .describe("Search text. Empty returns the dialog's default first slice."),
+        type: z
+          .string()
+          .optional()
+          .describe("Optional record type filter, such as work, product, project, or research"),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(20)
+          .optional()
+          .describe("Results per page from 1 to 20"),
+        cursor: z.string().optional().describe("Opaque nextCursor from a previous search_portfolio call"),
       },
       outputSchema: searchPortfolioOutput,
       annotations: { readOnlyHint: true },

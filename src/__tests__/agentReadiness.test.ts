@@ -150,7 +150,7 @@ describe("JSON errors", () => {
       expect(wantsMarkdown(accept), String(accept)).toBe(expected);
       expect(edgeWantsMarkdown(accept), `edge ${accept}`).toBe(expected);
     }
-    // Known agent bots get Markdown whatever they send, including an explicit text/html.
+    // Agent bots: */* or missing Accept → Markdown; explicit text/html → HTML (Ora check).
     const browserAccept = "text/html,application/xhtml+xml,*/*;q=0.8";
     for (const ua of [
       "GPTBot/1.0",
@@ -160,10 +160,15 @@ describe("JSON errors", () => {
       "Mozilla/5.0 (compatible; PerplexityBot/1.0)",
       "Perplexity-User/1.0",
     ]) {
-      for (const accept of [undefined, "*/*", "text/html", browserAccept]) {
+      for (const accept of [undefined, "*/*"] as const) {
         expect(wantsMarkdown(accept, ua), `${accept} ${ua}`).toBe(true);
         expect(edgeWantsMarkdown(accept, ua), `edge ${accept} ${ua}`).toBe(true);
       }
+      for (const accept of ["text/html", browserAccept] as const) {
+        expect(wantsMarkdown(accept, ua), `${accept} ${ua}`).toBe(false);
+        expect(edgeWantsMarkdown(accept, ua), `edge ${accept} ${ua}`).toBe(false);
+      }
+      expect(wantsMarkdown("text/markdown", ua), `text/markdown ${ua}`).toBe(true);
     }
     // Browsers and search crawlers keep the Accept-only rule.
     for (const ua of ["Mozilla/5.0", "Mozilla/5.0 (compatible; Googlebot/2.1)"]) {

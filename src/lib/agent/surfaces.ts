@@ -74,10 +74,9 @@ function acceptQuality(accept: string, mediaType: string): number {
 }
 
 /**
- * User-Agent tokens used by common AI crawlers and the ora scanner. These clients receive the
- * Markdown twin of a page whatever their Accept header says, including `text/html`; the twin is
- * the same public content. Search crawlers such as Googlebot are not listed and keep HTML.
- * Ordinary browsers keep the Accept-only rule below.
+ * User-Agent tokens used by common AI crawlers and the ora scanner. With Accept set to any-type
+ * (star/star) or omitted, these clients receive the Markdown twin. An explicit Accept: text/html
+ * still returns HTML. Search crawlers such as Googlebot are not listed and keep HTML.
  */
 export const AGENT_BOT_UA =
   /(?:GPTBot|ClaudeBot|ChatGPT-User|Claude-User|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
@@ -88,14 +87,20 @@ export function isAgentBotUserAgent(userAgent: string | undefined): boolean {
 }
 
 /**
- * True when `Accept` gives `text/markdown` a positive quality strictly above `text/html`.
- * Browsers list `text/html` at q=1 on page loads, so they keep getting HTML; a tie also stays
- * HTML. Known agent bots always get Markdown (test-enforced with the Netlify edge copy).
+ * True when the request should receive the Markdown twin.
+ *
+ * Rules (aligned with Ora bot-UA markdown checks):
+ * - Accept: text/markdown preferred over text/html → Markdown.
+ * - Explicit Accept: text/html (any positive q) → HTML, including for agent bots.
+ * - Known agent bots with Accept any-type (or no Accept / wildcards only) → Markdown.
+ * Browsers keep HTML because they send text/html at q=1.
  */
 export function wantsMarkdown(accept: string | undefined, userAgent?: string): boolean {
   if (accept) {
     const markdown = acceptQuality(accept, "text/markdown");
-    if (markdown > 0 && markdown > acceptQuality(accept, "text/html")) return true;
+    const html = acceptQuality(accept, "text/html");
+    if (markdown > 0 && markdown > html) return true;
+    if (html > 0) return false;
   }
   return isAgentBotUserAgent(userAgent);
 }

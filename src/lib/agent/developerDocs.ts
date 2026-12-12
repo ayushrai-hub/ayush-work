@@ -113,13 +113,16 @@ export function developerSections(): PolicySection[] {
     {
       heading: "Sandbox and test environment",
       paragraphs: [
-        "Agents can test integrations against `/api/sandbox/v1/search`, `/api/sandbox/v1/projects`, `/api/sandbox/v1/projects/{slug}`, and `/api/sandbox/v1/compare` (or by passing `?environment=sandbox`). Sandbox responses carry `X-Api-Environment: sandbox`, return the same read-only public records, and never mutate production data.",
+        "Human and agent docs: `/sandbox` (HTML) and `/sandbox.md`. Agents can test integrations against `/api/sandbox/v1/search`, `/api/sandbox/v1/projects`, `/api/sandbox/v1/projects/{slug}`, and `/api/sandbox/v1/compare` (or by passing `?environment=sandbox`). Sandbox responses carry `X-Api-Environment: sandbox`, return the same read-only public records, and never mutate production data.",
       ],
     },
     {
       heading: "Command line and SDK",
       paragraphs: [
-        "The repository has a zero-dependency CLI in `packages/cli` (`ayushrai search`, `projects`, `project`, `compare`) that prints the API's JSON, and a zero-dependency TypeScript/JavaScript SDK client in `packages/sdk` (`createAyushClient`). They are not yet published to npm. `package.json` sets `homepage` to this site and `repository` to the GitHub repo (`https://github.com/ayushrai-hub/ayush-work`). Run the CLI with `node packages/cli/bin/ayushrai.mjs` from a clone.",
+        "CLI: `packages/cli` (`ayushrai`) — `node packages/cli/bin/ayushrai.mjs search agents` from a clone; intended npm name `ayushrai` with `homepage` https://www.ayushrai.site/developers/.",
+        "SDK: `packages/sdk` (`ayushrai-sdk`) — `createAyushClient({ sandbox: true })` for `/api/sandbox/v1/*`. Homepage https://www.ayushrai.site.",
+        "Local MCP stdio package: `packages/mcp` (`ayushrai-mcp`) — `npx`-ready `bin` that exposes list_projects, get_project, compare_projects, and search_portfolio against the live API (set `AYUSHRAI_SANDBOX=1` for the sandbox alias). Homepage https://www.ayushrai.site.",
+        "Publish status: packages are prepared in this repository; npm publication requires registry credentials on the maintainer account. Until published, run them from a clone.",
       ],
     },
     {
@@ -148,7 +151,7 @@ export function developerSections(): PolicySection[] {
     {
       heading: "Not provided",
       paragraphs: [
-        "There is no published SDK or CLI package on npm, no API key, no OAuth, and no paid tier. The MCP servers are not listed on Smithery, mcp.so, or the ChatGPT app directory. `POST /api/a2a` is the A2A search endpoint named by `/.well-known/agent-card.json`. `/api/sandbox/v1/*` is an alias of the public reads, not a second dataset. `POST /api/v1/jobs` returns 202 for a lexical search and `GET /api/v1/jobs/{id}` polls it. `POST /api/v1/batch` runs up to 8 reads. `POST /api/send-email`, the batch, and the job accept an optional `Idempotency-Key` header. The signature directory publishes a public Ed25519 key. The API still accepts unsigned requests. See `/pricing.md` for the free-access statement.",
+        "No API key, no OAuth, and no paid tier. Remote MCP is not listed on Smithery or the ChatGPT app directory yet. CLI/SDK/MCP npm packages live under `packages/*` and are ready to publish (`ayushrai`, `ayushrai-sdk`, `ayushrai-mcp`). `POST /api/a2a` is the A2A search endpoint named by `/.well-known/agent-card.json`. Sandbox docs: `/sandbox`. `/api/sandbox/v1/*` is an alias of the public reads, not a second dataset. `POST /api/v1/jobs` returns 202 for a lexical search and `GET /api/v1/jobs/{id}` polls it. `POST /api/v1/batch` runs up to 8 reads. `POST /api/send-email`, the batch, and the job accept an optional `Idempotency-Key` header. The signature directory publishes a public Ed25519 key. The API still accepts unsigned requests. See `/pricing.md` for the free-access statement.",
       ],
     },
   ];

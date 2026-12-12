@@ -50,6 +50,8 @@ const RESOURCES = [
   { href: "/llms.txt", label: "llms.txt" },
   { href: "/.well-known/agent-card.json", label: "A2A agent card" },
   { href: "/.well-known/http-message-signatures-directory", label: "Signature directory" },
+  { href: "/sandbox", label: "Sandbox docs (HTML)" },
+  { href: "/sandbox.md", label: "sandbox.md" },
   { href: "/api/sandbox/v1/search", label: "Sandbox search" },
   { href: "/AGENTS.md", label: "AGENTS.md" },
   { href: "/SKILL.md", label: "SKILL.md" },

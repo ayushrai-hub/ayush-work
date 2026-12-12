@@ -1,0 +1,37 @@
+{
+  "name": "ayushrai-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Ayush Rai's public portfolio (ayushrai.site): list_projects, get_project, compare_projects, search_portfolio over published records.",
+  "type": "module",
+  "bin": {
+    "ayushrai-mcp": "bin/ayushrai-mcp.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ayush-rai",
+    "ayushrai.site",
+    "portfolio"
+  ],
+  "homepage": "https://www.ayushrai.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayushrai-hub/ayush-work.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/ayushrai-hub/ayush-work/issues"
+  },
+  "author": "Ayush Rai <ayushrai0211@gmail.com> (https://www.ayushrai.site)",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^3.25.76"
+  }
+}

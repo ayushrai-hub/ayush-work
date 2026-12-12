@@ -367,6 +367,26 @@ export function buildSearchIndex(): SearchItem[] {
   });
 
   items.push({
+    id: "page:pricing",
+    title: "Pricing",
+    type: "capability",
+    summary:
+      "Free public REST API and MCP. Price 0 USD. No paid tiers, checkout, or metered billing.",
+    href: "/pricing",
+    tags: ["pricing", "api", "mcp", "free", "offer"],
+  });
+
+  items.push({
+    id: "page:sandbox",
+    title: "Sandbox / test environment",
+    type: "capability",
+    summary:
+      "Labeled /api/sandbox/v1/* alias over the same public read-only records. X-Api-Environment: sandbox.",
+    href: "/sandbox",
+    tags: ["sandbox", "api", "test", "developers", "agents"],
+  });
+
+  items.push({
     id: "capability:fde",
     title: "Forward deployed engineering",
     type: "capability",

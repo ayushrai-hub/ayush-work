@@ -3,7 +3,7 @@
  *
  * Agents and scanners (including Ora) look for an HTML `/pricing` page, not only
  * `/pricing.md`. Copy matches `renderPricingMarkdown` so HTML and Markdown stay aligned.
- * There are no paid tiers, checkout, or Offer schema.
+ * schema.org Offer (price 0 USD) is published for discoverability; there is no checkout.
  *
  * Connects to:
  * - Routed in src/App.tsx; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts
@@ -17,6 +17,7 @@ import SectionHeading from "../components/editorial/SectionHeading";
 import PageSEO from "../components/site/PageSEO";
 import { pageUpdatedAt, person } from "../content";
 import { API_ACCESS_NOTE, API_RATE_LIMIT_NOTE } from "../lib/agent/openapi";
+import { pricingOfferJsonLd } from "../lib/agent/pricingOffer";
 
 /** HTML pricing page. Lazy-loaded by the `pricing` route. */
 export default function PricingPage() {
@@ -26,6 +27,7 @@ export default function PricingPage() {
         title="Pricing"
         description="The public REST API and MCP server on ayushrai.site are free. There are no paid tiers."
         path="/pricing"
+        jsonLd={pricingOfferJsonLd()}
       />
       <article className="site-shell page-section">
         <PageHeader
@@ -87,10 +89,14 @@ export default function PricingPage() {
           <Prose>
             <ul>
               <li>No paid API tiers, subscriptions, or usage-based billing.</li>
-              <li>No checkout, carts, invoices, or commerce Offer markup for this API.</li>
               <li>
-                No separate sandbox with different data: production content is already public and
-                read-only.
+                No checkout, carts, or invoices. A schema.org Offer with price 0 USD is published on
+                this page so agents can read the free price without inventing tiers.
+              </li>
+              <li>
+                No separate sandbox dataset: see{" "}
+                <Link to="/sandbox">/sandbox</Link> for the labeled{" "}
+                <code>/api/sandbox/v1/*</code> alias over the same public records.
               </li>
               <li>
                 Custom software or evaluation work is arranged by email ({person.email}), not through
@@ -109,6 +115,9 @@ export default function PricingPage() {
           </a>
           <Link to="/developers" className="btn-action">
             Developers
+          </Link>
+          <Link to="/sandbox" className="btn-action">
+            Sandbox
           </Link>
           <a href="/openapi.json" className="btn-action">
             OpenAPI

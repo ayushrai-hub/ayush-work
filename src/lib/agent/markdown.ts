@@ -110,6 +110,7 @@ import {
   WHEN_NOT_TO_USE,
   WHEN_TO_USE,
 } from "./developerDocs";
+import { renderSandboxBody } from "./sandboxDocs";
 
 /** One Markdown twin. `path` is the site path without `.md` (`/` for the homepage). */
 export interface AgentPage {
@@ -918,6 +919,15 @@ function buildPages(): AgentPage[] {
 
   pages.push(
     doc(
+      "/sandbox",
+      "Sandbox / test environment",
+      "Labeled /api/sandbox/v1/* alias over the same public read-only records. Responses carry X-Api-Environment: sandbox.",
+      renderSandboxBody(),
+    ),
+  );
+
+  pages.push(
+    doc(
       "/privacy",
       "Privacy",
       "What this site collects, who processes it, and how to ask about it.",
@@ -1302,6 +1312,7 @@ export function renderLlmsTxt(): string {
     `- [${person.name} MCP manifest](${abs("/mcp.json")}): client config for the portfolio server and the docs server.`,
     `- [Authentication](${abs("/auth.md")}): public API and MCP need no tokens; OAuth metadata is not published.`,
     `- [Pricing](${abs("/pricing.md")}): free public read-only API and MCP; no paid tiers or checkout.`,
+    `- [Sandbox](${abs("/sandbox.md")}): \`/api/sandbox/v1/*\` alias with \`X-Api-Environment: sandbox\`.`,
     `- [Agent mode](${abs("/?mode=agent")}): JSON capability view for agents.`,
     `- [Ask](${abs("/ask")}): NLWeb-shaped lexical search (POST or GET ?query=).`,
     `- [${person.name} API catalog](${abs("/.well-known/api-catalog")}): RFC 9727 linkset.`,

@@ -33,6 +33,5 @@
     "directory": "packages/sdk"
   },
   "author": "Ayush Rai <ayushrai0211@gmail.com> (https://www.ayushrai.site)",
-  "license": "UNLICENSED",
-  "private": true
+  "license": "MIT"
 }

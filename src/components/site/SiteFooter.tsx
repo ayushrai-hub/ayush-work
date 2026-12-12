@@ -89,6 +89,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
         external: true,
       },
       { label: "Pricing", to: "/pricing" },
+      { label: "Sandbox", to: "/sandbox" },
       { label: "Privacy", to: "/privacy" },
     ],
   },

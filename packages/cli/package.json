@@ -27,6 +27,5 @@
     "directory": "packages/cli"
   },
   "author": "Ayush Rai",
-  "license": "UNLICENSED",
-  "private": true
+  "license": "MIT"
 }

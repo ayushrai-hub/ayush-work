@@ -2,7 +2,7 @@
  * Machine-readable pricing notes for this site's public API and MCP surfaces.
  *
  * There is no paid product, checkout, or metered commercial API. Agents looking for `/pricing.md`
- * need an honest statement of that fact rather than invented tiers or Offer schema.
+ * need an honest statement of that fact. HTML `/pricing` publishes a schema.org Offer at price 0.
  *
  * Connects to:
  * - `surfaces.ts` emits `/pricing.md` via `agentFiles()`.
@@ -47,14 +47,15 @@ Rate limits: ${API_RATE_LIMIT_NOTE}
 ## What this site does not sell
 
 - No paid API tiers, subscriptions, or usage-based billing.
-- No checkout, carts, invoices, or commerce Offer markup for this API.
-- No separate sandbox with different data: production content is already public and read-only.
+- No checkout, carts, or invoices. HTML \`/pricing\` publishes a schema.org Offer with price \`0\` and currency \`USD\` so agents can read the free price.
+- No separate sandbox dataset: the labeled alias is documented at ${base}/sandbox/ (\`/api/sandbox/v1/*\`).
 - Custom software or evaluation work is arranged by email (${person.email}), not through this API.
 
 ## Related
 
 - Authentication (none required): ${base}/auth.md
 - Developer docs: ${base}/developers/
+- Sandbox: ${base}/sandbox/
 - OpenAPI: ${base}/openapi.json
 `;
 }

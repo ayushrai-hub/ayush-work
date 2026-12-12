@@ -110,11 +110,16 @@ function acceptQuality(accept: string, mediaType: string): number {
 const AGENT_BOT_UA =
   /(?:GPTBot|ClaudeBot|ChatGPT-User|Claude-User|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot)/i;
 
-/** True when `Accept` prefers `text/markdown` over `text/html`, or for known agent crawlers. */
+/**
+ * True when Accept prefers text/markdown, or a known agent bot sends any-type Accept / no Accept.
+ * Explicit text/html stays HTML even for agent bots (Ora bot-UA markdown check).
+ */
 function wantsMarkdown(accept: string | null, userAgent: string | null): boolean {
   if (accept) {
     const markdown = acceptQuality(accept, "text/markdown");
-    if (markdown > 0 && markdown > acceptQuality(accept, "text/html")) return true;
+    const html = acceptQuality(accept, "text/html");
+    if (markdown > 0 && markdown > html) return true;
+    if (html > 0) return false;
   }
   return Boolean(userAgent && AGENT_BOT_UA.test(userAgent));
 }
