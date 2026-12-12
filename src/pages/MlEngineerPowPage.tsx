@@ -8,11 +8,13 @@
  * Connects to:
  * - Routed in src/App.tsx as `pow/ml-engineer`. Prerendered in src/lib/publicRoutes.ts.
  * - Markdown twin via `renderMlEngineerBody` in src/lib/agent/markdown.ts.
+ * - ReadingSurface / copy-block for hero notes on the dotted canvas.
  * - src/components/pow/ml/Lab.tsx, src/components/pow/PmChrome.tsx (`PowLinks`), PageSEO.
  */
 import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import MlLab from "../components/pow/ml/Lab";
 import { PowLinks } from "../components/pow/PmChrome";
 import {
@@ -66,16 +68,18 @@ export default function MlEngineerPowPage() {
             updated={pageUpdatedAt("ml-engineer")}
           />
         </div>
-        <p className="max-w-measure text-sm text-ink-muted">
+        <p className="copy-block copy-block--flush text-sm">
           Frontend simulation. The lab uses a synthetic retail-demand table and disclosed functions. It does not train, serve, or monitor a real model.
         </p>
-        <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-          {ML_PRINCIPLES.map((principle) => (
-            <li key={principle} className="border-t border-rule py-2 text-sm text-ink">
-              {principle}
-            </li>
-          ))}
-        </ul>
+        <ReadingSurface variant="blue" flush className="mt-6">
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {ML_PRINCIPLES.map((principle) => (
+              <li key={principle} className="border-t border-rule py-2 text-sm text-ink">
+                {principle}
+              </li>
+            ))}
+          </ul>
+        </ReadingSurface>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#ml-systems-lab" className="btn-primary">
             Explore the ML lifecycle

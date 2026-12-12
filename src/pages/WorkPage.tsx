@@ -2,13 +2,14 @@
  * `/work`: index of all case studies with a type filter.
  *
  * Keeps the selected `WorkType` (or "all") in component state; it is not reflected in the URL.
- * Rows are rendered by WorkRow in content order.
+ * Items render as tinted `ProjectDescriptionCard` surfaces (same language as Products /
+ * Explore Projects) so summaries stay readable on the dotted canvas.
  *
  * Connects to:
  * - Routed in src/App.tsx as `work`; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
- *   Rows link to WorkDetailPage at `/work/:slug`.
+ *   Cards link to WorkDetailPage at `/work/:slug`.
  * - Content from src/content (`work`, `pageUpdatedAt("work")`, type `WorkType`); components
- *   PageSEO, PageHeader, WorkRow.
+ *   PageSEO, PageHeader, ProjectDescriptionCard, MediaGallery.
  * - Markdown twin `/work.md` built in `buildPages()` in src/lib/agent/markdown.ts.
  */
 import { useMemo, useState } from "react";
@@ -16,7 +17,9 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import MediaGallery from "../components/editorial/MediaGallery";
-import WorkRow from "../components/editorial/WorkRow";
+import ProjectDescriptionCard, {
+  archiveCardFromWork,
+} from "../components/editorial/ProjectDescriptionCard";
 import { getRecordVisuals, work, pageUpdatedAt, type WorkType } from "../content";
 
 /** Type filter buttons, one per `WorkType` plus "all". */
@@ -92,9 +95,11 @@ export default function WorkPage() {
           ))}
         </div>
 
-        <ul className="border-b border-rule">
+        <ul className="grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {items.map((item) => (
-            <WorkRow key={item.slug} item={item} />
+            <li key={item.slug} className="min-w-0">
+              <ProjectDescriptionCard card={archiveCardFromWork(item)} />
+            </li>
           ))}
         </ul>
         {items.length === 0 && (

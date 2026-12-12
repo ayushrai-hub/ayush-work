@@ -7,12 +7,13 @@
  *
  * Connects to:
  * - Routed in src/App.tsx as `resume`; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
- * - Content from src/content (`person`, `experience`, `education`); components PageSEO, PageHeader, Prose.
+ * - Content from src/content (`person`, `experience`, `education`); components PageSEO, PageHeader, Prose, ReadingSurface.
  * - Markdown twin `/resume.md` built in `buildPages()` in src/lib/agent/markdown.ts.
  */
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import { education, experience, person } from "../content";
 
 /** Resume page component. Lazy-loaded by the `resume` route in src/App.tsx. */
@@ -46,11 +47,13 @@ export default function ResumePage() {
                 <p className="meta-row mt-1">
                   <span>{role.location}</span>
                 </p>
-                <ul className="mt-2 list-disc pl-5 text-sm text-ink-muted space-y-1">
-                  {role.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
+                <ReadingSurface variant="neutral" flush className="mt-2">
+                  <ul className="list-disc pl-5 text-sm text-ink-muted space-y-1">
+                    {role.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </ReadingSurface>
               </li>
             ))}
           </ul>
@@ -60,7 +63,7 @@ export default function ResumePage() {
           <h2 className="font-display text-xl md:text-2xl text-ink font-semibold mb-6">Education</h2>
           <ul className="max-w-measure space-y-4">
             {education.map((ed) => (
-              <li key={ed.slug}>
+              <li key={ed.slug} className="copy-block copy-block--flush">
                 <h3 className="font-medium text-ink">{ed.degree}</h3>
                 <p className="text-sm text-ink-muted">
                   {ed.institution}

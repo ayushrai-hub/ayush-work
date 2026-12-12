@@ -22,8 +22,12 @@ import ContactCta from "../components/site/ContactCta";
 import MissingRecord from "../components/site/MissingRecord";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
-import MetaList from "../components/editorial/MetaList";
+import TechnicalMetadata from "../components/editorial/TechnicalMetadata";
+import ReadingSurface from "../components/editorial/ReadingSurface";
+import EditorialSection from "../components/editorial/EditorialSection";
 import MediaGallery from "../components/editorial/MediaGallery";
+import MediaFrame from "../components/editorial/MediaFrame";
+import StructuredList from "../components/editorial/StructuredList";
 import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 import {
   getProductBySlug,
@@ -80,7 +84,8 @@ export default function ProductDetailPage() {
           dek={product.summary}
         />
 
-        <MetaList
+        <TechnicalMetadata
+          className="mb-4"
           items={[
             { label: "Stage", value: stageLabel },
             {
@@ -89,9 +94,11 @@ export default function ProductDetailPage() {
             },
           ]}
         />
-        <Prose className="mb-8">
-          <p>{product.stageExplanation}</p>
-        </Prose>
+        <ReadingSurface variant="neutral" flush className="mb-8">
+          <Prose>
+            <p>{product.stageExplanation}</p>
+          </Prose>
+        </ReadingSurface>
 
         <p className="mb-10 flex flex-wrap gap-2">
           {product.demoUrl && (
@@ -139,84 +146,91 @@ export default function ProductDetailPage() {
             {visuals.diagram && (
               <div>
                 <h2 className="label mb-3">System flow</h2>
-                <pre className="overflow-x-auto border border-rule bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
-                  {visuals.diagram}
-                </pre>
+                <MediaFrame aspect="auto" className="overflow-hidden">
+                  <pre className="overflow-x-auto bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
+                    {visuals.diagram}
+                  </pre>
+                </MediaFrame>
               </div>
             )}
           </section>
         )}
 
         {product.thesis && (
-          <section className="mb-10">
-            <h2 className="font-display text-xl text-ink font-semibold mb-4">Thesis</h2>
+          <EditorialSection label="Thesis" surface="blue" rail>
             <Prose>
               <p>{product.thesis}</p>
             </Prose>
-          </section>
+          </EditorialSection>
         )}
 
-        <section className="mb-10">
-            <h2 className="font-display text-xl text-ink font-semibold mb-4">Problem</h2>
+        <EditorialSection label="Problem" surface="warm" rail>
           <Prose>
             <p>{product.problem}</p>
           </Prose>
+        </EditorialSection>
+
+        <section className="mb-10">
+          <h2 className="font-display text-xl text-ink font-semibold mb-4">Intended users</h2>
+          <ReadingSurface variant="neutral" flush>
+            <BulletList items={product.audience} />
+          </ReadingSurface>
         </section>
 
         <section className="mb-10">
-            <h2 className="font-display text-xl text-ink font-semibold mb-4">Intended users</h2>
-          <BulletList items={product.audience} />
-        </section>
-
-        <section className="mb-10">
-            <h2 className="font-display text-xl text-ink font-semibold mb-4">Approach</h2>
-          <Prose>
-            <p>{product.approach}</p>
-            {product.why && <p>{product.why}</p>}
-          </Prose>
+          <h2 className="font-display text-xl text-ink font-semibold mb-4">Approach</h2>
+          <ReadingSurface variant="neutral" rail flush>
+            <Prose>
+              <p>{product.approach}</p>
+              {product.why && <p>{product.why}</p>}
+            </Prose>
+          </ReadingSurface>
           {product.workflow && product.workflow.length > 0 && (
-            <ol className="mt-4 max-w-measure list-decimal space-y-2 pl-5 text-ink-muted">
-              {product.workflow.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
+            <div className="mt-4">
+              <StructuredList
+                items={product.workflow}
+                aria-label={`${product.title} workflow`}
+              />
+            </div>
           )}
         </section>
 
         {archEntries.length > 0 && (
           <section className="mb-10">
             <h2 className="font-display text-xl text-ink font-semibold mb-4">Architecture</h2>
-            <dl className="max-w-measure space-y-3">
-              {archEntries.map(([key, value]) => (
-                <div key={key}>
-                  <dt className="text-xs font-medium text-ink-faint capitalize">
-                    {key}
-                  </dt>
-                  <dd className="text-ink-muted">
-                    {Array.isArray(value) ? value.join("; ") : value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <ReadingSurface variant="blue" flush>
+              <dl className="max-w-measure space-y-3">
+                {archEntries.map(([key, value]) => (
+                  <div key={key}>
+                    <dt className="text-xs font-medium text-ink-faint capitalize">
+                      {key}
+                    </dt>
+                    <dd className="text-ink-muted">
+                      {Array.isArray(value) ? value.join("; ") : value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </ReadingSurface>
           </section>
         )}
 
         {product.maturity && (
           <section className="mb-10">
             <h2 className="font-display text-xl text-ink font-semibold mb-4">What exists</h2>
-            <div className="max-w-measure space-y-6">
-              <div>
+            <div className="max-w-measure space-y-4">
+              <ReadingSurface variant="green" flush>
                 <h3 className="font-display text-lg text-ink">Implemented</h3>
                 <BulletList items={product.maturity.implemented} />
-              </div>
-              <div>
+              </ReadingSurface>
+              <ReadingSurface variant="warm" flush>
                 <h3 className="font-display text-lg text-ink">Experimental</h3>
                 <BulletList items={product.maturity.experimental} />
-              </div>
-              <div>
+              </ReadingSurface>
+              <ReadingSurface variant="neutral" flush>
                 <h3 className="font-display text-lg text-ink">Planned</h3>
                 <BulletList items={product.maturity.planned} />
-              </div>
+              </ReadingSurface>
             </div>
           </section>
         )}
@@ -224,32 +238,36 @@ export default function ProductDetailPage() {
         {(product.tradeoffs?.length || product.openQuestions.length > 0) && (
           <section className="mb-10">
             <h2 className="font-display text-xl text-ink font-semibold mb-4">Trade-offs and open questions</h2>
-            {product.tradeoffs && product.tradeoffs.length > 0 && (
-              <BulletList items={product.tradeoffs} />
-            )}
-            {product.openQuestions.length > 0 && (
-              <ul className="mt-4 max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
-                {product.openQuestions.map((question) => (
-                  <li key={question}>{question}</li>
-                ))}
-              </ul>
-            )}
+            <ReadingSurface variant="rose" flush>
+              {product.tradeoffs && product.tradeoffs.length > 0 && (
+                <BulletList items={product.tradeoffs} />
+              )}
+              {product.openQuestions.length > 0 && (
+                <ul className="mt-4 max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
+                  {product.openQuestions.map((question) => (
+                    <li key={question}>{question}</li>
+                  ))}
+                </ul>
+              )}
+            </ReadingSurface>
           </section>
         )}
 
         {product.log.length === 0 && (
           <section className="mb-10">
             <h2 className="font-display text-xl text-ink font-semibold mb-4">Build log</h2>
-            <Prose>
-              <p>
-                No verified build-log entries yet.{" "}
-                <Link to={`/products/${product.slug}/log`} className="btn-action">
-                  The log page
-                </Link>{" "}
-                stays empty until a date is backed by a repository record or a
-                dated document.
-              </p>
-            </Prose>
+            <ReadingSurface variant="neutral" flush>
+              <Prose>
+                <p>
+                  No verified build-log entries yet.{" "}
+                  <Link to={`/products/${product.slug}/log`} className="btn-action">
+                    The log page
+                  </Link>{" "}
+                  stays empty until a date is backed by a repository record or a
+                  dated document.
+                </p>
+              </Prose>
+            </ReadingSurface>
           </section>
         )}
 

@@ -23,6 +23,7 @@ import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
 import { contactSections, pageUpdatedAt, person } from "../content";
 import EmailService from "../lib/emailService";
@@ -98,37 +99,39 @@ export default function ContactPage() {
           updated={pageUpdatedAt("contact")}
         />
 
-        <Prose className="mb-10">
-          <p>
-            Direct email always works:{" "}
-            <a href={`mailto:${person.email}`} className="link-accent">
-              {person.email}
-            </a>
-            . Phone:{" "}
-            <a href={`tel:${person.phone}`} className="link-accent">
-              {person.phoneDisplay}
-            </a>
-            , or message me on{" "}
-            <a
-              href={person.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-accent"
-            >
-              WhatsApp
-            </a>
-            . For a scheduled call, use{" "}
-            <a
-              href={person.primaryProfiles.cal}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-accent"
-            >
-              Calendly
-            </a>
-            . I usually reply within {person.responseTime}.
-          </p>
-        </Prose>
+        <ReadingSurface variant="neutral" rail flush className="mb-10">
+          <Prose>
+            <p>
+              Direct email always works:{" "}
+              <a href={`mailto:${person.email}`} className="link-accent">
+                {person.email}
+              </a>
+              . Phone:{" "}
+              <a href={`tel:${person.phone}`} className="link-accent">
+                {person.phoneDisplay}
+              </a>
+              , or message me on{" "}
+              <a
+                href={person.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-accent"
+              >
+                WhatsApp
+              </a>
+              . For a scheduled call, use{" "}
+              <a
+                href={person.primaryProfiles.cal}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-accent"
+              >
+                Calendly
+              </a>
+              . I usually reply within {person.responseTime}.
+            </p>
+          </Prose>
+        </ReadingSurface>
 
         <fieldset className="mb-8">
           <legend className="label mb-3">Intent</legend>
@@ -217,13 +220,15 @@ export default function ContactPage() {
               Open mail app
             </a>
           </div>
-          <p className="text-sm text-ink-muted">
-            The form sends your message by email and does not store it. See{" "}
-            <Link to="/privacy" className="btn-action">
-              privacy
-            </Link>
-            .
-          </p>
+          <ReadingSurface variant="neutral" flush>
+            <p className="text-sm text-ink-muted">
+              The form sends your message by email and does not store it. See{" "}
+              <Link to="/privacy" className="btn-action">
+                privacy
+              </Link>
+              .
+            </p>
+          </ReadingSurface>
           {statusMsg && (
             <p
               role="status"
@@ -239,11 +244,13 @@ export default function ContactPage() {
         {contactSections.map((section) => (
           <section key={section.heading} className="mt-12">
             <SectionHeading title={section.heading} />
-            <Prose>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </Prose>
+            <ReadingSurface variant="neutral" flush>
+              <Prose>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </Prose>
+            </ReadingSurface>
           </section>
         ))}
       </div>

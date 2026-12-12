@@ -16,6 +16,7 @@ import PageSEO from "../components/site/PageSEO";
 import MissingRecord from "../components/site/MissingRecord";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import { notes } from "../content";
 
 /** Note detail component. Lazy-loaded by the `notes/:slug` route in src/App.tsx. */
@@ -39,9 +40,11 @@ export default function NoteDetailPage() {
           label={`${note.kind} · ${note.publishedAt}`}
           title={note.title}
         />
-        <Prose>
-          <p>{note.body}</p>
-        </Prose>
+        <ReadingSurface variant="neutral" rail flush>
+          <Prose>
+            <p>{note.body}</p>
+          </Prose>
+        </ReadingSurface>
         <p className="mt-12">
           <Link to="/notes" className="btn-action">
             ← All notes

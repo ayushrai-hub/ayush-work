@@ -13,6 +13,7 @@
  */
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
 import PageSEO from "../components/site/PageSEO";
 import { pageUpdatedAt, privacySections } from "../content";
@@ -36,11 +37,13 @@ export default function PrivacyPage() {
         {privacySections.map((section) => (
           <section key={section.heading} className="mt-10">
             <SectionHeading title={section.heading} />
-            <Prose>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </Prose>
+            <ReadingSurface variant="neutral" flush>
+              <Prose>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </Prose>
+            </ReadingSurface>
           </section>
         ))}
       </article>

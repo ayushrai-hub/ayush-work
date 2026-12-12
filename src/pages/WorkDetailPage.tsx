@@ -2,8 +2,10 @@
  * `/work/:slug`: case study with type, status, years, stack, links, the narrative sections
  * (context, problem, role, thinking, execution, outcome), lessons, and a confirmation list.
  *
- * Looks up the item with `getWorkBySlug`. An unknown slug renders MissingRecord ("Work not
- * found", noindex). Products whose `relatedWorkSlug` matches this item get a
+ * Narrative sections use Layer-2 reading surfaces (warm problem, green outcome, numbered
+ * thinking/execution when ordinal or sentence structure allows) so prose is not raw on the
+ * dotted canvas. Looks up the item with `getWorkBySlug`. An unknown slug renders MissingRecord
+ * ("Work not found", noindex). Products whose `relatedWorkSlug` matches this item get a
  * "Product page" link, rendered inside the `item.links` block, so it only appears when the
  * work item has a `links` object. The per-item `needsConfirmation` caveats are shown here and in
  * the Markdown twin under "Needs confirmation".
@@ -12,7 +14,9 @@
  * - Routed in src/App.tsx as `work/:slug`; every `work[].slug` is prerendered and in the sitemap
  *   via src/lib/publicRoutes.ts. WorkPage, HomePage (via WorkRow), ProductDetailPage, and
  *   TimelinePage link here.
- * - Content from src/content (`getWorkBySlug`, `products`); components PageSEO, PageHeader, Prose, MetaList.
+ * - Content from src/content (`getWorkBySlug`, `products`); components PageSEO, PageHeader, Prose,
+ *   TechnicalMetadata, EditorialSection, ReadingSurface, StructuredList, HighlightedInsight,
+ *   MediaGallery, MediaFrame.
  * - Markdown twin `/work/<slug>.md` built by `workPage()` in src/lib/agent/markdown.ts.
  */
 import { Link, useParams } from "react-router-dom";
@@ -21,8 +25,16 @@ import ContactCta from "../components/site/ContactCta";
 import MissingRecord from "../components/site/MissingRecord";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
-import MetaList from "../components/editorial/MetaList";
+import TechnicalMetadata from "../components/editorial/TechnicalMetadata";
+import EditorialSection from "../components/editorial/EditorialSection";
+import ReadingSurface from "../components/editorial/ReadingSurface";
+import HighlightedInsight from "../components/editorial/HighlightedInsight";
+import StructuredList, {
+  splitExecutionSteps,
+  splitOrdinalPoints,
+} from "../components/editorial/StructuredList";
 import MediaGallery from "../components/editorial/MediaGallery";
+import MediaFrame from "../components/editorial/MediaFrame";
 import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 import { getRecordVisuals, getWorkBySlug, products } from "../content";
 import { yearLabel } from "../lib/format";
@@ -43,15 +55,18 @@ export default function WorkDetailPage() {
     );
   }
 
-  const sections: Array<{ label: string; body: string }> = [
-    { label: "Context", body: item.context },
-    { label: "Problem", body: item.problem },
-    { label: "Role", body: item.role },
-    { label: "Thinking", body: item.thinking },
-    { label: "Execution", body: item.execution },
-    { label: "Outcome", body: item.outcome },
-  ];
   const visuals = getRecordVisuals(item.slug);
+  const thinkingPoints = splitOrdinalPoints(item.thinking);
+  const executionSteps = splitExecutionSteps(item.execution);
+  const metaItems = [
+    { label: "Type", value: item.type.replace("-", " ") },
+    { label: "Status", value: item.status },
+    {
+      label: "Years",
+      value: yearLabel(item.yearStart, item.yearEnd),
+    },
+    { label: "Stack", value: item.technologies.join(", ") },
+  ];
 
   return (
     <>
@@ -63,17 +78,17 @@ export default function WorkDetailPage() {
       <article className="site-shell page-section">
         <PageHeader label="Case study" title={item.title} dek={item.summary} />
 
-        <MetaList
-          items={[
-            { label: "Type", value: item.type.replace("-", " ") },
-            { label: "Status", value: item.status },
-            {
-              label: "Years",
-              value: yearLabel(item.yearStart, item.yearEnd),
-            },
-            { label: "Stack", value: item.technologies.join(", ") },
-          ]}
-        />
+        <section className="mb-8" aria-labelledby="case-context-label">
+          <h2 id="case-context-label" className="label mb-3">
+            Context
+          </h2>
+          <TechnicalMetadata items={metaItems} className="mb-4" />
+          <ReadingSurface variant="neutral" flush>
+            <Prose>
+              <p>{item.context}</p>
+            </Prose>
+          </ReadingSurface>
+        </section>
 
         <p className="mb-8 flex flex-wrap gap-2">
           {item.links?.demo && (
@@ -122,31 +137,80 @@ export default function WorkDetailPage() {
             {visuals.diagram && (
               <div>
                 <h2 className="label mb-3">Architecture &amp; pipeline flow</h2>
-                <pre className="overflow-x-auto border border-rule bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
-                  {visuals.diagram}
-                </pre>
+                <MediaFrame aspect="auto" className="overflow-hidden">
+                  <pre className="overflow-x-auto bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
+                    {visuals.diagram}
+                  </pre>
+                </MediaFrame>
               </div>
             )}
           </section>
         )}
 
-        {sections.map((s) => (
-          <section key={s.label} className="mb-10">
-            <h2 className="label mb-3">{s.label}</h2>
-            <Prose>
-              <p>{s.body}</p>
-            </Prose>
-          </section>
-        ))}
+        <EditorialSection id="problem" label="Problem" surface="warm" rail>
+          <Prose>
+            <p>{item.problem}</p>
+          </Prose>
+        </EditorialSection>
+
+        <EditorialSection id="role" label="Role" surface="neutral" rail>
+          <Prose>
+            <p>{item.role}</p>
+          </Prose>
+        </EditorialSection>
+
+        <section id="thinking" className="mb-10" aria-labelledby="thinking-label">
+          <h2 id="thinking-label" className="label mb-3">
+            Thinking
+          </h2>
+          {thinkingPoints ? (
+            <StructuredList
+              items={thinkingPoints}
+              aria-label={`${item.title} architectural principles`}
+            />
+          ) : (
+            <ReadingSurface variant="blue" rail flush>
+              <Prose>
+                <p>{item.thinking}</p>
+              </Prose>
+            </ReadingSurface>
+          )}
+        </section>
+
+        <section id="execution" className="mb-10" aria-labelledby="execution-label">
+          <h2 id="execution-label" className="label mb-3">
+            Execution
+          </h2>
+          {executionSteps ? (
+            <StructuredList
+              items={executionSteps}
+              aria-label={`${item.title} implementation stages`}
+            />
+          ) : (
+            <ReadingSurface variant="blue" flush>
+              <Prose>
+                <p>{item.execution}</p>
+              </Prose>
+            </ReadingSurface>
+          )}
+        </section>
+
+        <EditorialSection id="outcome" label="Outcome" surface="green" rail>
+          <Prose>
+            <p>{item.outcome}</p>
+          </Prose>
+        </EditorialSection>
 
         {item.lessons.length > 0 && (
-          <section className="mb-10">
-            <h2 className="label mb-3">Lessons</h2>
-            <ul className="max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
+          <section id="lessons" className="mb-10" aria-labelledby="lessons-label">
+            <h2 id="lessons-label" className="label mb-3">
+              Lessons
+            </h2>
+            <div className="flex max-w-measure flex-col gap-3">
               {item.lessons.map((lesson) => (
-                <li key={lesson}>{lesson}</li>
+                <HighlightedInsight key={lesson}>{lesson}</HighlightedInsight>
               ))}
-            </ul>
+            </div>
           </section>
         )}
 

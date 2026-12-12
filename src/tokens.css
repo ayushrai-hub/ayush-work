@@ -41,6 +41,18 @@
   --dot-size: 1.35px;
   --dot-space: 22px;
   --dot-color: rgba(26, 26, 26, 0.34);
+
+  /* Reading surfaces — muted tint fills for editorial/technical prose (Layer 2). */
+  --surface-green: #e6f1eb;
+  --surface-blue: #e9eef9;
+  --surface-rose: #f7e8e9;
+  --surface-neutral: #f0efeb;
+  --surface-warm: #f3eee5;
+  --border-green: #c3d5c9;
+  --border-blue: #c7d2e8;
+  --border-rose: #e3c9cc;
+  --border-neutral: #d6d3cc;
+  --border-warm: #ddd4c4;
 }
 
 /* Dark theme tokens (brand: charcoal canvas, pale warm ink, seafoam accent) */
@@ -58,4 +70,15 @@
   --focus: #93c5fd;
 
   --dot-color: rgba(240, 238, 232, 0.22);
+
+  --surface-green: color-mix(in srgb, #0d9488 18%, var(--bg-elevated));
+  --surface-blue: color-mix(in srgb, #2563eb 16%, var(--bg-elevated));
+  --surface-rose: color-mix(in srgb, #e11d48 14%, var(--bg-elevated));
+  --surface-neutral: color-mix(in srgb, #64748b 14%, var(--bg-elevated));
+  --surface-warm: color-mix(in srgb, #c2410c 12%, var(--bg-elevated));
+  --border-green: color-mix(in srgb, #0d9488 36%, var(--rule));
+  --border-blue: color-mix(in srgb, #2563eb 36%, var(--rule));
+  --border-rose: color-mix(in srgb, #e11d48 34%, var(--rule));
+  --border-neutral: color-mix(in srgb, #64748b 36%, var(--rule));
+  --border-warm: color-mix(in srgb, #c2410c 34%, var(--rule));
 }

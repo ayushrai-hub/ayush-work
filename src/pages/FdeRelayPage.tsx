@@ -10,10 +10,12 @@
  * - Routed in src/App.tsx as `pow/fde/relay`; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
  * - Linked from `/pow/fde` (`FdePowPage.tsx`).
  * - Components in src/components/fde/. Content from src/content/fde.ts and person.ts.
+ * - ReadingSurface / copy-block for hero and section prose on the dotted canvas.
  * - Markdown twin `/pow/fde/relay.md` from `renderFdeRelayBody` in src/lib/agent/markdown.ts.
  */
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import PageSEO from "../components/site/PageSEO";
 import ArchitectureMap from "../components/fde/ArchitectureMap";
 import DecisionList from "../components/fde/DecisionList";
@@ -65,7 +67,7 @@ function Section({
         <span className="mr-3 font-mono text-sm text-ink-faint">{number}</span>
         {title}
       </h2>
-      {intro && <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">{intro}</p>}
+      {intro && <p className="copy-block copy-block--flush mt-4">{intro}</p>}
       <div className={intro ? "mt-8" : "mt-6"}>{children}</div>
     </section>
   );
@@ -106,8 +108,8 @@ export default function FdeRelayPage() {
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
             {fdePow.headline}
           </h1>
-          <p className="mt-5 max-w-measure text-lg leading-relaxed text-ink-muted">{fdePow.dek}</p>
-          <p className="mt-6 max-w-measure border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">
+          <p className="copy-block copy-block--flush mt-5 text-lg">{fdePow.dek}</p>
+          <p className="copy-block copy-block--green mt-6 text-sm text-ink">
             {fdePow.status}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -160,7 +162,7 @@ export default function FdeRelayPage() {
           title={`${fdePow.relayName}, ${fdePow.relayLabel}`}
           intro="Personal proof-of-work project. The company in this section is a proposed demonstration, not a customer."
         >
-          <p className="max-w-measure text-ink leading-relaxed">
+          <p className="copy-block copy-block--flush text-ink">
             A B2B SaaS company has customer information distributed across its CRM, support system,
             product analytics, and internal communication tools. Its teams lack a unified way to
             identify deteriorating accounts, understand why they are at risk, and coordinate the next
@@ -254,11 +256,11 @@ export default function FdeRelayPage() {
                   Phase {phase.phase}
                   <span className="mt-1 block text-ink-faint">{fdePhaseStatusLabels[phase.status]}</span>
                 </p>
-                <div>
+                <ReadingSurface variant="neutral" flush>
                   <h3 className="font-display text-lg text-ink">{phase.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">{phase.summary}</p>
                   <p className="mt-2 text-sm text-ink">{phase.note}</p>
-                </div>
+                </ReadingSurface>
               </li>
             ))}
           </ol>
@@ -274,8 +276,10 @@ export default function FdeRelayPage() {
             {related.map((item) => (
               <li key={item.slug} id={`related-${item.slug}`} className="scroll-mt-28 py-6">
                 <h3 className="font-display text-xl text-ink">{item.title}</h3>
-                <p className="mt-2 max-w-measure text-sm leading-relaxed text-ink">{item.problem}</p>
-                <p className="mt-3 max-w-measure text-sm leading-relaxed text-ink-muted">{item.demonstrates}</p>
+                <ReadingSurface variant="neutral" flush className="mt-2">
+                  <p className="max-w-measure text-sm leading-relaxed text-ink">{item.problem}</p>
+                  <p className="mt-3 max-w-measure text-sm leading-relaxed text-ink-muted">{item.demonstrates}</p>
+                </ReadingSurface>
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                   {item.links.map((link) => (
                     <li key={link.href}>
@@ -295,9 +299,11 @@ export default function FdeRelayPage() {
         </Section>
 
         <section id="close" className="mt-20 scroll-mt-28 border-t border-rule pt-12">
-          <h2 className="max-w-[40rem] font-display text-2xl leading-snug text-ink md:text-3xl">
-            {fdePow.closing}
-          </h2>
+          <ReadingSurface variant="green" rail flush>
+            <h2 className="max-w-[40rem] font-display text-2xl leading-snug text-ink md:text-3xl">
+              {fdePow.closing}
+            </h2>
+          </ReadingSurface>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             <li>
               <Link to={FDE_PATH} className="btn-action text-sm">

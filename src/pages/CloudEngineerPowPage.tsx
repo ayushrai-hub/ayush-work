@@ -8,10 +8,12 @@
  * Connects to:
  * - Routed in src/App.tsx as `pow/cloud-engineer`. Prerendered in src/lib/publicRoutes.ts.
  * - src/components/pow/cloud/CloudLab.tsx and src/components/pow/PowNav.tsx.
+ * - ReadingSurface / copy-block for hero and section intros on the dotted canvas.
  * - Markdown twin from `renderCloudEngineerBody` in src/lib/agent/markdown.ts.
  */
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import {
   ArchitectureExplorer,
   ContainerExplorer,
@@ -76,7 +78,7 @@ function Section({
         <span className="mr-3 font-mono text-sm font-normal text-ink-faint">{number}</span>
         {title}
       </h2>
-      {intro ? <p className="mt-3 max-w-measure leading-relaxed text-ink-muted">{intro}</p> : null}
+      {intro ? <p className="copy-block copy-block--flush mt-3">{intro}</p> : null}
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -111,18 +113,20 @@ export default function CloudEngineerPowPage() {
             I build, deploy, and operate the infrastructure behind software.
           </h1>
           <p className="mt-3 text-sm text-ink-muted">Ayush Rai · Cloud engineering</p>
-          <p className="mt-5 max-w-measure text-lg leading-relaxed text-ink-muted">
+          <p className="copy-block copy-block--flush mt-5 text-lg">
             I approach cloud engineering as a systems problem: deployment, networking, security,
             reliability, observability, and cost must work together to make applications dependable.
           </p>
-          <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-            {cloudPrinciples.map((principle) => (
-              <li key={principle} className="border border-rule px-3 py-2 text-sm text-ink">
-                {principle}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-measure text-sm leading-relaxed text-ink-muted">
+          <ReadingSurface variant="blue" flush className="mt-6">
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {cloudPrinciples.map((principle) => (
+                <li key={principle} className="border border-rule bg-paper px-3 py-2 text-sm text-ink">
+                  {principle}
+                </li>
+              ))}
+            </ul>
+          </ReadingSurface>
+          <p className="copy-block copy-block--flush mt-6 text-sm">
             The lab below is a local model of a fictional app, Fieldnote. It is not a claim that I
             have operated every service it shows, and it does not create cloud resources.
           </p>
@@ -260,16 +264,18 @@ export default function CloudEngineerPowPage() {
                   {study.href ? <ExternalLink href={study.href}>Site</ExternalLink> : null}
                   {study.repo ? <ExternalLink href={study.repo}>Repository</ExternalLink> : null}
                 </p>
-                <ul className="mt-4 space-y-3">
-                  {study.lines.map((line) => (
-                    <li key={line.text} className="text-sm leading-relaxed text-ink-muted">
-                      <span className="mr-2 inline-block border border-rule px-2 py-0.5 text-xs text-ink">
-                        {EVIDENCE_LABEL[line.kind]}
-                      </span>
-                      {line.text}
-                    </li>
-                  ))}
-                </ul>
+                <ReadingSurface variant="neutral" flush className="mt-4">
+                  <ul className="space-y-3">
+                    {study.lines.map((line) => (
+                      <li key={line.text} className="text-sm leading-relaxed text-ink-muted">
+                        <span className="mr-2 inline-block border border-rule px-2 py-0.5 text-xs text-ink">
+                          {EVIDENCE_LABEL[line.kind]}
+                        </span>
+                        {line.text}
+                      </li>
+                    ))}
+                  </ul>
+                </ReadingSurface>
               </article>
             ))}
           </div>
@@ -307,11 +313,13 @@ export default function CloudEngineerPowPage() {
                   {phase.title}
                   <span className="ml-2 text-xs text-ink-faint">{phase.status}</span>
                 </h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-muted">
-                  {phase.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <ReadingSurface variant="neutral" flush className="mt-2">
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-ink-muted">
+                    {phase.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </ReadingSurface>
               </li>
             ))}
           </ol>

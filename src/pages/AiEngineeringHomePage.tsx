@@ -16,6 +16,7 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PortraitFrame from "../components/editorial/PortraitFrame";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
 import AiSystemArchitecture from "../components/ai-engineering/AiSystemArchitecture";
 import UniversalProjectShowcase from "../components/domain/UniversalProjectShowcase";
@@ -112,14 +113,16 @@ export default function AiEngineeringHomePage() {
               title="Who I am as an AI engineer"
               link={{ to: "/ai-engineering/about", label: "Full about" }}
             />
-            <Prose>
-              <p>
-                Background in software engineering and AI evaluation. SDE / AI Engineer at FoCDoT;
-                contract evaluation contributor through Outlier. I build LLM-shaped products and
-                labs where scores, tax, merges, and writes stay in deterministic code with human
-                gates — not in unconstrained model output.
-              </p>
-            </Prose>
+            <ReadingSurface variant="neutral" rail flush>
+              <Prose>
+                <p>
+                  Background in software engineering and AI evaluation. SDE / AI Engineer at FoCDoT;
+                  contract evaluation contributor through Outlier. I build LLM-shaped products and
+                  labs where scores, tax, merges, and writes stay in deterministic code with human
+                  gates — not in unconstrained model output.
+                </p>
+              </Prose>
+            </ReadingSurface>
           </section>
 
           <AiSystemArchitecture />
@@ -236,10 +239,12 @@ export default function AiEngineeringHomePage() {
               title="Technical skills preview"
               link={{ to: "/ai-engineering/skills", label: "Full skills directory" }}
             />
-            <p className="max-w-measure text-sm text-ink-muted">
-              Same card language as the GTM Skills &amp; Tools directory. Logos are vendor marks;
-              status labels stay honest.
-            </p>
+            <ReadingSurface variant="neutral" flush>
+              <p className="max-w-measure text-sm text-ink-muted">
+                Same card language as the GTM Skills &amp; Tools directory. Logos are vendor marks;
+                status labels stay honest.
+              </p>
+            </ReadingSurface>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {aiEngToolGroups
                 .flatMap((group) =>

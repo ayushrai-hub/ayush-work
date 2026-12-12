@@ -8,10 +8,12 @@
  * Connects to:
  * - Routed in src/App.tsx as `pow/devops-engineer`. Prerendered in src/lib/publicRoutes.ts.
  * - Markdown twin via `renderDevopsBody` in src/lib/agent/markdown.ts.
+ * - ReadingSurface / copy-block for hero and evidence prose on the dotted canvas.
  * - Sibling links from powPages, the header, the footer, and the product-management nav.
  */
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import ArtifactExplorer from "../components/devops/ArtifactExplorer";
 import ContainerLab from "../components/devops/ContainerLab";
 import ControlRoom from "../components/devops/ControlRoom";
@@ -61,7 +63,7 @@ function Section({
         <span className="mr-3 font-mono text-sm text-ink-faint">{number}</span>
         {title}
       </h2>
-      {intro ? <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">{intro}</p> : null}
+      {intro ? <p className="copy-block copy-block--flush mt-4">{intro}</p> : null}
       <div className={intro ? "mt-8" : "mt-6"}>{children}</div>
     </section>
   );
@@ -95,8 +97,10 @@ export default function DevopsPowPage() {
             {devopsPow.headline}
           </h1>
           <p className="mt-2 text-sm text-ink-muted">DevOps engineer · {devopsPow.name}</p>
-          <p className="mt-5 text-lg leading-relaxed text-ink-muted">{devopsPow.dek}</p>
-          <p className="mt-6 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">{devopsPow.status}</p>
+          <ReadingSurface variant="neutral" rail flush className="mt-5">
+            <p className="text-lg leading-relaxed text-ink-muted">{devopsPow.dek}</p>
+            <p className="mt-4 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">{devopsPow.status}</p>
+          </ReadingSurface>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to={devopsPow.primaryCta.href} className="btn-primary">
               {devopsPow.primaryCta.label}
@@ -220,11 +224,13 @@ export default function DevopsPowPage() {
               <li key={finding.id} className="py-6">
                 <h3 className="font-display text-xl text-ink">{finding.name}</h3>
                 <p className="mt-2 text-xs font-medium text-ink-muted">{finding.verdict}</p>
-                <ul className="mt-3 max-w-measure list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink">
-                  {finding.found.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
+                <ReadingSurface variant="neutral" flush className="mt-3">
+                  <ul className="max-w-measure list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink">
+                    {finding.found.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </ReadingSurface>
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                   <li>
                     <ExternalLink href={finding.href}>Repository</ExternalLink>
@@ -241,11 +247,13 @@ export default function DevopsPowPage() {
         </Section>
 
         <Section id="limits" number="10" title="What this page does not claim">
-          <ul className="max-w-measure list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-muted">
-            {devopsLimits.map((limit) => (
-              <li key={limit}>{limit}</li>
-            ))}
-          </ul>
+          <ReadingSurface variant="warm" flush>
+            <ul className="max-w-measure list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-muted">
+              {devopsLimits.map((limit) => (
+                <li key={limit}>{limit}</li>
+              ))}
+            </ul>
+          </ReadingSurface>
         </Section>
       </article>
     </>

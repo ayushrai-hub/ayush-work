@@ -8,7 +8,8 @@
  * Connects to:
  * - Routed in src/App.tsx as `about`; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
  * - Content from src/content (`person`, `experience`, `education`, `leadership`, `capabilities`,
- *   `pageUpdatedAt("about")`); components PageSEO, PageHeader, Prose, SectionHeading.
+ *   `pageUpdatedAt("about")`); components PageSEO, PageHeader, Prose, ReadingSurface, MediaFrame,
+ *   SectionHeading.
  * - Markdown twin `/about.md` built in `buildPages()` in src/lib/agent/markdown.ts.
  */
 import { Link } from "react-router-dom";
@@ -16,9 +17,12 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
+import StageBrowseCard, { toneByIndex } from "../components/editorial/StageBrowseCard";
 import SectionHeading from "../components/editorial/SectionHeading";
 import MediaGallery from "../components/editorial/MediaGallery";
 import VideoEmbed from "../components/editorial/VideoEmbed";
+import MediaFrame from "../components/editorial/MediaFrame";
 import {
   capabilities,
   education,
@@ -50,26 +54,30 @@ export default function AboutPage() {
         <div className="mt-10 grid items-start gap-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-14">
           {person.portrait && (
             <figure className="md:sticky md:top-24">
-              <img
-                src={person.portrait}
-                alt={`${person.name}`}
-                width={560}
-                height={700}
-                className="aspect-[4/5] w-full max-w-xs object-cover object-top md:max-w-none"
-                loading="eager"
-                decoding="async"
-              />
+              <MediaFrame aspect="auto" className="overflow-hidden">
+                <img
+                  src={person.portrait}
+                  alt={`${person.name}`}
+                  width={560}
+                  height={700}
+                  className="aspect-[4/5] w-full max-w-xs object-cover object-top md:max-w-none"
+                  loading="eager"
+                  decoding="async"
+                />
+              </MediaFrame>
               <figcaption className="mt-3 font-mono text-xs text-ink-faint">
                 {person.name} · {person.location}
               </figcaption>
             </figure>
           )}
-          <Prose>
-            <p>{person.positioning}</p>
-            <p className="mt-4">
-              I work remotely. The day work is evaluation and the software around it. The other half is products and client sites.
-            </p>
-          </Prose>
+          <ReadingSurface variant="neutral" rail flush>
+            <Prose>
+              <p>{person.positioning}</p>
+              <p className="mt-4">
+                I work remotely. The day work is evaluation and the software around it. The other half is products and client sites.
+              </p>
+            </Prose>
+          </ReadingSurface>
         </div>
 
         <section className="mt-16">
@@ -88,29 +96,35 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="What I've done" />
-          <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
-            {practice.did.map((item) => (
-              <li key={item} className="leading-relaxed">{item}</li>
-            ))}
-          </ul>
+          <ReadingSurface variant="warm" flush>
+            <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
+              {practice.did.map((item) => (
+                <li key={item} className="leading-relaxed">{item}</li>
+              ))}
+            </ul>
+          </ReadingSurface>
         </section>
 
         <section className="mt-16">
           <SectionHeading title="What I'm doing" />
-          <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
-            {practice.doing.map((item) => (
-              <li key={item} className="leading-relaxed">{item}</li>
-            ))}
-          </ul>
+          <ReadingSurface variant="green" flush>
+            <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
+              {practice.doing.map((item) => (
+                <li key={item} className="leading-relaxed">{item}</li>
+              ))}
+            </ul>
+          </ReadingSurface>
         </section>
 
         <section className="mt-16">
           <SectionHeading title="Where this goes" />
-          <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
-            {practice.aspirations.map((item) => (
-              <li key={item} className="leading-relaxed">{item}</li>
-            ))}
-          </ul>
+          <ReadingSurface variant="blue" flush>
+            <ul className="max-w-measure space-y-5 text-base leading-relaxed text-ink">
+              {practice.aspirations.map((item) => (
+                <li key={item} className="leading-relaxed">{item}</li>
+              ))}
+            </ul>
+          </ReadingSurface>
         </section>
 
         <section id="how-i-work" className="mt-16 scroll-mt-24 border-t border-rule pt-12">
@@ -118,14 +132,19 @@ export default function AboutPage() {
             title="How I learn, collaborate & ship"
             link={{ to: "/how-i-work", label: "Open full operating manual" }}
           />
-          <Prose>
-            <p>{howIWork.universalBuilderSummary}</p>
-          </Prose>
-          <ul className="mt-6 grid gap-5 md:grid-cols-2">
-            {howIWork.teamAndPersonality.map((trait) => (
-              <li key={trait.slug} className="border border-rule bg-paper-elevated p-5">
-                <h3 className="font-display text-lg text-ink">{trait.title}</h3>
-                <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">{trait.headline}</p>
+          <ReadingSurface variant="blue" rail flush>
+            <Prose>
+              <p>{howIWork.universalBuilderSummary}</p>
+            </Prose>
+          </ReadingSurface>
+          <ul className="mt-6 grid list-none grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+            {howIWork.teamAndPersonality.map((trait, index) => (
+              <li key={trait.slug} className="min-w-0">
+                <StageBrowseCard
+                  title={trait.title}
+                  summary={trait.headline}
+                  tone={toneByIndex(index)}
+                />
               </li>
             ))}
           </ul>
@@ -161,18 +180,15 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="Companies" />
-          <ul className="space-y-8 max-w-measure">
-            {experience.map((role) => (
-              <li id={role.slug} key={role.slug} className="scroll-mt-24 border-t border-rule pt-6">
-                <h3 className="font-display text-xl text-ink">{role.title}</h3>
-                <p className="meta-row mt-1">
-                  <span>{role.organization}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{role.location}</span>
-                </p>
-                <p className="mt-3 text-ink-muted leading-relaxed">
-                  {role.narrative}
-                </p>
+          <ul className="mt-2 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+            {experience.map((role, index) => (
+              <li id={role.slug} key={role.slug} className="min-w-0 scroll-mt-24">
+                <StageBrowseCard
+                  title={role.title}
+                  summary={role.narrative}
+                  meta={[role.organization, role.location]}
+                  tone={toneByIndex(index)}
+                />
               </li>
             ))}
           </ul>
@@ -180,24 +196,25 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="Education" />
-          <ul className="space-y-6 max-w-measure">
-            {education.map((ed) => (
-              <li key={ed.slug}>
-                <h3 className="font-display text-lg text-ink">{ed.degree}</h3>
-                <p className="text-ink-muted">
-                  {ed.institution}
-                  {ed.location ? ` · ${ed.location}` : ""}
-                </p>
-                {(ed.start || ed.end || ed.grade) && <p className="meta-row mt-1">
-                  {(ed.start || ed.end) && <span>{ed.start} – {ed.end}</span>}
-                  {ed.grade && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>{ed.grade}</span>
-                    </>
-                  )}
-                </p>}
-                {ed.note && <p className="mt-2 text-sm text-ink-muted">{ed.note}</p>}
+          <ul className="mt-2 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+            {education.map((ed, index) => (
+              <li key={ed.slug} className="min-w-0">
+                <StageBrowseCard
+                  title={ed.degree}
+                  summary={
+                    [
+                      ed.institution + (ed.location ? ` · ${ed.location}` : ""),
+                      ed.note,
+                    ]
+                      .filter(Boolean)
+                      .join(". ")
+                  }
+                  meta={[
+                    ...(ed.start || ed.end ? [`${ed.start ?? ""} – ${ed.end ?? ""}`] : []),
+                    ...(ed.grade ? [ed.grade] : []),
+                  ]}
+                  tone={toneByIndex(index)}
+                />
               </li>
             ))}
           </ul>
@@ -208,18 +225,15 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="Community & leadership (grounded)" />
-          <ul className="space-y-6 max-w-measure">
-            {leadership.slice(0, 4).map((item) => (
-              <li key={item.slug}>
-                <h3 className="font-display text-lg text-ink">{item.title}</h3>
-                <p className="meta-row mt-1">
-                  <span>{item.organization}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{item.period}</span>
-                </p>
-                <p className="mt-2 text-ink-muted leading-relaxed">
-                  {item.narrative}
-                </p>
+          <ul className="mt-2 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+            {leadership.slice(0, 4).map((item, index) => (
+              <li key={item.slug} className="min-w-0">
+                <StageBrowseCard
+                  title={item.title}
+                  summary={item.narrative}
+                  meta={[item.organization, item.period]}
+                  tone={toneByIndex(index)}
+                />
               </li>
             ))}
           </ul>
@@ -230,20 +244,18 @@ export default function AboutPage() {
 
         <section className="mt-16">
           <SectionHeading title="Capabilities" />
-          <ul className="space-y-8">
-            {capabilities.map((cap) => (
+          <ul className="mt-2 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+            {capabilities.map((cap, index) => (
               <li
                 id={`capability-${cap.domain.toLowerCase()}`}
                 key={cap.domain}
-                className="scroll-mt-24 max-w-measure"
+                className="min-w-0 scroll-mt-24"
               >
-                <h3 className="font-display text-lg text-ink">{cap.domain}</h3>
-                <p className="mt-2 text-ink-muted leading-relaxed">
-                  {cap.summary}
-                </p>
-                <p className="mt-2 text-sm text-ink-faint">
-                  {cap.skills.map((s) => s.name).join(" · ")}
-                </p>
+                <StageBrowseCard
+                  title={cap.domain}
+                  summary={`${cap.summary} ${cap.skills.map((s) => s.name).join(" · ")}`}
+                  tone={toneByIndex(index)}
+                />
               </li>
             ))}
           </ul>

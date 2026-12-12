@@ -13,6 +13,7 @@
 import { Link } from "react-router-dom";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
 import PageSEO from "../components/site/PageSEO";
 import { pageUpdatedAt, person } from "../content";
@@ -37,13 +38,15 @@ export default function PricingPage() {
           updated={pageUpdatedAt("developers")}
         />
 
-        <Prose className="mt-8">
-          <p>
-            {person.name}&apos;s site is a personal portfolio and developer-discovery surface, not a
-            paid API product. The same public records power the HTML pages, Markdown twins, search
-            API, and MCP tools.
-          </p>
-        </Prose>
+        <ReadingSurface variant="neutral" rail flush className="mt-8">
+          <Prose>
+            <p>
+              {person.name}&apos;s site is a personal portfolio and developer-discovery surface, not a
+              paid API product. The same public records power the HTML pages, Markdown twins, search
+              API, and MCP tools.
+            </p>
+          </Prose>
+        </ReadingSurface>
 
         <section className="mt-12">
           <SectionHeading title="Public API and MCP" />
@@ -79,31 +82,33 @@ export default function PricingPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 max-w-measure text-sm text-ink-muted leading-relaxed">
+          <p className="copy-block copy-block--flush mt-4 text-sm">
             Rate limits: {API_RATE_LIMIT_NOTE}
           </p>
         </section>
 
         <section className="mt-12">
           <SectionHeading title="What this site does not sell" />
-          <Prose>
-            <ul>
-              <li>No paid API tiers, subscriptions, or usage-based billing.</li>
-              <li>
-                No checkout, carts, or invoices. A schema.org Offer with price 0 USD is published on
-                this page so agents can read the free price without inventing tiers.
-              </li>
-              <li>
-                No separate sandbox dataset: see{" "}
-                <Link to="/sandbox">/sandbox</Link> for the labeled{" "}
-                <code>/api/sandbox/v1/*</code> alias over the same public records.
-              </li>
-              <li>
-                Custom software or evaluation work is arranged by email ({person.email}), not through
-                this API.
-              </li>
-            </ul>
-          </Prose>
+          <ReadingSurface variant="warm" flush>
+            <Prose>
+              <ul>
+                <li>No paid API tiers, subscriptions, or usage-based billing.</li>
+                <li>
+                  No checkout, carts, or invoices. A schema.org Offer with price 0 USD is published on
+                  this page so agents can read the free price without inventing tiers.
+                </li>
+                <li>
+                  No separate sandbox dataset: see{" "}
+                  <Link to="/sandbox">/sandbox</Link> for the labeled{" "}
+                  <code>/api/sandbox/v1/*</code> alias over the same public records.
+                </li>
+                <li>
+                  Custom software or evaluation work is arranged by email ({person.email}), not through
+                  this API.
+                </li>
+              </ul>
+            </Prose>
+          </ReadingSurface>
         </section>
 
         <nav className="mt-12 flex flex-wrap gap-2" aria-label="Pricing related">

@@ -139,14 +139,66 @@
     @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
   }
 
+  /*
+   * Bare `.prose-site` is a Layer-2 surface so body copy is never raw on the
+   * dotted canvas. Nested inside reading-surface / gtm-stage / panel / hero
+   * the chrome is stripped to avoid double boxing.
+   */
   .prose-site {
     @apply max-w-measure text-ink;
     font-size: 1.0625rem;
     line-height: 1.7;
+    border: 1px solid var(--border-neutral);
+    background: color-mix(in srgb, var(--surface-neutral) 92%, var(--bg-elevated));
+    padding: 1.15rem 1.25rem;
   }
 
   .prose-site p + p {
     margin-top: 1.15rem;
+  }
+
+  .reading-surface .prose-site,
+  .gtm-stage .prose-site,
+  .home-hero .prose-site,
+  .panel .prose-site,
+  .insight-callout .prose-site,
+  .media-frame .prose-site,
+  .prose-site--flush {
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+
+  /*
+   * Generic copy block for plain <p>/<ul> lists that are not Prose.
+   * Prefer ReadingSurface in JSX when a tint variant is intentional.
+   */
+  .copy-block {
+    max-width: var(--measure, 40rem);
+    border: 1px solid var(--border-neutral);
+    background: color-mix(in srgb, var(--surface-neutral) 92%, var(--bg-elevated));
+    padding: 1rem 1.15rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .copy-block--warm {
+    border-color: var(--border-warm);
+    background: color-mix(in srgb, var(--surface-warm) 92%, var(--bg-elevated));
+  }
+
+  .copy-block--green {
+    border-color: var(--border-green);
+    background: color-mix(in srgb, var(--surface-green) 92%, var(--bg-elevated));
+  }
+
+  .copy-block--blue {
+    border-color: var(--border-blue);
+    background: color-mix(in srgb, var(--surface-blue) 92%, var(--bg-elevated));
+  }
+
+  .copy-block--flush {
+    max-width: none;
   }
 
   .label {
@@ -284,6 +336,182 @@
 
   .page-section {
     @apply py-16 md:py-24;
+  }
+
+  /*
+   * Homepage hero only. Mint feature card in the Products-card family
+   * (left accent, quiet wash) using --surface-green. Action tints live here
+   * so shared .btn variants on other pages stay neutral.
+   */
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--border-green);
+    border-radius: 0.125rem;
+    background: var(--surface-green);
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .home-hero {
+      padding: 2rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .home-hero {
+      padding: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-hero {
+      padding: 3rem 3.25rem;
+    }
+  }
+
+  .home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--accent);
+    z-index: 1;
+  }
+
+  .home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        85% 70% at 0% 0%,
+        color-mix(in srgb, var(--accent) 18%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        circle at 1px 1px,
+        color-mix(in srgb, var(--accent) 16%, transparent) 1px,
+        transparent 0
+      );
+    background-size: auto, 10px 10px;
+    opacity: 0.4;
+  }
+
+  .home-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid color-mix(in srgb, var(--border-green) 85%, var(--ink) 10%);
+  }
+
+  .home-hero__action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .home-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--border-green) 85%, var(--ink) 10%);
+  }
+
+  .home-hero .home-hero__btn {
+    background: var(--hero-btn-bg);
+    border-color: var(--hero-btn-border);
+    color: var(--ink);
+  }
+
+  .home-hero .home-hero__btn--primary {
+    min-height: 2.5rem;
+    padding: 0.55rem 1rem;
+    border-width: 1.5px;
+    font-weight: 600;
+  }
+
+  .home-hero .home-hero__btn--github {
+    --hero-btn: var(--ink);
+    --hero-btn-bg: var(--surface-neutral);
+    --hero-btn-border: color-mix(in srgb, var(--ink) 32%, var(--border-neutral));
+  }
+
+  .home-hero .home-hero__btn--linkedin,
+  .home-hero .home-hero__btn--ai,
+  .home-hero .home-hero__btn--architecture {
+    --hero-btn: #1d4ed8;
+    --hero-btn-bg: var(--surface-blue);
+    --hero-btn-border: var(--border-blue);
+  }
+
+  .home-hero .home-hero__btn--email,
+  .home-hero .home-hero__btn--gtm {
+    --hero-btn: var(--accent);
+    --hero-btn-bg: color-mix(in srgb, var(--bg-elevated) 72%, var(--accent) 28%);
+    --hero-btn-border: color-mix(in srgb, var(--accent) 42%, var(--border-green));
+  }
+
+  .home-hero .home-hero__btn--projects {
+    --hero-btn: var(--accent);
+    --hero-btn-bg: color-mix(in srgb, var(--accent) 30%, var(--bg-elevated));
+    --hero-btn-border: color-mix(in srgb, var(--accent) 72%, var(--border-green));
+  }
+
+  .home-hero .home-hero__btn--calendly {
+    --hero-btn: #4f46e5;
+    --hero-btn-bg: color-mix(in srgb, #4f46e5 12%, var(--bg-elevated));
+    --hero-btn-border: color-mix(in srgb, #4f46e5 38%, var(--rule));
+  }
+
+  .home-hero .home-hero__btn--who {
+    --hero-btn: #c2410c;
+    --hero-btn-bg: var(--surface-warm);
+    --hero-btn-border: var(--border-warm);
+  }
+
+  .home-hero .home-hero__btn--contact {
+    --hero-btn: #be123c;
+    --hero-btn-bg: var(--surface-rose);
+    --hero-btn-border: var(--border-rose);
+  }
+
+  .home-hero .home-hero__btn:hover {
+    border-color: color-mix(in srgb, var(--hero-btn, var(--ink)) 62%, var(--rule));
+    background: color-mix(in srgb, var(--hero-btn-bg, var(--bg-elevated)) 78%, var(--hero-btn, var(--ink)) 22%);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .home-hero .home-hero__btn:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 639px) {
+    .home-hero .home-hero__btn {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero .home-hero__btn:hover {
+      transform: none;
+    }
   }
 
   /* Role keywords. Each chip drifts on its own path. Reduced motion flattens the animation. */
@@ -1448,23 +1676,24 @@
     }
   }
 
-  /* Data tables read as a sheet: header band, column rules, alternating rows, sticky header. */
+  /* Data tables read as a sheet: opaque fill so dots never show through cells. */
   .overflow-x-auto:has(> table) {
     background-color: var(--bg-elevated);
-    background-image: linear-gradient(var(--bg-elevated), var(--bg-elevated));
-    border: 1px solid var(--rule);
+    background-image: none;
+    border: 1px solid var(--border-neutral, var(--rule));
   }
 
   .overflow-x-auto > table {
     border-collapse: separate;
     border-spacing: 0;
+    background: var(--bg-elevated);
   }
 
   .overflow-x-auto > table thead th {
     position: sticky;
     top: 0;
     z-index: 1;
-    background: color-mix(in srgb, var(--ink) 6%, var(--bg-elevated));
+    background: color-mix(in srgb, var(--surface-neutral) 55%, var(--bg-elevated));
     box-shadow: inset 0 -1px 0 var(--rule);
     letter-spacing: 0.01em;
   }
@@ -1473,6 +1702,7 @@
   .overflow-x-auto > table td {
     border-right: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
     vertical-align: top;
+    background: inherit;
   }
 
   .overflow-x-auto > table th:last-child,
@@ -1480,8 +1710,12 @@
     border-right: 0;
   }
 
+  .overflow-x-auto > table tbody tr:nth-child(odd) {
+    background: var(--bg-elevated);
+  }
+
   .overflow-x-auto > table tbody tr:nth-child(even) {
-    background: color-mix(in srgb, var(--ink) 3.5%, var(--bg-elevated));
+    background: color-mix(in srgb, var(--surface-neutral) 45%, var(--bg-elevated));
   }
 
   .overflow-x-auto > table tbody tr {
@@ -1497,6 +1731,129 @@
     @apply btn-action;
     min-height: 1.75rem;
     padding: 0.25rem 0.55rem;
+  }
+
+  /*
+   * Reading surfaces — Layer 2 content presentation. Softer than `.gtm-stage`
+   * (no hover lift). Dotted canvas stays visible around / faintly through tint.
+   */
+  .reading-surface {
+    position: relative;
+    max-width: var(--measure, 40rem);
+    border: 1px solid var(--reading-border, var(--rule));
+    background: color-mix(
+      in srgb,
+      var(--reading-fill, var(--surface-neutral)) 92%,
+      var(--bg-elevated)
+    );
+    padding: 1.15rem 1.25rem;
+  }
+
+  .reading-surface--flush {
+    max-width: none;
+  }
+
+  .reading-surface--rail {
+    box-shadow: inset 3px 0 0 var(--reading-accent, var(--accent));
+  }
+
+  .reading-surface--neutral {
+    --reading-fill: var(--surface-neutral);
+    --reading-border: var(--border-neutral);
+    --reading-accent: #64748b;
+  }
+
+  .reading-surface--warm {
+    --reading-fill: var(--surface-warm);
+    --reading-border: var(--border-warm);
+    --reading-accent: #c2410c;
+  }
+
+  .reading-surface--green {
+    --reading-fill: var(--surface-green);
+    --reading-border: var(--border-green);
+    --reading-accent: #0d9488;
+  }
+
+  .reading-surface--blue {
+    --reading-fill: var(--surface-blue);
+    --reading-border: var(--border-blue);
+    --reading-accent: #2563eb;
+  }
+
+  .reading-surface--rose {
+    --reading-fill: var(--surface-rose);
+    --reading-border: var(--border-rose);
+    --reading-accent: #e11d48;
+  }
+
+  .reading-surface .prose-site {
+    max-width: none;
+  }
+
+  .tech-meta {
+    display: grid;
+    gap: 0.75rem 1.25rem;
+    border: 1px solid var(--border-neutral);
+    background: color-mix(in srgb, var(--surface-neutral) 72%, transparent);
+    padding: 1rem 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .tech-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .tech-meta__item dt {
+    @apply label mb-1;
+  }
+
+  .tech-meta__item dd {
+    @apply text-sm text-ink leading-snug;
+  }
+
+  .insight-callout {
+    border: 1px solid var(--border-blue);
+    border-left-width: 3px;
+    border-left-color: #2563eb;
+    background: color-mix(in srgb, var(--surface-blue) 70%, transparent);
+    padding: 0.85rem 1rem;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .structured-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: structured-step;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .structured-steps > li {
+    position: relative;
+    padding: 0.85rem 1rem 0.85rem 2.75rem;
+    border: 1px solid var(--border-blue);
+    background: color-mix(in srgb, var(--surface-blue) 68%, transparent);
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    counter-increment: structured-step;
+  }
+
+  .structured-steps > li::before {
+    content: counter(structured-step, decimal-leading-zero);
+    position: absolute;
+    left: 0.85rem;
+    top: 0.9rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
   }
 
   .skip-link {

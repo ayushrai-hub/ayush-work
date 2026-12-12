@@ -13,6 +13,8 @@
 import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
+import ReadingSurface from "../components/editorial/ReadingSurface";
+import HighlightedInsight from "../components/editorial/HighlightedInsight";
 import { principles } from "../content";
 
 /** Principles page component. Lazy-loaded by the `principles` route in src/App.tsx. */
@@ -32,22 +34,24 @@ export default function PrinciplesPage() {
         />
         <ol className="max-w-measure space-y-10">
           {principles.map((p, i) => (
-            <li id={p.slug} key={p.slug} className="scroll-mt-24 border-t border-rule pt-8">
-              <p className="font-mono text-xs text-ink-faint mb-2">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h2 className="font-display text-2xl text-ink">{p.title}</h2>
-              <blockquote className="mt-3 text-lg text-ink leading-relaxed">
-                “{p.statement}”
-              </blockquote>
-              <p className="mt-3 text-ink-muted leading-relaxed">
-                <span className="label mr-2">In practice</span>
-                {p.inPractice}
-              </p>
+            <li id={p.slug} key={p.slug} className="scroll-mt-24">
+              <ReadingSurface variant="neutral" rail flush>
+                <p className="font-mono text-xs text-ink-faint mb-2">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h2 className="font-display text-2xl text-ink">{p.title}</h2>
+                <HighlightedInsight className="mt-3">
+                  “{p.statement}”
+                </HighlightedInsight>
+                <p className="mt-3 text-ink-muted leading-relaxed">
+                  <span className="label mr-2">In practice</span>
+                  {p.inPractice}
+                </p>
+              </ReadingSurface>
             </li>
           ))}
         </ol>
-        <p className="mt-12 max-w-measure border-t border-rule pt-8 text-sm text-ink-muted">
+        <p className="copy-block copy-block--flush mt-12 text-sm">
           Want the practical side—how I learn unfamiliar tech fast, handle feedback, work with
           teams, and live work snapshots &amp; videos?{" "}
           <Link to="/how-i-work" className="btn-action">

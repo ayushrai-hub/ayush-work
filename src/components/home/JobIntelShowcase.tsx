@@ -3,7 +3,9 @@
  *
  * The interactive table, filters, exports, and database live at revenueroles.in.
  * This component shows verified UI captures in MediaFrame (via MediaFigure) and
- * deep links. It does not re-host the private job dataset.
+ * deep links. The copy and captures sit on the same `.gtm-stage` surface as the
+ * RevenueRoles and GTM-Strato showcase cards (`gtm-stage--intel`). It does not
+ * re-host the private job dataset.
  *
  * Connects to:
  * - homeGtm.jobIntel in src/content/homeGtm.ts
@@ -15,7 +17,7 @@ import { Link } from "react-router-dom";
 import { homeGtm } from "../../content";
 import MediaFigure from "../editorial/MediaFigure";
 
-/** RevenueRoles job-table showcase with live product links. */
+/** RevenueRoles job-table showcase on the shared pastel stage surface. */
 export default function JobIntelShowcase() {
   const { title, summary, liveUrl, githubUrl, productHref, screenshots, note } =
     homeGtm.jobIntel;
@@ -26,7 +28,7 @@ export default function JobIntelShowcase() {
       className="site-shell page-section border-t border-rule scroll-mt-20"
       aria-labelledby="job-intelligence-heading"
     >
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
+      <div className="gtm-stage gtm-stage--intel grid gap-10 border p-5 md:p-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
         <div>
           <p className="font-mono text-xs text-ink-faint">Product intelligence</p>
           <h2

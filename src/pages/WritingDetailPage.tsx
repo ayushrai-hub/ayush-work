@@ -18,6 +18,7 @@ import PageSEO from "../components/site/PageSEO";
 import MissingRecord from "../components/site/MissingRecord";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import EmptyNote from "../components/editorial/EmptyNote";
 import { writing } from "../content";
 
@@ -40,19 +41,21 @@ export default function WritingDetailPage() {
         />
         <article className="site-shell page-section">
           <PageHeader title={item.title} dek={item.summary} />
-          <Prose>
-            <p>
-              This piece lives externally.{" "}
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-action"
-              >
-                Open on original publication
-              </a>
-            </p>
-          </Prose>
+          <ReadingSurface variant="neutral" flush>
+            <Prose>
+              <p>
+                This piece lives externally.{" "}
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-action"
+                >
+                  Open on original publication
+                </a>
+              </p>
+            </Prose>
+          </ReadingSurface>
           {item.todo && (
             <div className="mt-8">
               <EmptyNote />

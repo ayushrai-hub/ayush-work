@@ -2,20 +2,19 @@
  * `/timeline`: reverse-chronological list of education, roles, projects, products,
  * leadership, recognition, and life entries.
  *
- * Sorts a copy of `timeline` by `date` descending (string compare, so dates must be
- * ISO-formatted). Entry titles link to a related page via `relatedHref` when the entry has a
- * `relatedSlug` and its kind maps to a page.
+ * Sorts a copy of `timeline` by `date` descending. Entries render as tinted stage cards
+ * with optional links via `relatedHref`.
  *
  * Connects to:
  * - Routed in src/App.tsx as `timeline`; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
  *   AboutPage and HomePage link here.
  * - Content from src/content (`timeline`, plus work, research, education, experience, leadership,
- *   and recognition slugs for links and anchors); components PageSEO, PageHeader.
+ *   and recognition slugs for links and anchors); components PageSEO, PageHeader, StageBrowseCard.
  * - Markdown twin `/timeline.md` built in `buildPages()` in src/lib/agent/markdown.ts.
  */
-import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
+import StageBrowseCard, { toneByIndex } from "../components/editorial/StageBrowseCard";
 import {
   archivedRecognition,
   education,
@@ -47,9 +46,6 @@ const LIST_PAGES: Record<string, { path: string; slugs: Set<string> }> = {
 
 /**
  * Page link for a timeline entry, or null when there is no slug or the kind has no page.
- * Project and product kinds link to `/work/<slug>` or `/research/<slug>`. Education, role,
- * leadership, and recognition link to their list page with a `#slug` anchor when that record is
- * rendered there, and to the list page alone otherwise.
  */
 function relatedHref(kind: string, slug?: string) {
   if (!slug) return null;
@@ -80,39 +76,30 @@ export default function TimelinePage() {
           title="The long arc"
           dek="Work, builds, and study. The role entries name the company and the job, not a tenure."
         />
-        <ol className="max-w-measure border-l border-rule pl-6 space-y-8">
-          {sorted.map((entry) => {
+        <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+          {sorted.map((entry, index) => {
             const href = relatedHref(entry.kind, entry.relatedSlug);
+            const dateLabel =
+              entry.kind === "role"
+                ? null
+                : `${entry.date}${entry.endDate ? ` – ${entry.endDate}` : ""}`;
             return (
-              <li key={entry.id} className="relative">
-                <span
-                  className="absolute -left-[1.65rem] top-1.5 h-2.5 w-2.5 rounded-full bg-rule"
-                  aria-hidden
+              <li key={entry.id} className="min-w-0">
+                <StageBrowseCard
+                  title={entry.title}
+                  summary={entry.summary}
+                  href={href ?? undefined}
+                  showOpenAction={false}
+                  meta={[
+                    ...(dateLabel ? [dateLabel] : []),
+                    entry.kind.charAt(0).toUpperCase() + entry.kind.slice(1),
+                  ]}
+                  tone={toneByIndex(index)}
                 />
-                <p className="meta-row">
-                  {entry.kind !== "role" && (
-                    <span>
-                      {entry.date}
-                      {entry.endDate ? ` – ${entry.endDate}` : ""}
-                    </span>
-                  )}
-                  {entry.kind !== "role" && <span aria-hidden="true">·</span>}
-                  <span className="capitalize">{entry.kind}</span>
-                </p>
-                <h2 className="mt-1 font-display text-xl text-ink">
-                  {href ? (
-                    <Link to={href} className="hover:text-accent">
-                      {entry.title}
-                    </Link>
-                  ) : (
-                    entry.title
-                  )}
-                </h2>
-                <p className="mt-1 text-ink-muted">{entry.summary}</p>
               </li>
             );
           })}
-        </ol>
+        </ul>
       </div>
     </>
   );

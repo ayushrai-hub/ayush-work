@@ -161,7 +161,7 @@ export default function FdePowPage() {
 
         <section id="fde-tech-skills" className="mt-14 scroll-mt-24">
           <SectionHeading number="01" title="Technical skill stack" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             Core engineering stack across AI applications, backend APIs, data stores, and verification.
           </p>
           <div className="overflow-x-auto border border-rule">
@@ -202,7 +202,7 @@ export default function FdePowPage() {
 
         <section id="fde-soft-skills" className="mt-16 scroll-mt-24">
           <SectionHeading number="02" title="Forward deployed & soft skills" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             How I work with ambiguous problems, operators, and imperfect customer systems.
           </p>
           <div className="overflow-x-auto border border-rule">
@@ -239,7 +239,7 @@ export default function FdePowPage() {
 
         <section id="fde-projects-table" className="mt-16 scroll-mt-24">
           <SectionHeading number="03" title="Selected systems & projects" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             One line per system with stack, honest status, and direct links to inspect the code or live build.
           </p>
           <div className="overflow-x-auto border border-rule">
@@ -334,7 +334,7 @@ export default function FdePowPage() {
 
         <section id="fde-project-details" className="mt-16 scroll-mt-24">
           <SectionHeading number="04" title="Project breakdown" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             What each system demonstrates for forward deployed work, alongside its explicit limits.
           </p>
           <ol className="divide-y divide-rule border-y border-rule">

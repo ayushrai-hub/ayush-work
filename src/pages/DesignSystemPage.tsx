@@ -139,7 +139,7 @@ export default function DesignSystemPage() {
           <h2 className="font-display text-xl text-ink font-semibold mb-4">
             Visual composition
           </h2>
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             Reusable primitives under <code className="font-mono text-xs">src/components/visual/</code>:
             image slots, logo rows, workflow boards with arrows, and light motion wrappers.
           </p>

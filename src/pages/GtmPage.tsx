@@ -15,7 +15,7 @@
  * - Content from src/content (`gtmPortfolio`, `gtmProofs`, `gtmEvidenceLabels`,
  *   `gtmSkillLevelLabels`, `gtmReadingProgress`, `getRecordVisuals`, `formatUpdated`,
  *   `pageUpdatedAt("gtm")`, `person`) and src/lib/canonical.ts;
- *   components PageSEO, PageHeader, SectionHeading, MediaGallery, VideoEmbed, ContactCta.
+ *   components PageSEO, PageHeader, SectionHeading, ReadingSurface, MediaGallery, VideoEmbed, ContactCta.
  * - Markdown twin `/gtm.md` built from `renderGtmBody` in `buildPages()` in src/lib/agent/markdown.ts.
  */
 import { Link } from "react-router-dom";
@@ -23,6 +23,7 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import SectionHeading from "../components/editorial/SectionHeading";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import VideoEmbed from "../components/editorial/VideoEmbed";
 import { UniversalProjectCardView } from "../components/domain/UniversalProjectShowcase";
 import {
@@ -122,7 +123,7 @@ export default function GtmPage() {
         />
 
         <nav
-          className="mt-8 flex flex-wrap gap-2 border-y border-rule py-3 text-sm"
+          className="copy-block copy-block--flush mt-8 flex flex-wrap gap-2 text-sm"
           aria-label="GTM page sections"
         >
           <a href="#gtm-skill-stack" className="px-2 py-1 text-ink-muted hover:text-ink">
@@ -159,7 +160,7 @@ export default function GtmPage() {
 
         <section id="gtm-skill-stack" className="mt-14 scroll-mt-24">
           <SectionHeading number="01" title="Skill stack" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             Eight domains. The systems table is the work you can open.
           </p>
           <div className="overflow-x-auto border border-rule">
@@ -194,7 +195,7 @@ export default function GtmPage() {
 
         <section id="gtm-system-index" className="mt-16 scroll-mt-24">
           <SectionHeading number="02" title="GTM systems" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             The GTM and revenue systems, one line each, with the place to open them.
           </p>
           <div className="overflow-x-auto border border-rule">
@@ -253,7 +254,7 @@ export default function GtmPage() {
 
         <section id="gtm-motions" className="mt-16 scroll-mt-24">
           <SectionHeading number="03" title="Agentic depth" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             What runs on its own, and the control that stays in code.
           </p>
           <div className="overflow-x-auto border border-rule">
@@ -302,11 +303,13 @@ export default function GtmPage() {
 
         <section id="gtm-vision" className="mt-14 scroll-mt-24">
           <SectionHeading number="04" title={vision.headline} />
-          <div className="max-w-measure space-y-4 text-ink-muted leading-relaxed">
-            {vision.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          <ReadingSurface variant="warm" rail flush>
+            <div className="max-w-measure space-y-4 text-ink-muted leading-relaxed">
+              {vision.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </ReadingSurface>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {vision.pillars.map((pillar, idx) => (
               <div key={pillar.title} className="border border-rule bg-paper-elevated p-5">
@@ -325,7 +328,7 @@ export default function GtmPage() {
 
         <section id="gtm-capabilities" className="mt-16 scroll-mt-24">
           <SectionHeading number="05" title="GTM engineering capabilities" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             Structured view of my GTM engineering scope across discovery, entity resolution,
             field-level provenance, deterministic 100-point scoring, enrichment waterfalls, bounded
             agents, and CRM governance.
@@ -386,7 +389,7 @@ export default function GtmPage() {
 
         <section className="mt-16">
           <SectionHeading number="06" title="How to read the evidence" />
-          <dl className="max-w-measure space-y-3">
+          <dl className="copy-block copy-block--flush max-w-measure space-y-3">
             {(Object.keys(gtmEvidenceLabels) as GtmEvidence[]).map((key) => (
               <div key={key} className="flex flex-wrap items-baseline gap-3">
                 <dt>
@@ -400,7 +403,7 @@ export default function GtmPage() {
 
         <section id="gtm-systems" className="mt-16 scroll-mt-24">
           <SectionHeading number="07" title="Product and projects" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             Seven real GTM, revenue-data, and relationship-intelligence systems from public GitHub
             repositories. Cards use the site-wide Products &amp; Projects presentation; metrics and
             limits stay under each card.
@@ -424,7 +427,7 @@ export default function GtmPage() {
                   </div>
 
                   {proof.verifiableMetrics && proof.verifiableMetrics.length > 0 && (
-                    <div className="max-w-measure">
+                    <div className="copy-block copy-block--flush max-w-measure">
                       <h4 className="label mb-2">Verifiable repository proof &amp; scale</h4>
                       <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
                         {proof.verifiableMetrics.map((metric) => (
@@ -435,7 +438,7 @@ export default function GtmPage() {
                   )}
 
                   <div className="grid max-w-4xl gap-6 sm:grid-cols-2">
-                    <div>
+                    <div className="copy-block copy-block--green">
                       <h4 className="label mb-2">What it shows</h4>
                       <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
                         {proof.shows.map((item) => (
@@ -443,7 +446,7 @@ export default function GtmPage() {
                         ))}
                       </ul>
                     </div>
-                    <div>
+                    <div className="copy-block copy-block--warm">
                       <h4 className="label mb-2">Limits</h4>
                       <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
                         {proof.limits.map((item) => (
@@ -473,7 +476,7 @@ export default function GtmPage() {
             title="Autonomous agents and AI-driven revenue workflows"
             link={{ to: "/pow/agentic-ai", label: "Open ORBIT agent workbench" }}
           />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             How I structure AI agents for revenue work: every agent has a bounded model task, a
             deterministic code guardrail that validates schemas and scores, and a human approval
             gate before any external write.
@@ -537,9 +540,9 @@ export default function GtmPage() {
 
         <section id="gtm-layers" className="mt-16 scroll-mt-24">
           <SectionHeading number="09" title="GTM infrastructure layers: built and missing" />
-          <div className="max-w-measure divide-y divide-rule border-y border-rule">
+          <div className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
             {layers.map((layer) => (
-              <div key={layer.name} className="py-6">
+              <div key={layer.name} className="py-6 first:pt-0 last:pb-0">
                 <h3 className="font-display text-lg text-ink">{layer.name}</h3>
                 <p className="mt-1 text-sm text-ink-muted">{layer.description}</p>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink">
@@ -558,7 +561,7 @@ export default function GtmPage() {
 
         <section id="gtm-toolkit" className="mt-16 scroll-mt-24">
           <SectionHeading number="10" title="What I already know" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             Levels: {Object.values(gtmSkillLevelLabels).join(" · ")}. A tool counts as in public
             code only when a linked repository uses it.
           </p>
@@ -608,7 +611,9 @@ export default function GtmPage() {
             {lessonsLearned.map((lesson) => (
               <div key={lesson.title} className="border border-rule p-5">
                 <h3 className="font-display text-lg text-ink">{lesson.title}</h3>
-                <p className="mt-2 text-sm text-ink-muted leading-relaxed">{lesson.detail}</p>
+                <ReadingSurface variant="blue" flush className="mt-2">
+                  <p className="text-sm text-ink-muted leading-relaxed">{lesson.detail}</p>
+                </ReadingSurface>
                 <p className="mt-3">
                   <a href={`#gtm-${lesson.sourceSlug}`} className="font-mono text-xs link-accent">
                     Source: {lesson.sourceSlug} ↑
@@ -621,10 +626,10 @@ export default function GtmPage() {
 
         <section className="mt-16">
           <SectionHeading number="12" title="What I am studying now" />
-          <p className="max-w-measure text-ink-muted leading-relaxed">{studying.intro}</p>
+          <p className="copy-block copy-block--flush">{studying.intro}</p>
           <div className="mt-6 grid max-w-4xl gap-x-10 gap-y-6 md:grid-cols-2">
             {studying.topics.map((topic) => (
-              <div key={topic.topic}>
+              <div key={topic.topic} className="copy-block">
                 <h3 className="font-medium text-ink">{topic.topic}</h3>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-muted">
                   {topic.questions.map((question) => (
@@ -638,7 +643,7 @@ export default function GtmPage() {
 
         <section className="mt-16">
           <SectionHeading number="13" title="Resources I am using" />
-          <p className="mb-6 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-6 text-sm">
             {reading.read} of {reading.total} read. {resources.note}
           </p>
           <div className="grid max-w-4xl gap-x-10 gap-y-6 md:grid-cols-2">
@@ -665,7 +670,7 @@ export default function GtmPage() {
 
         <section className="mt-16">
           <SectionHeading number="14" title="What I will build next" />
-          <ol className="max-w-measure list-decimal space-y-2 pl-5 text-ink-muted">
+          <ol className="copy-block copy-block--flush max-w-measure list-decimal space-y-2 pl-5 text-ink-muted">
             {nextBuilds.map((item) => (
               <li key={item}>{item}</li>
             ))}

@@ -1,14 +1,16 @@
 /**
  * Standard page header: optional eyebrow label, the page's <h1>, optional dek, and optional updated date.
  *
- * Stateless. `label` renders above the title, `dek` is the one-paragraph intro below it, and
- * `updated` (ISO date) renders an UpdatedMeta stamp. Pages that use it get their <h1> from here.
+ * Stateless. `label` renders above the title, `dek` is the one-paragraph intro below it on a
+ * subtle reading surface so it is not raw on the dotted canvas, and `updated` (ISO date) renders
+ * an UpdatedMeta stamp. Pages that use it get their <h1> from here.
  *
  * Connects to:
  * - Rendered at the top of most pages in src/pages (Work, Products, About, Contact, Developers,
  *   DomainPage, the detail pages, and others; HomePage, ElsewherePage, and NotFoundPage do not use it)
- * - editorial/UpdatedMeta
+ * - editorial/UpdatedMeta, ReadingSurface
  */
+import ReadingSurface from "./ReadingSurface";
 import UpdatedMeta from "./UpdatedMeta";
 
 /** Props for PageHeader. */
@@ -34,7 +36,9 @@ export default function PageHeader({
         {title}
       </h1>
       {dek && (
-        <p className="mt-4 text-lg text-ink-muted leading-relaxed">{dek}</p>
+        <ReadingSurface variant="neutral" flush className="mt-4">
+          <p className="text-lg text-ink-muted leading-relaxed">{dek}</p>
+        </ReadingSurface>
       )}
       {updated && <UpdatedMeta date={updated} className="mt-4" />}
     </header>

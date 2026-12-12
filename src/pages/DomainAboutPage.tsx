@@ -11,6 +11,7 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import DomainCardGrid from "../components/domain/DomainCardGrid";
 import DomainWorkflowExplorer from "../components/domain/DomainWorkflowExplorer";
 import PageHeader from "../components/editorial/PageHeader";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import ContactCta from "../components/site/ContactCta";
 import PageSEO from "../components/site/PageSEO";
 import { getDomainPortfolio } from "../content/domainPortfolios";
@@ -46,25 +47,29 @@ export default function DomainAboutPage() {
             title={portfolio.about.title}
             dek={portfolio.about.dek}
           />
-          <div className="mt-8 max-w-measure space-y-4 text-ink-muted leading-relaxed">
-            {portfolio.about.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-            ))}
-          </div>
+          <ReadingSurface variant="neutral" rail flush className="mt-8">
+            <div className="max-w-measure space-y-4 text-ink-muted leading-relaxed">
+              {portfolio.about.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
+          </ReadingSurface>
           <div className="mt-10">
             <p className="font-mono text-xs text-ink-faint">Focus</p>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-ink-muted">
-              {portfolio.about.focus.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <ReadingSurface variant="blue" flush className="mt-3">
+              <ul className="list-disc space-y-2 pl-5 text-ink-muted">
+                {portfolio.about.focus.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </ReadingSurface>
           </div>
-          <p className="mt-8 max-w-measure text-ink leading-relaxed">
-            <span className="font-mono text-xs uppercase tracking-wide text-ink-faint">
+          <ReadingSurface variant="warm" rail flush className="mt-8">
+            <p className="font-mono text-xs uppercase tracking-wide text-ink-faint">
               Philosophy
-            </span>
-            <span className="mt-2 block text-ink-muted">{portfolio.about.philosophy}</span>
-          </p>
+            </p>
+            <p className="mt-2 text-ink-muted leading-relaxed">{portfolio.about.philosophy}</p>
+          </ReadingSurface>
           <p className="mt-8 text-sm text-ink-muted">
             Full interactive proof:{" "}
             <Link to={domain.homePath} className="btn-action">

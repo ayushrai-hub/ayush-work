@@ -48,7 +48,7 @@ export default function DomainSkillsPage() {
             title="Skills & Tools"
             dek={`${portfolio.toolGroups.length} categories · ${toolCount} tools. Logos are vendor marks. Status stays honest: Built with, Used, or Experimented.`}
           />
-          <p className="mb-2 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-2 text-sm">
             Domain home:{" "}
             <Link to={domain.homePath} className="btn-action">
               {domain.short}

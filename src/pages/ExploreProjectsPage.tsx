@@ -1,22 +1,39 @@
 /**
  * `/explore-projects`: archive of work beyond the five GTM systems on the homepage.
  *
- * Lists selected work, products, and projects with links into existing detail pages.
- * Does not invent outcomes. Protected identity pages stay untouched.
+ * Selected work, Products, and Projects each use compact pastel
+ * `ProjectDescriptionCard` surfaces (same `.gtm-stage` language as the Products
+ * showcase) so summaries stay readable on the dotted ground.
  *
  * Connects to:
  * - Routed in src/App.tsx; prerendered via STATIC_PAGES
- * - Content: selectedWork, products, projects, pageUpdatedAt, person
+ * - Content: selectedWork, products, projects, pageUpdatedAt
+ * - ProjectDescriptionCard + archiveCardFrom* adapters
  */
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
+import ProjectDescriptionCard, {
+  archiveCardFromProduct,
+  archiveCardFromProject,
+  archiveCardFromWork,
+} from "../components/editorial/ProjectDescriptionCard";
 import {
   pageUpdatedAt,
   products,
   projects,
   selectedWork,
 } from "../content";
+
+/** Shared two-column archive grid. */
+function ArchiveCardGrid({ children }: { children: ReactNode }) {
+  return (
+    <ul className="mt-6 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+      {children}
+    </ul>
+  );
+}
 
 /** Explore-all-projects archive page. */
 export default function ExploreProjectsPage() {
@@ -49,54 +66,44 @@ export default function ExploreProjectsPage() {
           updated={pageUpdatedAt("home")}
         />
 
-        <section className="mt-12">
-          <h2 className="font-display text-2xl text-ink">Selected work</h2>
-          <ul className="mt-6 divide-y divide-rule border-y border-rule">
+        <section className="mt-12" aria-labelledby="explore-selected-work-heading">
+          <h2 id="explore-selected-work-heading" className="font-display text-2xl text-ink">
+            Selected work
+          </h2>
+          <ArchiveCardGrid>
             {selectedWork.map((item) => (
-              <li key={item.slug} className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <Link to={`/work/${item.slug}`} className="font-display text-lg text-ink hover:text-accent">
-                  {item.title}
-                </Link>
-                <p className="max-w-xl text-sm text-ink-muted">{item.summary}</p>
+              <li key={item.slug} className="min-w-0">
+                <ProjectDescriptionCard card={archiveCardFromWork(item)} />
               </li>
             ))}
-          </ul>
+          </ArchiveCardGrid>
         </section>
 
-        <section className="mt-14">
-          <h2 className="font-display text-2xl text-ink">Products</h2>
-          <ul className="mt-6 divide-y divide-rule border-y border-rule">
+        <section className="mt-14" aria-labelledby="explore-products-heading">
+          <h2 id="explore-products-heading" className="font-display text-2xl text-ink">
+            Products
+          </h2>
+          <ArchiveCardGrid>
             {otherProducts.map((item) => (
-              <li key={item.slug} className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <Link to={`/products/${item.slug}`} className="font-display text-lg text-ink hover:text-accent">
-                  {item.title}
-                </Link>
-                <p className="max-w-xl text-sm text-ink-muted">{item.summary}</p>
+              <li key={item.slug} className="min-w-0">
+                <ProjectDescriptionCard card={archiveCardFromProduct(item)} />
               </li>
             ))}
-          </ul>
+          </ArchiveCardGrid>
         </section>
 
-        <section className="mt-14">
-          <h2 className="font-display text-2xl text-ink">Projects</h2>
-          <ul className="mt-6 divide-y divide-rule border-y border-rule">
+        <section className="mt-14" aria-labelledby="explore-projects-heading">
+          <h2 id="explore-projects-heading" className="font-display text-2xl text-ink">
+            Projects
+          </h2>
+          <ArchiveCardGrid>
             {otherProjects.map((item) => (
-              <li key={item.slug} className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <Link
-                  to={
-                    item.relatedWorkSlug
-                      ? `/work/${item.relatedWorkSlug}`
-                      : `/projects#${item.slug}`
-                  }
-                  className="font-display text-lg text-ink hover:text-accent"
-                >
-                  {item.title}
-                </Link>
-                <p className="max-w-xl text-sm text-ink-muted">{item.summary}</p>
+              <li key={item.slug} className="min-w-0">
+                <ProjectDescriptionCard card={archiveCardFromProject(item)} />
               </li>
             ))}
-          </ul>
-          <nav className="mt-6 flex flex-wrap gap-2" aria-label="Full indexes">
+          </ArchiveCardGrid>
+          <nav className="mt-8 flex flex-wrap gap-2" aria-label="Full indexes">
             <Link to="/work" className="btn-action">
               Work
             </Link>

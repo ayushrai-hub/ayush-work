@@ -8,11 +8,13 @@
  * Connects to:
  * - Routed in src/App.tsx as `pow/agentic-ai`; prerendered via STATIC_PAGES.
  * - src/content/agenticPow.ts, src/lib/orbit/simulation.ts, src/components/orbit/*.
+ * - ReadingSurface / copy-block for hero and section prose on the dotted canvas.
  * - src/components/pow/PowNav.tsx. Markdown twin from `renderAgenticPowBody`.
  */
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import { PowNav } from "../components/pow/PowNav";
 import ArchitectureMap from "../components/orbit/ArchitectureMap";
 import ApprovalPanel from "../components/orbit/ApprovalPanel";
@@ -69,7 +71,7 @@ function Section({
         <span className="mr-3 font-mono text-sm text-ink-faint">{number}</span>
         {title}
       </h2>
-      {intro && <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">{intro}</p>}
+      {intro && <p className="copy-block copy-block--flush mt-4">{intro}</p>}
       <div className={intro ? "mt-8" : "mt-6"}>{children}</div>
     </section>
   );
@@ -105,8 +107,10 @@ export default function AgenticPowPage() {
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
             {agenticPow.headline}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-ink-muted">{agenticPow.support}</p>
-          <p className="mt-4 max-w-measure text-sm leading-relaxed text-ink-muted">{agenticPow.status}</p>
+          <ReadingSurface variant="neutral" rail flush className="mt-5">
+            <p className="text-lg leading-relaxed text-ink-muted">{agenticPow.support}</p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-muted">{agenticPow.status}</p>
+          </ReadingSurface>
           <div className="mt-6 flex flex-wrap gap-3">
             <a className="btn-primary" href="#workbench">Explore the agent workbench</a>
             <a className="btn-secondary" href="#architecture">Inspect the architecture</a>
@@ -127,9 +131,11 @@ export default function AgenticPowPage() {
           title="An agent is more than an LLM call."
           intro="Reasoning can propose a step. Execution is a transition the controller allows. A sentence that says a task was created is not evidence. The workbench only treats the task as done after it reads the row back from the fixture store."
         >
-          <ul className="max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
-            {agenticThesis.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          <ReadingSurface variant="warm" flush>
+            <ul className="max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
+              {agenticThesis.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </ReadingSurface>
         </Section>
 
         <Section
@@ -237,7 +243,7 @@ export default function AgenticPowPage() {
                     {item.where === "demonstrated" ? "Shown on this page" : "Needs a backend"}
                   </span>
                 </div>
-                <p className="mt-2 max-w-measure text-sm text-ink-muted">{item.safeguard}</p>
+                <p className="copy-block copy-block--flush mt-2 text-sm">{item.safeguard}</p>
               </li>
             ))}
           </ul>
@@ -256,7 +262,7 @@ export default function AgenticPowPage() {
                   <h3 className="font-display text-lg text-ink">Phase {phase.phase}. {phase.title}</h3>
                   <span className="text-xs text-ink-faint">{phase.status}</span>
                 </div>
-                <p className="mt-2 max-w-measure text-sm text-ink-muted">{phase.detail}</p>
+                <p className="copy-block copy-block--flush mt-2 text-sm">{phase.detail}</p>
               </li>
             ))}
           </ol>
@@ -272,7 +278,7 @@ export default function AgenticPowPage() {
             {related.map((item) => (
               <li key={item.title} className="border-t border-rule pt-6">
                 <h3 className="font-display text-xl text-ink">{item.title}</h3>
-                <p className="mt-2 max-w-measure text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+                <p className="copy-block copy-block--flush mt-2 text-sm">{item.detail}</p>
                 <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                   {item.links.map((link) => (
                     link.href.startsWith("/")
@@ -286,9 +292,11 @@ export default function AgenticPowPage() {
         </Section>
 
         <section id="closing" className="mt-20 scroll-mt-28 border-t border-rule pt-10">
-          <p className="max-w-measure font-display text-2xl leading-snug text-ink">
-            An agent is only as useful as the work it can reliably complete, and the evidence that it completed it.
-          </p>
+          <ReadingSurface variant="green" rail flush>
+            <p className="font-display text-2xl leading-snug text-ink">
+              An agent is only as useful as the work it can reliably complete, and the evidence that it completed it.
+            </p>
+          </ReadingSurface>
           <div className="mt-6">
             <PowNav />
           </div>

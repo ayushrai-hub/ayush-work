@@ -6,8 +6,9 @@
  * the sections in the same editorial type and status language.
  *
  * Connects to:
- * - src/pages/ProductManagementPowPage.tsx and the other components in src/components/pow/.
+ * - src/pages/ProductManagementPowPage.tsx, AiResearchEngineeringPowPage, and other pow notebooks.
  * - Sibling routes linked from `PowLinks`: `/pow/fde`, `/pow/product-management`, and `/pow/ml-engineer`.
+ * - Section intros use `.copy-block` so prose is not raw on the dotted canvas.
  */
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
@@ -206,7 +207,9 @@ export function NotebookSection({
         <span className="mr-3 font-mono text-sm font-normal text-ink-faint">{number}</span>
         {title}
       </h2>
-      {intro ? <p className="mt-3 max-w-measure leading-relaxed text-ink-muted">{intro}</p> : null}
+      {intro ? (
+        <p className="copy-block copy-block--flush mt-3">{intro}</p>
+      ) : null}
       <div className="mt-6">{children}</div>
     </section>
   );

@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
 import UniversalProjectShowcase from "../components/domain/UniversalProjectShowcase";
 import {
@@ -48,9 +49,11 @@ export default function AiEngineeringExperiencePage() {
             dek={page.dek}
           />
 
-          <p className="mt-6 max-w-measure text-base leading-relaxed text-ink-muted">
-            {page.positioning}
-          </p>
+          <ReadingSurface variant="neutral" rail flush className="mt-6">
+            <p className="max-w-measure text-base leading-relaxed text-ink-muted">
+              {page.positioning}
+            </p>
+          </ReadingSurface>
 
           <section className="mt-10" aria-labelledby="ai-exp-highlights">
             <h2 id="ai-exp-highlights" className="sr-only">
@@ -78,10 +81,12 @@ export default function AiEngineeringExperiencePage() {
             aria-labelledby="ai-exp-timeline-heading"
           >
             <SectionHeading title="Professional experience" />
-            <p className="mt-3 max-w-measure text-sm text-ink-muted">
-              Select a role for responsibilities, tools, deliverables, and evidence links.
-              Employment, contracts, and client programs stay labeled separately.
-            </p>
+            <ReadingSurface variant="neutral" flush className="mt-3">
+              <p className="max-w-measure text-sm text-ink-muted">
+                Select a role for responsibilities, tools, deliverables, and evidence links.
+                Employment, contracts, and client programs stay labeled separately.
+              </p>
+            </ReadingSurface>
 
             <div
               className="mt-10 hidden lg:block"
@@ -187,16 +192,18 @@ export default function AiEngineeringExperiencePage() {
 
           <section className="mt-16" aria-labelledby="ai-exp-proof-heading">
             <SectionHeading title="Proof of engineering work" />
-            <p className="mt-3 max-w-measure text-sm text-ink-muted">
-              Canonical public archive for coding evaluation and preference-shaped tasks.
-              Figures below are repository-stated; this is not a reward-model trainer or
-              production PPO/DPO loop.
-            </p>
-            <ul className="mt-6 list-disc space-y-2 pl-5 text-sm text-ink-muted">
-              {page.rlhfProofPoints.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
+            <ReadingSurface variant="neutral" flush className="mt-3">
+              <p className="max-w-measure text-sm text-ink-muted">
+                Canonical public archive for coding evaluation and preference-shaped tasks.
+                Figures below are repository-stated; this is not a reward-model trainer or
+                production PPO/DPO loop.
+              </p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-ink-muted">
+                {page.rlhfProofPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </ReadingSurface>
             <UniversalProjectShowcase
               projects={[openaiRlhfShowcaseCard]}
               className="mt-10 space-y-12"
@@ -219,13 +226,15 @@ export default function AiEngineeringExperiencePage() {
 
           <section className="mt-16" aria-labelledby="ai-exp-caps-heading">
             <SectionHeading title="Engineering capabilities" />
-            <p className="mt-3 max-w-measure text-sm text-ink-muted">
-              Categories map to the{" "}
-              <Link to="/ai-engineering/skills" className="btn-action">
-                Skills &amp; Tools
-              </Link>{" "}
-              directory. Depth and evidence stay on that page and the data dossier.
-            </p>
+            <ReadingSurface variant="neutral" flush className="mt-3">
+              <p className="max-w-measure text-sm text-ink-muted">
+                Categories map to the{" "}
+                <Link to="/ai-engineering/skills" className="btn-action">
+                  Skills &amp; Tools
+                </Link>{" "}
+                directory. Depth and evidence stay on that page and the data dossier.
+              </p>
+            </ReadingSurface>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {page.capabilityGroups.map((group) => (
                 <li

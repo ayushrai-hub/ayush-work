@@ -8,9 +8,11 @@
  * - Routed as `pow/ai-research-engineering` in src/App.tsx. `/pow/ai-research` redirects here.
  * - Prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
  * - Markdown twin from `renderAiResearchBody` in src/lib/agent/markdown.ts.
+ * - ReadingSurface / copy-block for hero and philosophy prose on the dotted canvas.
  * - src/components/pow/ResearchNotebook.tsx, src/content/aiResearchPow.ts, PageSEO.
  */
 import { Link } from "react-router-dom";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import PageSEO from "../components/site/PageSEO";
 import { NotebookSection, StatusMark } from "../components/pow/PmChrome";
 import ResearchNotebook from "../components/pow/ResearchNotebook";
@@ -73,9 +75,11 @@ export default function AiResearchEngineeringPowPage() {
           <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl md:text-[2.75rem]">
             {aiResearchHero.headline}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-muted">{aiResearchHero.support}</p>
-          <p className="mt-4 leading-relaxed text-ink">{aiResearchHero.positioning}</p>
-          <p className="mt-3 leading-relaxed text-ink-muted">{aiResearchHero.supporting}</p>
+          <ReadingSurface variant="neutral" rail flush className="mt-4">
+            <p className="text-lg leading-relaxed text-ink-muted">{aiResearchHero.support}</p>
+            <p className="mt-4 leading-relaxed text-ink">{aiResearchHero.positioning}</p>
+            <p className="mt-3 leading-relaxed text-ink-muted">{aiResearchHero.supporting}</p>
+          </ReadingSurface>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#workbench" className="btn-primary">
               Explore the research workbench
@@ -144,14 +148,16 @@ export default function AiResearchEngineeringPowPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 max-w-measure text-sm text-ink-muted">
-            <StatusMark kind="open" />{" "}
-            <span className="ml-2">
-              Not every question needs a significance test. A deterministic check on a complete fixture does not
-              become more true because a p-value was attached. A sample from a noisy process does need a statement
-              of uncertainty. The method follows the question, the data, and the measurement, rather than a default test.
-            </span>
-          </p>
+          <ReadingSurface variant="blue" flush className="mt-4">
+            <p className="max-w-measure text-sm text-ink-muted">
+              <StatusMark kind="open" />{" "}
+              <span className="ml-2">
+                Not every question needs a significance test. A deterministic check on a complete fixture does not
+                become more true because a p-value was attached. A sample from a noisy process does need a statement
+                of uncertainty. The method follows the question, the data, and the measurement, rather than a default test.
+              </span>
+            </p>
+          </ReadingSurface>
         </NotebookSection>
 
         <div id="workbench">

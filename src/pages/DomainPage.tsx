@@ -30,6 +30,8 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
+import MediaFrame from "../components/editorial/MediaFrame";
 import SectionHeading from "../components/editorial/SectionHeading";
 import MediaGallery from "../components/editorial/MediaGallery";
 import VideoEmbed from "../components/editorial/VideoEmbed";
@@ -260,7 +262,7 @@ export default function DomainPage() {
         {children.length > 0 && (
           <section className="mb-14">
             <SectionHeading title="In this section" />
-            <ul className="max-w-measure divide-y divide-rule border-y border-rule">
+            <ul className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
               {children.map((child) => (
                 <li key={child.path}>
                   <Link
@@ -291,9 +293,11 @@ export default function DomainPage() {
                 >
                   Skills &amp; tools (card view)
                 </h2>
-                <p className="mt-2 max-w-measure text-sm text-ink-muted">
-                  Same card language as GTM Skills &amp; Tools. The full evidence table stays below.
-                </p>
+                <ReadingSurface variant="neutral" flush className="mt-2">
+                  <p className="max-w-measure text-sm text-ink-muted">
+                    Same card language as GTM Skills &amp; Tools. The full evidence table stays below.
+                  </p>
+                </ReadingSurface>
               </div>
               <Link to="/ai-engineering/skills" className="btn-primary">
                 Open skills directory
@@ -331,10 +335,12 @@ export default function DomainPage() {
         {page.skillsTable.length > 0 && (
           <section id="domain-skills" className="mt-14 scroll-mt-24">
             <SectionHeading number="02" title="Table of skills & engineering depth" />
-            <p className="mb-5 max-w-measure text-sm text-ink-muted">
-              Every skill listed below names the category, tools, repository or role proof, and the
-              engineering trade-off accepted in code.
-            </p>
+            <ReadingSurface variant="neutral" flush className="mb-5">
+              <p className="max-w-measure text-sm text-ink-muted">
+                Every skill listed below names the category, tools, repository or role proof, and the
+                engineering trade-off accepted in code.
+              </p>
+            </ReadingSurface>
             <div className="overflow-x-auto border border-rule">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
@@ -385,10 +391,12 @@ export default function DomainPage() {
         {page.coreBenchmarks.length > 0 && (
           <section id="domain-benchmarks" className="mt-16 scroll-mt-24">
             <SectionHeading number="03" title="Core domain benchmarks, harnesses & specs" />
-            <p className="mb-5 max-w-measure text-sm text-ink-muted">
-              Direct links to the evaluation benchmarks, scoring engines, or verification harnesses
-              for this domain: what each does, its category, verifiable metrics, and trade-offs.
-            </p>
+            <ReadingSurface variant="neutral" flush className="mb-5">
+              <p className="max-w-measure text-sm text-ink-muted">
+                Direct links to the evaluation benchmarks, scoring engines, or verification harnesses
+                for this domain: what each does, its category, verifiable metrics, and trade-offs.
+              </p>
+            </ReadingSurface>
             <div className="overflow-x-auto border border-rule">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
@@ -434,10 +442,12 @@ export default function DomainPage() {
         {page.solutions.length > 0 && (
           <section id="domain-solutions" className="mt-16 scroll-mt-24">
             <SectionHeading number="04" title="Scalable solutions & live proof of work" />
-            <p className="mb-6 max-w-measure text-sm text-ink-muted">
-              In plain terms: what we built, how it works under the hood, why we built it, where it
-              runs, who uses it, the verified impact, and the trade-offs we accepted.
-            </p>
+            <ReadingSurface variant="neutral" flush className="mb-6">
+              <p className="max-w-measure text-sm text-ink-muted">
+                In plain terms: what we built, how it works under the hood, why we built it, where it
+                runs, who uses it, the verified impact, and the trade-offs we accepted.
+              </p>
+            </ReadingSurface>
             <ol className="space-y-12">
               {page.solutions.map((sol, idx) => {
                 const visuals = sol.visualSlug ? getRecordVisuals(sol.visualSlug) : undefined;
@@ -482,10 +492,12 @@ export default function DomainPage() {
                       </div>
                     </div>
 
-                    <p className="mt-3 text-sm text-ink-muted">
-                      <span className="label mr-2">Trade-off</span>
-                      {sol.tradeoff}
-                    </p>
+                    <ReadingSurface variant="warm" flush className="mt-3">
+                      <p className="text-sm text-ink-muted">
+                        <span className="label mr-2">Trade-off</span>
+                        {sol.tradeoff}
+                      </p>
+                    </ReadingSurface>
 
                     {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (
                       <div className="mt-6 grid gap-6 lg:grid-cols-2">
@@ -619,24 +631,30 @@ export default function DomainPage() {
         {page.sections.map((section) => (
           <section key={section.heading} className="mt-12 max-w-measure">
             <h2 className="font-display text-2xl text-ink">{section.heading}</h2>
-            <Prose className="mt-4">
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="mt-4 first:mt-0">
-                  {paragraph}
-                </p>
-              ))}
-            </Prose>
+            <ReadingSurface variant="neutral" rail flush className="mt-4">
+              <Prose>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="mt-4 first:mt-0">
+                    {paragraph}
+                  </p>
+                ))}
+              </Prose>
+            </ReadingSurface>
             {section.diagram && (
-              <pre className="mt-4 overflow-x-auto border border-rule bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
-                {section.diagram}
-              </pre>
+              <MediaFrame aspect="auto" className="mt-4 overflow-hidden">
+                <pre className="overflow-x-auto bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
+                  {section.diagram}
+                </pre>
+              </MediaFrame>
             )}
             {section.bullets && (
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-muted">
-                {section.bullets.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <ReadingSurface variant="blue" flush className="mt-4">
+                <ul className="list-disc space-y-2 pl-5 text-ink-muted">
+                  {section.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </ReadingSurface>
             )}
           </section>
         ))}
@@ -644,16 +662,18 @@ export default function DomainPage() {
         {page.path === "/experience" && (
           <section className="mt-14">
             <SectionHeading title="Roles" />
-            <ul className="max-w-measure">
+            <ul className="grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
               {experience.map((role) => (
-                <li id={role.slug} key={role.slug} className="scroll-mt-24 border-t border-rule py-6">
-                  <h3 className="font-display text-xl text-ink">{role.title}</h3>
-                  <p className="meta-row mt-1">
-                    <span>{role.organization}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{role.location}</span>
-                  </p>
-                  <p className="mt-3 text-ink-muted leading-relaxed">{role.narrative}</p>
+                <li id={role.slug} key={role.slug} className="min-w-0 scroll-mt-24">
+                  <ReadingSurface variant="neutral" rail flush>
+                    <h3 className="font-display text-xl text-ink">{role.title}</h3>
+                    <p className="meta-row mt-1">
+                      <span>{role.organization}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{role.location}</span>
+                    </p>
+                    <p className="mt-3 text-ink-muted leading-relaxed">{role.narrative}</p>
+                  </ReadingSurface>
                 </li>
               ))}
             </ul>
@@ -663,7 +683,7 @@ export default function DomainPage() {
         {page.path === "/open-source" && (
           <section className="mt-14">
             <SectionHeading title="Repositories already linked from this site" />
-            <ul className="max-w-measure divide-y divide-rule border-y border-rule">
+            <ul className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
               {repos.map((repo) => (
                 <li key={repo.href} className="py-4">
                   <a
@@ -683,7 +703,7 @@ export default function DomainPage() {
 
         <section id="domain-evidence" className="mt-14 scroll-mt-24">
           <SectionHeading number="07" title="Evidence" />
-          <ul className="max-w-measure divide-y divide-rule border-y border-rule">
+          <ul className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
             {page.evidence.map((item) => (
               <li key={`${item.href}-${item.label}`} className="py-4">
                 <CrumbLink href={item.href}>{item.label}</CrumbLink>
@@ -713,7 +733,11 @@ export default function DomainPage() {
               {page.reading.map((item) => (
                 <li key={item.href}>
                   <CrumbLink href={item.href}>{item.label}</CrumbLink>
-                  {item.note && <p className="mt-1 text-sm text-ink-muted">{item.note}</p>}
+                  {item.note && (
+                    <ReadingSurface variant="neutral" flush className="mt-1">
+                      <p className="text-sm text-ink-muted">{item.note}</p>
+                    </ReadingSurface>
+                  )}
                 </li>
               ))}
             </ul>
@@ -723,11 +747,13 @@ export default function DomainPage() {
         {page.gaps.length > 0 && (
           <section className="mt-14">
             <SectionHeading title="Gaps" />
-            <ul className="max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
-              {page.gaps.map((gap) => (
-                <li key={gap}>{gap}</li>
-              ))}
-            </ul>
+            <ReadingSurface variant="rose" flush>
+              <ul className="max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
+                {page.gaps.map((gap) => (
+                  <li key={gap}>{gap}</li>
+                ))}
+              </ul>
+            </ReadingSurface>
           </section>
         )}
 

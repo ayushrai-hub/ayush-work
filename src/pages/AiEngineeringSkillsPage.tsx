@@ -34,7 +34,7 @@ export default function AiEngineeringSkillsPage() {
             title="Skills & Tools"
             dek={`${aiEngToolGroups.length} categories · ${toolCount} tools. Logos are vendor marks. Status labels stay honest: Built with (public code), Used, or Experimented.`}
           />
-          <p className="mb-2 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-2 text-sm">
             Prefer the{" "}
             <Link to="/ai-engineering/data" className="btn-action">
               Data &amp; Projects dossier

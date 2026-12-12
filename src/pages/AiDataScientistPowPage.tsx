@@ -8,9 +8,11 @@
  * Connects to:
  * - Routed as `pow/ai-data-scientist` in src/App.tsx. Prerendered in src/lib/publicRoutes.ts.
  * - src/components/pow/ds/InsightLab.tsx and src/components/pow/PowNav.tsx.
+ * - ReadingSurface / copy-block for hero and philosophy prose on the dotted canvas.
  * - src/content/aiDataScientist.ts. Markdown twin from `renderAiDataScientistBody`.
  */
 import { Link } from "react-router-dom";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import PageSEO from "../components/site/PageSEO";
 import { PowNav } from "../components/pow/PowNav";
 import InsightLab from "../components/pow/ds/InsightLab";
@@ -67,16 +69,18 @@ export default function AiDataScientistPowPage() {
         <h1 className="mt-3 max-w-measure font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
           Find the signal. Test the assumption. Make the decision.
         </h1>
-        <p className="mt-5 max-w-measure text-lg leading-relaxed text-ink-muted">
+        <p className="copy-block copy-block--flush mt-5 text-lg">
           I build data-driven solutions by combining rigorous analysis, predictive modeling,
           evaluation, and practical decision-making.
         </p>
-        <p className="mt-4 max-w-measure leading-relaxed text-ink-muted">
-          I turn data into evidence, models into decisions, and experiments into measurable learning.
-          I combine statistical reasoning, machine learning, experimentation, and software engineering
-          to investigate complex problems and build data-driven systems. The workbench below is a
-          synthetic demonstration of that stance. The project notes say only what the repositories support.
-        </p>
+        <ReadingSurface variant="neutral" rail flush className="mt-4">
+          <p className="leading-relaxed text-ink-muted">
+            I turn data into evidence, models into decisions, and experiments into measurable learning.
+            I combine statistical reasoning, machine learning, experimentation, and software engineering
+            to investigate complex problems and build data-driven systems. The workbench below is a
+            synthetic demonstration of that stance. The project notes say only what the repositories support.
+          </p>
+        </ReadingSurface>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#workbench" className="btn-primary">
             Explore the data science workbench
@@ -96,27 +100,31 @@ export default function AiDataScientistPowPage() {
           <PowNav />
         </div>
 
-        <section className="mt-16 max-w-measure" aria-labelledby="philosophy">
+        <section className="mt-16" aria-labelledby="philosophy">
           <h2 id="philosophy" className="font-display text-2xl text-ink md:text-3xl">
             A model is only as useful as the decision it improves.
           </h2>
-          <p className="mt-4 leading-relaxed text-ink-muted">
-            Question, then data, then validation, exploration, a hypothesis, a baseline, a model,
-            an evaluation, an error analysis, a decision, and monitoring. The objective has to be
-            named before the model is chosen. A flexible model does not repair an unclear decision.
-          </p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-muted">
-            <li>Description says what happened in the sample. Prediction says what the fit expects on new rows from the same process.</li>
-            <li>A prediction is not a causal effect. Correlation is not causation.</li>
-            <li>A small p-value is not practical importance.</li>
-            <li>Training fit is not generalization. Accuracy, or a low error, is not the same as a better decision.</li>
-            <li>A forecast is not a recommendation. Someone still has to choose, under constraints the forecast does not know.</li>
-          </ul>
-          <p className="mt-4 leading-relaxed text-ink-muted">
-            I am not claiming a research record in every method this page names. Where the repository
-            has the work, the note says so. Everywhere else, the label is synthetic or proposed.
-            A model does not replace judgment about what the decision is allowed to do.
-          </p>
+          <ReadingSurface variant="warm" rail flush className="mt-4">
+            <div className="max-w-measure space-y-4 text-ink-muted leading-relaxed">
+              <p>
+                Question, then data, then validation, exploration, a hypothesis, a baseline, a model,
+                an evaluation, an error analysis, a decision, and monitoring. The objective has to be
+                named before the model is chosen. A flexible model does not repair an unclear decision.
+              </p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>Description says what happened in the sample. Prediction says what the fit expects on new rows from the same process.</li>
+                <li>A prediction is not a causal effect. Correlation is not causation.</li>
+                <li>A small p-value is not practical importance.</li>
+                <li>Training fit is not generalization. Accuracy, or a low error, is not the same as a better decision.</li>
+                <li>A forecast is not a recommendation. Someone still has to choose, under constraints the forecast does not know.</li>
+              </ul>
+              <p>
+                I am not claiming a research record in every method this page names. Where the repository
+                has the work, the note says so. Everywhere else, the label is synthetic or proposed.
+                A model does not replace judgment about what the decision is allowed to do.
+              </p>
+            </div>
+          </ReadingSurface>
         </section>
 
         <InsightLab />
@@ -125,7 +133,7 @@ export default function AiDataScientistPowPage() {
           <h2 id="projects" className="font-display text-2xl text-ink md:text-3xl">
             Repositories I inspected
           </h2>
-          <p className="mt-4 max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush mt-4">
             Each note is labeled. An inspected repository is code I opened. A published note repeats
             a record already on this site. A limited claim is someone else’s design or a system that
             is not a statistical result. Not found means I did not locate the project.
@@ -139,7 +147,7 @@ export default function AiDataScientistPowPage() {
                     {item.status}
                   </span>
                 </div>
-                <p className="mt-3 max-w-measure leading-relaxed text-ink-muted">{item.body}</p>
+                <p className="copy-block copy-block--flush mt-3">{item.body}</p>
                 {item.href && (
                   <p className="mt-2 text-sm">
                     <External href={item.href}>{item.href.startsWith("/") ? "On this site" : "Repository or live page"}</External>

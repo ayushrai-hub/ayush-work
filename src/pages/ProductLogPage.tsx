@@ -51,7 +51,7 @@ export default function ProductLogPage() {
         />
 
         {entries.length === 0 ? (
-          <p className="max-w-measure text-ink-muted leading-relaxed">
+          <p className="copy-block copy-block--flush max-w-measure text-ink-muted leading-relaxed">
             No verified build-log entries yet. A date is added only when a
             repository commit, a dated document, or another record supports it.
           </p>

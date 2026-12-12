@@ -2,15 +2,16 @@
  * Shared opportunity CTA: contact, resume, and Calendly for hiring and freelance paths.
  *
  * Renders a short prompt plus links that already exist on `/contact` and in `person`.
- * Used on domain dossiers, case studies, and About so conversion actions stay consistent.
+ * Prompt sits on a green reading surface so it is not raw on the dotted canvas.
  *
  * Connects to:
- * - DomainPage, WorkDetailPage, AboutPage.
- * - Depends on `person` from src/content.
+ * - DomainPage, WorkDetailPage, AboutPage, and other opportunity pages.
+ * - Depends on `person` from src/content; ReadingSurface for Layer-2 chrome.
  * - Shared `.btn` / `.btn-action` design system in src/index.css
  */
 
 import { Link } from "react-router-dom";
+import ReadingSurface from "../editorial/ReadingSurface";
 import { person } from "../../content";
 
 /** Props for the CTA block. `prompt` is one sentence of context for the page. */
@@ -29,7 +30,9 @@ export default function ContactCta({ title = "Next step", prompt }: ContactCtaPr
   return (
     <section className="mt-14 border-t border-rule pt-8">
       <h2 className="font-display text-2xl text-ink">{title}</h2>
-      <p className="mt-3 max-w-measure text-ink-muted">{prompt}</p>
+      <ReadingSurface variant="green" rail flush className="mt-3">
+        <p className="max-w-measure text-ink-muted leading-relaxed">{prompt}</p>
+      </ReadingSurface>
       <nav
         className="mt-5 flex flex-wrap items-center gap-2"
         aria-label="Opportunity actions"

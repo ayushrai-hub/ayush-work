@@ -16,6 +16,8 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
+import ReadingSurface from "../components/editorial/ReadingSurface";
+import HighlightedInsight from "../components/editorial/HighlightedInsight";
 import SectionHeading from "../components/editorial/SectionHeading";
 import MediaGallery from "../components/editorial/MediaGallery";
 import VideoEmbed from "../components/editorial/VideoEmbed";
@@ -38,43 +40,44 @@ export default function HowIWorkPage() {
           updated={pageUpdatedAt("how-i-work")}
         />
 
-        <Prose className="mt-8">
-          {howIWork.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </Prose>
+        <ReadingSurface variant="neutral" rail flush className="mt-8">
+          <Prose>
+            {howIWork.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </Prose>
+        </ReadingSurface>
 
-        <blockquote className="mt-10 max-w-measure border-l-2 border-accent pl-6">
-          <p className="font-display text-xl text-ink leading-snug">
-            {howIWork.universalBuilderSummary}
-          </p>
-        </blockquote>
+        <HighlightedInsight className="mt-10 max-w-measure font-display text-xl text-ink leading-snug">
+          {howIWork.universalBuilderSummary}
+        </HighlightedInsight>
 
         <section id="learning-approach" className="mt-16 scroll-mt-24 border-t border-rule pt-12">
           <SectionHeading
             number="01"
             title="How I learn unfamiliar technology fast"
           />
-          <Prose>
-            <p>
-              Fast startup work rewards people who can step into an unfamiliar stack, understand the
-              real constraint quickly, and ship an accurate solution instead of a fragile hack. This
-              is the loop I run when picking up something new.
-            </p>
-          </Prose>
-          <ol className="mt-8 max-w-measure space-y-8">
+          <ReadingSurface variant="warm" flush>
+            <Prose>
+              <p>
+                Fast startup work rewards people who can step into an unfamiliar stack, understand the
+                real constraint quickly, and ship an accurate solution instead of a fragile hack. This
+                is the loop I run when picking up something new.
+              </p>
+            </Prose>
+          </ReadingSurface>
+          <ol className="mt-8 max-w-measure space-y-6">
             {howIWork.learningPlaybook.map((item) => (
-              <li
-                key={item.step}
-                className="border-t border-rule pt-6"
-              >
-                <p className="font-mono text-xs text-ink-faint">{item.step}</p>
-                <h3 className="mt-1 font-display text-2xl text-ink">{item.title}</h3>
-                <p className="mt-2 text-ink-muted leading-relaxed">{item.summary}</p>
-                <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                  <span className="label mr-2">In practice</span>
-                  {item.inPractice}
-                </p>
+              <li key={item.step}>
+                <ReadingSurface variant="blue" flush>
+                  <p className="font-mono text-xs text-ink-faint">{item.step}</p>
+                  <h3 className="mt-1 font-display text-2xl text-ink">{item.title}</h3>
+                  <p className="mt-2 text-ink-muted leading-relaxed">{item.summary}</p>
+                  <p className="mt-3 text-sm text-ink-muted leading-relaxed">
+                    <span className="label mr-2">In practice</span>
+                    {item.inPractice}
+                  </p>
+                </ReadingSurface>
               </li>
             ))}
           </ol>
@@ -86,19 +89,21 @@ export default function HowIWorkPage() {
             title="Books, articles, engineering blogs & business context"
             link={{ to: "/now", label: "Current reading on /now" }}
           />
-          <Prose>
-            <p>
-              I read continuously—books, engineering blogs, technical articles, and primary specs—so
-              each build starts with stronger pattern recognition. Reading is paired with business
-              and user-experience judgment: knowing why a workflow stalls matters as much as knowing
-              which library to import.
-            </p>
-          </Prose>
+          <ReadingSurface variant="neutral" flush>
+            <Prose>
+              <p>
+                I read continuously—books, engineering blogs, technical articles, and primary specs—so
+                each build starts with stronger pattern recognition. Reading is paired with business
+                and user-experience judgment: knowing why a workflow stalls matters as much as knowing
+                which library to import.
+              </p>
+            </Prose>
+          </ReadingSurface>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {howIWork.readingHabits.map((habit) => (
               <div
                 key={habit.category}
-                className="border border-rule bg-paper-elevated p-5"
+                className="gtm-stage gtm-stage--discovery border p-5"
               >
                 <h3 className="font-display text-lg text-ink">{habit.category}</h3>
                 <p className="mt-2 text-sm text-ink-muted leading-relaxed">{habit.focus}</p>
@@ -116,19 +121,21 @@ export default function HowIWorkPage() {
             title="As a person & teammate: high agency, feedback, iteration"
             link={{ to: "/principles", label: "Working principles" }}
           />
-          <Prose>
-            <p>
-              A portfolio of finished screens hides the part teams actually live with every day:
-              how someone communicates under pressure, responds to critique, owns ambiguity, and
-              iterates until the experience feels right.
-            </p>
-          </Prose>
+          <ReadingSurface variant="warm" rail flush>
+            <Prose>
+              <p>
+                A portfolio of finished screens hides the part teams actually live with every day:
+                how someone communicates under pressure, responds to critique, owns ambiguity, and
+                iterates until the experience feels right.
+              </p>
+            </Prose>
+          </ReadingSurface>
           <ul className="mt-8 grid gap-6 md:grid-cols-2">
             {howIWork.teamAndPersonality.map((trait) => (
               <li
                 key={trait.slug}
                 id={trait.slug}
-                className="scroll-mt-24 border border-rule bg-paper-elevated p-6"
+                className="gtm-stage gtm-stage--agents scroll-mt-24 border p-6"
               >
                 <h3 className="font-display text-xl text-ink">{trait.title}</h3>
                 <p className="mt-2 font-medium text-sm text-ink">{trait.headline}</p>
@@ -148,12 +155,14 @@ export default function HowIWorkPage() {
             title="Live work snapshots & visual proof"
             link={{ to: "/work", label: "All case studies" }}
           />
-          <Prose>
-            <p>
-              Real screens from live products, operator consoles, and client builds—plus a ready
-              drop-in slot for ongoing build snapshots, architecture sketches, and team moments.
-            </p>
-          </Prose>
+          <ReadingSurface variant="neutral" flush>
+            <Prose>
+              <p>
+                Real screens from live products, operator consoles, and client builds—plus a ready
+                drop-in slot for ongoing build snapshots, architecture sketches, and team moments.
+              </p>
+            </Prose>
+          </ReadingSurface>
           <div className="mt-8 max-w-4xl">
             <MediaGallery
               items={howIWork.liveWorkImages}
@@ -168,13 +177,15 @@ export default function HowIWorkPage() {
             number="05"
             title="Videos & live walkthroughs (YouTube, Loom, Vimeo)"
           />
-          <Prose>
-            <p>
-              Short, direct recordings of live builds, product decisions, and how I think out loud—so
-              you can see the person and the working style, not just static copy. Each slot accepts a
-              YouTube, Loom, or Vimeo link directly.
-            </p>
-          </Prose>
+          <ReadingSurface variant="neutral" flush>
+            <Prose>
+              <p>
+                Short, direct recordings of live builds, product decisions, and how I think out loud—so
+                you can see the person and the working style, not just static copy. Each slot accepts a
+                YouTube, Loom, or Vimeo link directly.
+              </p>
+            </Prose>
+          </ReadingSurface>
           <div className="mt-8 space-y-10">
             {howIWork.liveWorkVideos.map((video) => (
               <div

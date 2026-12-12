@@ -8,14 +8,16 @@
  * Connects to:
  * - Routed in src/App.tsx as `pow/revops-engineering`.
  * - src/components/pow/revops/RevopsWorkbench.tsx and src/components/pow/PowNav.tsx.
+ * - ReadingSurface / copy-block for hero and section prose on the dotted canvas.
  * - Content in src/content/revopsPow.ts. Markdown twin via `renderRevopsBody`.
  */
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import MediaGallery from "../components/editorial/MediaGallery";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import PageSEO from "../components/site/PageSEO";
 import { PowNav } from "../components/pow/PowNav";
 import RevopsWorkbench from "../components/pow/revops/RevopsWorkbench";
-import MediaGallery from "../components/editorial/MediaGallery";
 import {
   REVOPS_DESCRIPTION,
   REVOPS_PATH,
@@ -102,9 +104,11 @@ export default function RevopsPowPage() {
         <h1 className="mt-3 max-w-measure font-display text-3xl text-ink sm:text-4xl md:text-[2.75rem]">
           {revopsHero.headline}
         </h1>
-        <p className="mt-4 max-w-measure text-lg text-ink-muted">{revopsHero.support}</p>
-        <p className="mt-4 max-w-measure text-ink">{revopsHero.positioning}</p>
-        <p className="mt-3 max-w-measure text-ink-muted">{revopsHero.supporting}</p>
+        <ReadingSurface variant="neutral" rail flush className="mt-4">
+          <p className="text-lg text-ink-muted">{revopsHero.support}</p>
+          <p className="mt-4 text-ink">{revopsHero.positioning}</p>
+          <p className="mt-3 text-ink-muted">{revopsHero.supporting}</p>
+        </ReadingSurface>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#workbench" className="btn-primary">
             Explore the revenue workbench
@@ -131,25 +135,27 @@ export default function RevopsPowPage() {
         </div>
 
         <Section id="thesis" number="B" title="Revenue operations is a systems problem.">
-          <p className="max-w-measure text-ink-muted">
-            A revenue workflow fails in the handoff between records, not only in the conversation. The job of this engineering is to make that handoff observable, consistent, and recoverable. A new tool does not, by itself, produce revenue.
-          </p>
-          <ul className="mt-4 max-w-measure space-y-2 text-ink-muted">
-            {revopsBreaks.map((line) => (
-              <li key={line} className="-indent-4 pl-4">
-                <span aria-hidden="true">– </span>
-                {line}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 max-w-measure text-ink-muted">
-            Data quality changes what a workflow is allowed to do. Workflow reliability changes whether the activity exists once. Revenue visibility is the recount of those rows, not a second set of numbers.
-          </p>
+          <ReadingSurface variant="warm" rail flush>
+            <p>
+              A revenue workflow fails in the handoff between records, not only in the conversation. The job of this engineering is to make that handoff observable, consistent, and recoverable. A new tool does not, by itself, produce revenue.
+            </p>
+            <ul className="mt-4 max-w-measure space-y-2 text-ink-muted">
+              {revopsBreaks.map((line) => (
+                <li key={line} className="-indent-4 pl-4">
+                  <span aria-hidden="true">– </span>
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4">
+              Data quality changes what a workflow is allowed to do. Workflow reliability changes whether the activity exists once. Revenue visibility is the recount of those rows, not a second set of numbers.
+            </p>
+          </ReadingSurface>
         </Section>
 
         <Section id="workbench" number="C" title={`${revopsHero.projectName}, ${revopsHero.projectLine}`}>
-          <p className="max-w-measure text-ink-muted">{revopsHero.nameNote}</p>
-          <p className="mt-3 max-w-measure text-sm text-ink-faint">
+          <p className="copy-block copy-block--flush">{revopsHero.nameNote}</p>
+          <p className="copy-block copy-block--flush mt-3 text-sm text-ink-faint">
             Synthetic data. Simulated enrichment and CRM. Proposed production controls are labeled below and are not running.
           </p>
           <div className="mt-8">
@@ -158,67 +164,67 @@ export default function RevopsPowPage() {
         </Section>
 
         <Section id="ingestion" number="D" title="Data ingestion and normalization">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             The fixture mixes website demo requests, CSV imports, event registrations, product signups, referrals, and a stale enrichment file. Each row keeps its source and its raw field names. <code>company</code> and <code>organization_name</code> become account name. <code>email_address</code> and <code>work_email</code> become email. <code>job_role</code> and <code>title</code> become job title. Whitespace and domains are normalized. An email is checked for shape only. That is not a deliverability check, and a failed row stays in the table with its issues.
           </p>
         </Section>
 
         <Section id="dedupe" number="E" title="Deduplication and entity resolution">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Contact deduplication and account resolution are different decisions. An exact email can be merged after a click. The same domain with two people is an account match and the merge control stays disabled. Similar company names on different domains stay apart. Shared inboxes are flagged. The match number is a heuristic total of those rules, not a probability. A merge records which field was kept, which was dropped, and which source it came from.
           </p>
         </Section>
 
         <Section id="enrichment" number="F" title="Enrichment and data freshness">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Enrichment on this page reads a local fixture. Each proposal shows the current value, the fixture value, the source, the timestamp, a reliability label, freshness, and whether the two values conflict. A stale fixture does not overwrite a newer inbound value unless you accept it. Failed, rate-limited, and missing providers return a review row and no invented company facts. A production adapter would also need a contract, permission, a cache, a cost limit, and provenance. None of those calls run here.
           </p>
         </Section>
 
         <Section id="scoring" number="G" title="Lead qualification and scoring">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Fit, intent, engagement, and data confidence are four numbers. Missing fields lower confidence. They are not filled in. The band is an illustrative reading of the first three, and it is labeled low confidence when confidence is under 60. Changing the industry or size weight changes fit immediately. The score is a way to order review. It is not evidence that a prospect will buy.
           </p>
         </Section>
 
         <Section id="routing" number="H" title="Routing engine">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Rules run in order: validation, existing owner, industry specialization, company size, territory, then confidence. Every rule is listed as matched or not, and only one is applied. An unavailable owner becomes a review, with no substitute. A country outside the demo territories stays unassigned. The representatives are fictional.
           </p>
         </Section>
 
         <Section id="crm" number="I" title="CRM synchronization">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             The adapter is an interface in the browser. It maps the canonical row onto a local account, chooses create or update from the domain and email, and writes only after the confirmation checkbox. A second write of the same prospect is rejected by the idempotency key. A lifecycle that would move backward is a conflict. A partial write names the field that failed. Rate limits defer twice and then stop. Nothing is sent to a CRM vendor.
           </p>
         </Section>
 
         <Section id="workflow" number="J" title="Workflow automation">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Run workflow walks one selected row: validate, normalize, resolve, qualify, assign, preview, apply, create one follow-up, record the activity, and verify the stored row. Missing required fields fail the run. A shared inbox, low confidence, or an unassigned owner waits. An unconfirmed write waits. A failed or partial write skips the task. A second run does not create a second task. The step list is the result of that function, not a drawing.
           </p>
         </Section>
 
         <Section id="failures" number="K" title="Workflow reliability and failure lab">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             The eight scenarios are deterministic: a duplicate delivery, a CRM rate limit, two routing rules that disagree, a row with required fields missing, a stale enrichment value, a partial CRM update, a retried follow-up task, and a dashboard total that does not match the recount. Each one prints the steps it actually ran.
           </p>
         </Section>
 
         <Section id="analytics" number="L" title="Revenue analytics">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Every figure in the workbench is counted from the current synthetic rows, the merges, the workflow runs, and the simulated writes. The definition sits under the number. Selecting a metric filters the table to the rows in that denominator. There is no customer revenue, no conversion lift, and no sales performance in these counts.
           </p>
         </Section>
 
         <Section id="funnel" number="M" title="Funnel and attribution">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Lifecycle names are configured for this demo: inquiry, lead, marketing-qualified, sales-qualified, opportunity, closed won, and closed lost. Another company would configure different names. The source table is first-touch association because each fixture row has one source. Last-touch, multi-touch, campaign credit, pipeline source, and revenue influence are different questions, and none of them is a cause. Rows with no source would be counted as unresolved rather than assigned to a channel. There is no acquisition cost and no return on ad spend.
           </p>
         </Section>
 
         <Section id="architecture" number="N" title="GTM system architecture">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             Ingestion and enrichment can be asynchronous. Validation, identity, qualification, and routing should finish before a write is offered. The CRM is a system of record for the fields it owns, not for every upstream fact. Provenance stays with the source that produced the value.
           </p>
           <div className="mt-4 flex flex-wrap gap-2" role="list">
@@ -241,13 +247,13 @@ export default function RevopsPowPage() {
             <p className="mt-2 text-ink-muted">Outputs: {node.outputs}</p>
             <p className="mt-2 text-ink-muted">Failure mode: {node.failure}</p>
           </div>
-          <p className="mt-4 max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mt-4 text-sm">
             An event-driven design helps when a form or a webhook should start work immediately, and only if each event has an idempotency key. A nightly file drop can use the same canonical model on a schedule.
           </p>
         </Section>
 
         <Section id="contracts" number="O" title="Data model and system contracts">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             These are illustrative contracts for the frontend phase. A stable id, an external id, field provenance, timestamps, a schema version, and an idempotency key are the parts a later service would have to keep. This page does not claim that service exists.
           </p>
           <div className="mt-4 space-y-4">
@@ -276,7 +282,7 @@ export default function RevopsPowPage() {
         </Section>
 
         <Section id="testing" number="Q" title="Testing and observability">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             The list below is the result of running the simulation checks in this page load. A production system would also watch stale rows, a jump in the duplicate rate, routing exceptions, and a metric that no longer matches its recount.
           </p>
           <ul className="mt-4 space-y-2">
@@ -291,21 +297,21 @@ export default function RevopsPowPage() {
         </Section>
 
         <Section id="governance" number="R" title="Security, privacy, and governance">
-          <p className="max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush">
             A production version would need least-privilege CRM access, separate credentials, an audit trail, a retention limit, a tenant boundary, provider terms, and a record of consent before any message. High-impact writes would wait for approval. This page does none of that: it is a frontend simulation, it stores nothing on a server, and it sends no email.
           </p>
         </Section>
 
         <Section id="case-study" number="S" title="Primary case study: Revenue Intelligence Engine">
-          <p className="max-w-measure text-ink-muted">{revopsCaseStudy.problem}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.flow}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.architecture}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.presentation}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.synthetic}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.complete}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.missing}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.next}</p>
-          <p className="mt-3 max-w-measure text-ink-muted">{revopsCaseStudy.checked}</p>
+          <p className="copy-block copy-block--flush">{revopsCaseStudy.problem}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.flow}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.architecture}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.presentation}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.synthetic}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.complete}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.missing}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.next}</p>
+          <p className="copy-block copy-block--flush mt-3">{revopsCaseStudy.checked}</p>
           {engineVisuals && engineVisuals.gallery.length > 0 && (
             <div className="mt-6 max-w-3xl">
               <MediaGallery
@@ -329,46 +335,48 @@ export default function RevopsPowPage() {
         </Section>
 
         <Section id="related" number="T" title="Related projects">
-          <ul className="max-w-measure space-y-4 text-ink-muted">
-            <li>
-              <Link to="/products/revenueroles" className="btn-action text-ink">RevenueRoles</Link>
-              {" "}
-              {revenueRoles!.summary} It is relevant here as ingestion, normalization, and conservative deduplication of job postings. It is not a CRM.
-            </li>
-            <li>
-              <Link to="/work/revenue-intelligence-engine" className="btn-action text-ink">Revenue Intelligence Engine</Link>
-              {" "}
-              {engine!.summary}
-            </li>
-            {gtmStrato && (
+          <ReadingSurface variant="neutral" flush>
+            <ul className="max-w-measure space-y-4 text-ink-muted">
               <li>
-                <Link to="/work/gtm-strato" className="btn-action text-ink">GTM-Strato (ICP Finder)</Link>
+                <Link to="/products/revenueroles" className="btn-action text-ink">RevenueRoles</Link>
                 {" "}
-                {gtmStrato.summary}
+                {revenueRoles!.summary} It is relevant here as ingestion, normalization, and conservative deduplication of job postings. It is not a CRM.
               </li>
-            )}
-            {aiworksLeads && (
               <li>
-                <Link to="/work/aiworks-leads" className="btn-action text-ink">AIworks Lead Research &amp; Qualification Pipeline</Link>
+                <Link to="/work/revenue-intelligence-engine" className="btn-action text-ink">Revenue Intelligence Engine</Link>
                 {" "}
-                {aiworksLeads.summary}
+                {engine!.summary}
               </li>
-            )}
-            <li>
-              <Link to="/products/agenyra" className="btn-action text-ink">AGENYRA</Link>
-              {" "}
-              {agenyra!.summary} It is not a revenue-operations platform. The public site is a waitlist and an explanation.
-            </li>
-            <li>
-              {spiderGithub ? (
-                <ExternalLink href={spiderGithub}>SpiderWeb</ExternalLink>
-              ) : (
-                <span className="text-ink">SpiderWeb</span>
+              {gtmStrato && (
+                <li>
+                  <Link to="/work/gtm-strato" className="btn-action text-ink">GTM-Strato (ICP Finder)</Link>
+                  {" "}
+                  {gtmStrato.summary}
+                </li>
               )}
-              {" "}
-              {spider!.summary} The relevant piece is local entity resolution, not a pipeline CRM.
-            </li>
-          </ul>
+              {aiworksLeads && (
+                <li>
+                  <Link to="/work/aiworks-leads" className="btn-action text-ink">AIworks Lead Research &amp; Qualification Pipeline</Link>
+                  {" "}
+                  {aiworksLeads.summary}
+                </li>
+              )}
+              <li>
+                <Link to="/products/agenyra" className="btn-action text-ink">AGENYRA</Link>
+                {" "}
+                {agenyra!.summary} It is not a revenue-operations platform. The public site is a waitlist and an explanation.
+              </li>
+              <li>
+                {spiderGithub ? (
+                  <ExternalLink href={spiderGithub}>SpiderWeb</ExternalLink>
+                ) : (
+                  <span className="text-ink">SpiderWeb</span>
+                )}
+                {" "}
+                {spider!.summary} The relevant piece is local entity resolution, not a pipeline CRM.
+              </li>
+            </ul>
+          </ReadingSurface>
         </Section>
 
         <Section id="roadmap" number="U" title="Roadmap">
@@ -383,7 +391,7 @@ export default function RevopsPowPage() {
         </Section>
 
         <Section id="close" number="V" title="Closing">
-          <p className="max-w-measure text-ink">
+          <p className="copy-block copy-block--flush text-ink">
             I build the infrastructure that helps revenue teams turn fragmented signals into reliable operational decisions.
           </p>
           <ul className="mt-4 space-y-2 text-sm">

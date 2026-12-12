@@ -5,7 +5,7 @@
  * domainPortfolios. Does not invent media URLs.
  *
  * Connects to:
- * - App.tsx; DomainProjectShowcase; domainPortfolios
+ * - App.tsx; DomainProjectShowcase; domainPortfolios; copy-block for satellite nav copy
  */
 import { Link, Navigate, useLocation } from "react-router-dom";
 import DomainProjectShowcase from "../components/domain/DomainProjectShowcase";
@@ -46,7 +46,7 @@ export default function DomainProjectsPage() {
             title="Products & Projects"
             dek={`${portfolio.projects.length} entries tied to public work on this site. Screenshots and Loom embeds appear only when a real asset exists; otherwise placeholders stay labeled.`}
           />
-          <p className="max-w-measure text-sm text-ink-muted">
+          <p className="copy-block copy-block--flush mb-2 text-sm">
             Skills directory:{" "}
             <Link to={`${domain.homePath}/skills`} className="btn-action">
               Skills &amp; Tools

@@ -66,7 +66,7 @@ export default function ProductManagementPowPage() {
             I turn ambiguous problems into products people can use.
           </h1>
           <p className="mt-3 text-sm text-ink-muted">Product management / Proof of work</p>
-          <p className="mt-5 max-w-measure text-lg leading-relaxed text-ink-muted">
+          <p className="copy-block copy-block--flush mt-5 text-lg">
             I work across problem discovery, product strategy, prioritization, engineering, and measurement
             to build products that solve practical problems.
           </p>

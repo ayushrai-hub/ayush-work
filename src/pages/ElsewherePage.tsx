@@ -1,46 +1,25 @@
 /**
  * `/elsewhere`: map of external profiles, with primary profiles first and the rest by category.
  *
- * Category groups drop archived profiles and any profile already shown under Primary; empty
- * groups are hidden. Archived profiles sit behind a toggle (`showArchive` state). Uses its own
- * header markup instead of PageHeader.
+ * Primary profiles and category groups render as tinted stage cards. Archived profiles sit
+ * behind a toggle (`showArchive` state).
  *
  * Connects to:
  * - Routed in src/App.tsx as `elsewhere`; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
  * - Content from src/content (`elsewhere`, `primaryElsewhere`, `archivedElsewhere`, type
- *   `ProfileLink`); component PageSEO.
+ *   `ProfileLink`); components PageSEO, PageHeader, StageBrowseCard, ReadingSurface.
  * - Markdown twin `/elsewhere.md` built in `buildPages()` in src/lib/agent/markdown.ts.
  */
 import { useMemo, useState } from "react";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
+import StageBrowseCard, { toneByIndex } from "../components/editorial/StageBrowseCard";
+import ReadingSurface from "../components/editorial/ReadingSurface";
 import {
   archivedElsewhere,
   elsewhere,
   primaryElsewhere,
 } from "../content";
-import type { ProfileLink } from "../content";
-
-/** One external profile link (new tab) with its description as the hover title. Used by every list on this page. */
-function ProfileLinkRow({ profile }: { profile: ProfileLink }) {
-  return (
-    <a
-      href={profile.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={profile.description}
-      className="group flex items-baseline justify-between gap-3 border-b border-rule py-1.5 text-sm transition-colors hover:border-ink"
-    >
-      <span className="text-ink group-hover:text-accent">{profile.name}</span>
-      <span
-        className="shrink-0 text-xs text-ink-faint"
-        aria-hidden="true"
-      >
-        ↗
-      </span>
-    </a>
-  );
-}
 
 /** Elsewhere page component. Lazy-loaded by the `elsewhere` route in src/App.tsx. */
 export default function ElsewherePage() {
@@ -78,27 +57,35 @@ export default function ElsewherePage() {
           dek="Identity map: primary first, the rest by category."
         />
 
-        <section className="mb-8">
-          <h2 className="font-display text-xl text-ink font-semibold mb-3">Primary</h2>
-          <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            {primaryElsewhere.map((p) => (
-              <li key={p.id}>
-                <ProfileLinkRow profile={p} />
+        <section className="mb-10">
+          <h2 className="font-display text-xl text-ink font-semibold mb-4">Primary</h2>
+          <ul className="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
+            {primaryElsewhere.map((p, index) => (
+              <li key={p.id} className="min-w-0">
+                <StageBrowseCard
+                  title={p.name}
+                  summary={p.description ?? ""}
+                  externalHref={p.url}
+                  tone={toneByIndex(index)}
+                />
               </li>
             ))}
           </ul>
         </section>
 
-        <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {activeGroups.map((group) => (
+        <div className="space-y-10">
+          {activeGroups.map((group, groupIndex) => (
             <section key={group.category}>
-              <h2 className="text-sm font-semibold text-ink mb-1.5 border-b border-rule pb-1">
-                {group.label}
-              </h2>
-              <ul>
-                {group.profiles.map((p) => (
-                  <li key={p.id}>
-                    <ProfileLinkRow profile={p} />
+              <h2 className="label mb-4">{group.label}</h2>
+              <ul className="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
+                {group.profiles.map((p, index) => (
+                  <li key={p.id} className="min-w-0">
+                    <StageBrowseCard
+                      title={p.name}
+                      summary={p.description ?? ""}
+                      externalHref={p.url}
+                      tone={toneByIndex(groupIndex + index)}
+                    />
                   </li>
                 ))}
               </ul>
@@ -107,7 +94,7 @@ export default function ElsewherePage() {
         </div>
 
         {archivedElsewhere.length > 0 && (
-          <section className="mt-8 border-t border-rule pt-4">
+          <section className="mt-10">
             <button
               type="button"
               onClick={() => setShowArchive((v) => !v)}
@@ -118,10 +105,20 @@ export default function ElsewherePage() {
               {archivedElsewhere.length}
             </button>
             {showArchive && (
-              <ul className="mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-4 grid list-none grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {archivedElsewhere.map((p) => (
-                  <li key={p.id}>
-                    <ProfileLinkRow profile={p} />
+                  <li key={p.id} className="min-w-0">
+                    <ReadingSurface variant="neutral" flush>
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-ink hover:text-accent"
+                      >
+                        {p.name} ↗
+                      </a>
+                      <p className="mt-1 text-sm text-ink-muted">{p.description ?? ""}</p>
+                    </ReadingSurface>
                   </li>
                 ))}
               </ul>
