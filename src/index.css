@@ -982,6 +982,13 @@
     background: color-mix(in srgb, #4f46e5 11%, var(--bg-elevated));
   }
 
+  /* Slate for monitoring / infrastructure stages (AI microsite + shared explorer) */
+  .gtm-stage--slate {
+    --gtm-stage-accent: #64748b;
+    border-color: color-mix(in srgb, #64748b 36%, var(--rule));
+    background: color-mix(in srgb, #64748b 11%, var(--bg-elevated));
+  }
+
   .gtm-stage:hover,
   .gtm-stage:focus-visible {
     border-color: color-mix(in srgb, var(--gtm-stage-accent, var(--accent)) 72%, var(--rule));

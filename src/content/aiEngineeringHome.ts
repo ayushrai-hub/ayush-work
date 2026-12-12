@@ -10,6 +10,7 @@
  */
 import { getDomainByPath } from "./domains";
 import { experience } from "./experience";
+import type { GtmToolGroup, GtmWorkflowStage } from "./homeGtm";
 import { person } from "./person";
 
 /** One metric tile on the AI engineering homepage. */
@@ -26,6 +27,8 @@ export interface AiEngDomainCard {
   tools: string;
   evidenceLabel: string;
   href: string;
+  /** Shared stage tone class (`.gtm-stage--*`) for visual parity with GTM. */
+  tone?: string;
 }
 
 /** Featured project card for the homepage showcase. */
@@ -114,6 +117,7 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "Python, pytest, unittest, multi-criterion rubrics, EVALFORGE",
     evidenceLabel: "EVALFORGE + FoCDoT / Outlier",
     href: "/ai-engineering/llm-evaluation",
+    tone: "gtm-stage--intel",
   },
   {
     title: "AI Agents & Agentic Systems",
@@ -122,6 +126,7 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "MCP, Streamable HTTP, Zod, ORBIT controller",
     evidenceLabel: "ORBIT + dual MCP servers",
     href: "/ai-engineering/agents",
+    tone: "gtm-stage--outbound",
   },
   {
     title: "RAG & Retrieval Engineering",
@@ -130,6 +135,7 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "ChromaDB, pgvector, Ollama, Harbor Meter",
     evidenceLabel: "Harbor Meter + MailU",
     href: "/ai-engineering/rag",
+    tone: "gtm-stage--discovery",
   },
   {
     title: "Machine Learning & Deep Learning",
@@ -138,6 +144,7 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "PyTorch, Pandas, NumPy, ML Lifecycle Lab",
     evidenceLabel: "ML Lifecycle Lab",
     href: "/pow/ml-engineer",
+    tone: "gtm-stage--measure",
   },
   {
     title: "RLHF & Preference Engineering",
@@ -146,6 +153,7 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "Preference panels, OpenAI-RLHF & RLHF-tasks archives",
     evidenceLabel: "RLHF dossier",
     href: "/ai-engineering/rlhf",
+    tone: "gtm-stage--agents",
   },
   {
     title: "AI Product Engineering",
@@ -154,6 +162,7 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "NestJS, Next.js, FastAPI, Deepgram adapter",
     evidenceLabel: "MedVoice + LLM systems",
     href: "/ai-engineering/llm-systems",
+    tone: "gtm-stage--business",
   },
   {
     title: "AI Research & Experimentation",
@@ -162,6 +171,7 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "Harbor Meter, exact match, schema validity, recall",
     evidenceLabel: "Harbor Meter research lab",
     href: "/pow/ai-research-engineering",
+    tone: "gtm-stage--discovery",
   },
   {
     title: "Backend Engineering & AI Infrastructure",
@@ -170,6 +180,192 @@ export const aiEngDomainCards: readonly AiEngDomainCard[] = [
     tools: "FastAPI, NestJS, PostgreSQL, Supabase, Vercel",
     evidenceLabel: "Software engineering dossier",
     href: "/software-engineering",
+    tone: "gtm-stage--slate",
+  },
+] as const;
+
+/**
+ * Interactive “How an AI system works end to end” stages.
+ * Same shape as homeGtm.workflow so the shared stage CSS applies.
+ */
+export const aiEngWorkflow: readonly GtmWorkflowStage[] = [
+  {
+    id: "ingest",
+    number: "01",
+    title: "Data ingestion",
+    summary:
+      "Collect and sanitize inputs from documents, websites, APIs, and speech before anything reaches a model.",
+    activities: [
+      "Fetch public pages with SSRF guards (GTM-Strato)",
+      "Accept speech or text order lines (MedVoice)",
+      "Load prepared evaluation fixtures (EVALFORGE, Harbor Meter)",
+      "Normalize fields into typed schemas",
+    ],
+    tools: ["Python", "Pydantic", "Deepgram adapter", "HTTP fetch"],
+    outputs: ["Delimited page text", "Candidate utterances", "Typed request payloads"],
+  },
+  {
+    id: "retrieve",
+    number: "02",
+    title: "Retrieval & context",
+    summary:
+      "Retrieve relevant passages or catalog matches and assemble grounded context for the next step.",
+    activities: [
+      "Vector search over local corpora (MailU, pgvector)",
+      "Fixed-bundle retrieval A/B (Harbor Meter)",
+      "Alias-aware catalog matching (MedVoice)",
+      "Separate website facts from hypotheses (GTM-Strato)",
+    ],
+    tools: ["ChromaDB", "pgvector", "Ollama", "SQL"],
+    outputs: ["Retrieved chunks", "Candidate SKUs", "Fact vs hypothesis tags"],
+  },
+  {
+    id: "generate",
+    number: "03",
+    title: "Model reasoning & generation",
+    summary:
+      "LLMs propose structured fields, research briefs, or tool plans — never final scores, tax, or writes.",
+    activities: [
+      "NVIDIA Build extraction into structured fields",
+      "Temperature-0 research briefs with deterministic fallback (RIE)",
+      "Scripted ORBIT plans (no live modelCalls in the lab)",
+      "Generate candidate invoices or scores for later checks",
+    ],
+    tools: ["NVIDIA Build API", "OpenAI-compatible APIs", "Zod / Pydantic"],
+    outputs: ["Candidate JSON", "Draft research notes", "Proposed tool calls"],
+  },
+  {
+    id: "evaluate",
+    number: "04",
+    title: "Evaluation & validation",
+    summary:
+      "Schemas, unit tests, rubrics, and exact-match checks decide what is allowed to proceed.",
+    activities: [
+      "Exact-match and rubric scoring (EVALFORGE)",
+      "Deterministic 100-point fit scores (GTM-Strato, RIE)",
+      "Integer-paise GST calculation (MedVoice)",
+      "Planted-defect exclusion and failure taxonomy",
+    ],
+    tools: ["pytest", "unittest", "Vitest", "Pydantic", "Zod"],
+    outputs: ["Pass/fail results", "Scored accounts", "Validated drafts", "Regression evidence"],
+  },
+  {
+    id: "orchestrate",
+    number: "05",
+    title: "Agent orchestration & human approval",
+    summary:
+      "Controllers own state transitions; sensitive mutations wait for a person.",
+    activities: [
+      "Typed tool contracts and authority flags (ORBIT)",
+      "Approval queues before CRM or invoice export",
+      "Read-back verification after writes",
+      "Read-only MCP servers on this site",
+    ],
+    tools: ["MCP", "LangGraph (study)", "NestJS / FastAPI queues", "ORBIT controller"],
+    outputs: ["Approved exports", "Verified tool results", "Audit trail entries"],
+    approvalGate: true,
+  },
+  {
+    id: "monitor",
+    number: "06",
+    title: "Monitoring & iteration",
+    summary:
+      "Measure quality, inspect failures, and improve the harness without inventing production claims.",
+    activities: [
+      "Wilson intervals and paired comparisons (EVALFORGE)",
+      "Retrieval help/hurt analysis (Harbor Meter)",
+      "427+ automated tests across referenced repos",
+      "Document limitations on the data dossier",
+    ],
+    tools: ["Vitest", "pytest", "Logs / fixtures", "POW labs"],
+    outputs: ["Eval reports", "Failure notes", "Regression suites", "Public limitations"],
+  },
+] as const;
+
+/** AI Engineering Skills & Tools directory (GTM ToolCatalog card shape). */
+export const aiEngToolGroups: readonly GtmToolGroup[] = [
+  {
+    id: "programming",
+    title: "Programming & Software Engineering",
+    description: "Languages and frameworks behind scoring engines, APIs, and product UIs.",
+    items: [
+      { name: "Python", domain: "python.org", status: "shipped", note: "Scoring engines, extractors, FastAPI workers, pytest suites." },
+      { name: "JavaScript", domain: "javascript.com", status: "shipped", note: "Client apps, extensions, and product scripts." },
+      { name: "TypeScript", domain: "typescriptlang.org", status: "shipped", note: "This site, POW labs, MedVoice admin, RevenueRoles." },
+      { name: "SQL", domain: "postgresql.org", status: "shipped", note: "Product stores, filters, and local workbench queries." },
+      { name: "FastAPI", domain: "fastapi.tiangolo.com", status: "shipped", note: "RIE backend and classification-style API workers." },
+      { name: "NestJS", domain: "nestjs.com", status: "shipped", note: "MedVoice modular monolith and invoice state machine." },
+      { name: "Next.js", domain: "nextjs.org", status: "shipped", note: "Product consoles and waitlist UIs." },
+      { name: "React", domain: "react.dev", status: "shipped", note: "Portfolio and product interfaces." },
+    ],
+  },
+  {
+    id: "llm-eval",
+    title: "LLM Engineering & Evaluation",
+    description: "How model outputs get checked before they are trusted.",
+    items: [
+      { name: "PyTorch", domain: "pytorch.org", status: "explored", note: "ML lifecycle lab patterns and deep-learning study." },
+      { name: "Hugging Face", domain: "huggingface.co", status: "explored", note: "Model cards and evaluation references; not a production trainer claim." },
+      { name: "pytest", domain: "docs.pytest.org", status: "shipped", note: "48 GTM-Strato + 40 RIE tests; grounding and scoring suites." },
+      { name: "unittest", domain: "docs.python.org", status: "used", note: "Contract evaluation and coding-task checks." },
+      { name: "Pydantic", domain: "pydantic.dev", status: "shipped", note: "Structured extraction and schema enforcement." },
+      { name: "EVALFORGE", domain: "ayushrai.site", status: "shipped", note: "Browser lab for rubric, exact-match, and Wilson scoring." },
+    ],
+  },
+  {
+    id: "agents",
+    title: "AI Agents & Orchestration",
+    description: "Tool permissions, state machines, and human gates.",
+    items: [
+      { name: "LangGraph", domain: "langchain.com", status: "explored", note: "Studying stateful multi-step agent graphs." },
+      { name: "MCP", domain: "modelcontextprotocol.io", status: "shipped", note: "Live read-only portfolio and docs MCP on this site." },
+      { name: "Zod", domain: "zod.dev", status: "shipped", note: "ORBIT tool contracts and payload validation." },
+      { name: "ORBIT", domain: "ayushrai.site", status: "shipped", note: "Deterministic agent controller lab with approval gates." },
+    ],
+  },
+  {
+    id: "retrieval",
+    title: "Retrieval & RAG",
+    description: "Embeddings, vector stores, and retrieval evaluation.",
+    items: [
+      { name: "ChromaDB", domain: "trychroma.com", status: "used", note: "Local MailU Gmail RAG experiments." },
+      { name: "pgvector", domain: "github.com", status: "shipped", note: "Vector columns in Supabase-backed products." },
+      { name: "Ollama", domain: "ollama.com", status: "used", note: "Local embeddings and generation for MailU." },
+      { name: "Harbor Meter", domain: "ayushrai.site", status: "shipped", note: "Prepared retrieval A/B with exact match and recall." },
+    ],
+  },
+  {
+    id: "data-ml",
+    title: "Data Science & Machine Learning",
+    description: "Data prep, experimentation, and synthetic lifecycle labs.",
+    items: [
+      { name: "NumPy", domain: "numpy.org", status: "explored", note: "Numeric work in ML and data-science labs." },
+      { name: "Pandas", domain: "pandas.pydata.org", status: "explored", note: "Tabular prep in ML Lifecycle and Insight Lab." },
+      { name: "PyTorch", domain: "pytorch.org", status: "explored", note: "Deep-learning study; labs stay labeled as simulations." },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend & Infrastructure",
+    description: "Stores, hosting, and deploy surfaces for AI-shaped products.",
+    items: [
+      { name: "PostgreSQL", domain: "postgresql.org", status: "shipped", note: "Primary store with RLS where applicable." },
+      { name: "Supabase", domain: "supabase.com", status: "shipped", note: "Auth, Postgres, and pgvector hosting." },
+      { name: "SQLAlchemy", domain: "sqlalchemy.org", status: "shipped", note: "RIE ORM and persistence layer." },
+      { name: "Vercel", domain: "vercel.com", status: "shipped", note: "Product and site deploys." },
+      { name: "REST APIs", domain: "openapis.org", status: "shipped", note: "Public portfolio API and product backends." },
+    ],
+  },
+  {
+    id: "testing",
+    title: "Testing & Quality Engineering",
+    description: "Automated checks that keep AI systems auditable.",
+    items: [
+      { name: "pytest", domain: "docs.pytest.org", status: "shipped", note: "Grounding, scoring, and security suites in Python repos." },
+      { name: "Vitest", domain: "vitest.dev", status: "shipped", note: "POW labs and this site’s unit coverage." },
+      { name: "unittest", domain: "docs.python.org", status: "used", note: "Contract evaluation task checks." },
+      { name: "Zod", domain: "zod.dev", status: "shipped", note: "Reject malformed tool payloads before handlers run." },
+    ],
   },
 ] as const;
 

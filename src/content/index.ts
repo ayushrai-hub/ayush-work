@@ -95,6 +95,8 @@ export {
   aiEngExperience,
   aiEngSkills,
   aiEngSkillDepthLabels,
+  aiEngWorkflow,
+  aiEngToolGroups,
 } from "./aiEngineeringHome";
 export type {
   AiEngStat,

@@ -35,6 +35,7 @@ import MediaGallery from "../components/editorial/MediaGallery";
 import VideoEmbed from "../components/editorial/VideoEmbed";
 import NotFoundPage from "./NotFoundPage";
 import {
+  aiEngToolGroups,
   childDomains,
   domainSkillStatusLabels,
   evidenceLevelLabels,
@@ -42,6 +43,7 @@ import {
   getDomainByPath,
   getRecordVisuals,
   pageUpdatedAt,
+  toolLogoUrl,
   person,
   products,
   projects,
@@ -225,15 +227,15 @@ export default function DomainPage() {
         <section id="domain-journey" className="mb-14 scroll-mt-24">
           <SectionHeading number="01" title="The journey: how we started, the grind, what we achieved" />
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="border border-rule bg-paper-elevated p-5">
+            <div className="gtm-stage gtm-stage--business border p-5">
               <p className="font-mono text-xs text-ink-faint">01 · How we started</p>
               <p className="mt-2 text-sm text-ink-muted leading-relaxed">{page.journey.started}</p>
             </div>
-            <div className="border border-rule bg-paper-elevated p-5">
+            <div className="gtm-stage gtm-stage--discovery border p-5">
               <p className="font-mono text-xs text-ink-faint">02 · The grind</p>
               <p className="mt-2 text-sm text-ink-muted leading-relaxed">{page.journey.grind}</p>
             </div>
-            <div className="border border-rule bg-paper-elevated p-5">
+            <div className="gtm-stage gtm-stage--intel border p-5">
               <p className="font-mono text-xs text-ink-faint">03 · What we achieved</p>
               <p className="mt-2 text-sm text-ink leading-relaxed">{page.journey.achieved}</p>
             </div>
@@ -274,6 +276,54 @@ export default function DomainPage() {
                   </Link>
                 </li>
               ))}
+            </ul>
+          </section>
+        )}
+
+        {page.path === "/ai-engineering/data" && (
+          <section className="mt-14 scroll-mt-24" aria-labelledby="ai-tools-visual-heading">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-3">
+              <div>
+                <p className="font-mono text-xs text-ink-faint">Visual directory</p>
+                <h2
+                  id="ai-tools-visual-heading"
+                  className="mt-1 font-display text-2xl text-ink md:text-[1.75rem]"
+                >
+                  Skills &amp; tools (card view)
+                </h2>
+                <p className="mt-2 max-w-measure text-sm text-ink-muted">
+                  Same card language as GTM Skills &amp; Tools. The full evidence table stays below.
+                </p>
+              </div>
+              <Link to="/ai-engineering/skills" className="btn-primary">
+                Open skills directory
+              </Link>
+            </div>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {aiEngToolGroups
+                .flatMap((group) => group.items)
+                .filter((item) => item.status === "shipped")
+                .slice(0, 6)
+                .map((item) => (
+                  <li
+                    key={item.name}
+                    className="flex gap-3 border border-rule bg-paper-elevated p-4 transition-colors hover:border-ink-faint"
+                  >
+                    <img
+                      src={toolLogoUrl(item.domain)}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className="mt-0.5 h-7 w-7 shrink-0 rounded-sm bg-paper object-contain"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-medium text-ink">{item.name}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-ink-muted">{item.note}</p>
+                    </div>
+                  </li>
+                ))}
             </ul>
           </section>
         )}

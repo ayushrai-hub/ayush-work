@@ -20,6 +20,7 @@ import MediaLightbox from "../components/editorial/MediaLightbox";
 import PortraitFrame from "../components/editorial/PortraitFrame";
 import Prose from "../components/editorial/Prose";
 import SectionHeading from "../components/editorial/SectionHeading";
+import AiSystemArchitecture from "../components/ai-engineering/AiSystemArchitecture";
 import {
   aiEngDomainCards,
   aiEngExperience,
@@ -27,10 +28,11 @@ import {
   aiEngPowLabs,
   aiEngProjects,
   aiEngStats,
+  aiEngToolGroups,
   aiEngineeringHome,
   type AiEngProjectCard,
 } from "../content/aiEngineeringHome";
-import { getLoomSlot, person } from "../content";
+import { getLoomSlot, person, toolLogoUrl } from "../content";
 
 /** AI Engineering homepage. */
 export default function AiEngineeringHomePage() {
@@ -122,11 +124,16 @@ export default function AiEngineeringHomePage() {
             </Prose>
           </section>
 
+          <AiSystemArchitecture />
+
           <section className="mt-16">
             <SectionHeading title="Core engineering domains" />
             <ul className="grid gap-3 md:grid-cols-2">
               {aiEngDomainCards.map((card) => (
-                <li key={card.title} className="border border-rule bg-paper-elevated p-5">
+                <li
+                  key={card.title}
+                  className={`gtm-stage ${card.tone ?? "gtm-stage--slate"} border p-5`}
+                >
                   <h3 className="font-display text-xl text-ink">{card.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">{card.summary}</p>
                   <p className="mt-3 font-mono text-xs text-ink-faint">{card.tools}</p>
@@ -204,30 +211,72 @@ export default function AiEngineeringHomePage() {
           <section className="mt-16">
             <SectionHeading title="Interactive proof of work" />
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {aiEngPowLabs.map((lab) => (
-                <li key={lab.href} className="border border-rule bg-paper-elevated p-5">
-                  <h3 className="font-display text-lg text-ink">{lab.title}</h3>
-                  <p className="mt-2 text-sm text-ink-muted">{lab.blurb}</p>
-                  <Link to={lab.href} className="btn-action mt-4">
-                    Open workbench
-                  </Link>
-                </li>
-              ))}
+              {aiEngPowLabs.map((lab, index) => {
+                const tones = [
+                  "gtm-stage--intel",
+                  "gtm-stage--outbound",
+                  "gtm-stage--discovery",
+                  "gtm-stage--measure",
+                  "gtm-stage--slate",
+                ] as const;
+                const tone = tones[index % tones.length];
+                return (
+                  <li key={lab.href} className={`gtm-stage ${tone} border p-5`}>
+                    <h3 className="font-display text-lg text-ink">{lab.title}</h3>
+                    <p className="mt-2 text-sm text-ink-muted">{lab.blurb}</p>
+                    <Link to={lab.href} className="btn-action mt-4">
+                      Open workbench
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
           <section className="mt-16">
             <SectionHeading
               title="Technical skills preview"
-              link={{ to: "/ai-engineering/skills", label: "Full skills table" }}
+              link={{ to: "/ai-engineering/skills", label: "Full skills directory" }}
             />
             <p className="max-w-measure text-sm text-ink-muted">
-              Python, TypeScript, FastAPI, NestJS, Next.js, React, PostgreSQL, Supabase, pgvector,
-              ChromaDB, Ollama, PyTorch, Pandas, NumPy, pytest, Vitest, SQLAlchemy, MCP, NVIDIA Build
-              API, Deepgram — used where the public repos and labs show them.
+              Same card language as the GTM Skills &amp; Tools directory. Logos are vendor marks;
+              status labels stay honest.
             </p>
-            <Link to="/ai-engineering/skills" className="btn-primary mt-5">
-              Skills & tools
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {aiEngToolGroups
+                .flatMap((group) =>
+                  group.items.map((item) => ({ ...item, group: group.title })),
+                )
+                .filter((item) => item.status === "shipped")
+                .slice(0, 9)
+                .map((item) => (
+                  <li
+                    key={`${item.group}-${item.name}`}
+                    className="flex gap-3 border border-rule bg-paper-elevated p-4 transition-colors hover:border-ink-faint"
+                  >
+                    <img
+                      src={toolLogoUrl(item.domain)}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className="mt-0.5 h-7 w-7 shrink-0 rounded-sm bg-paper object-contain"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <p className="font-medium text-ink">{item.name}</p>
+                        <span className="font-mono text-[0.65rem] text-ink-faint">
+                          Built with
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed text-ink-muted">{item.note}</p>
+                    </div>
+                  </li>
+                ))}
+            </ul>
+            <Link to="/ai-engineering/skills" className="btn-primary mt-6">
+              Skills &amp; tools
             </Link>
           </section>
 
