@@ -18,9 +18,19 @@ export interface AuthHttpResult {
   headers?: Record<string, string>;
 }
 
-/** Absolute origin without a trailing slash. */
+/** Absolute origin without a trailing slash (canonical www). */
 function origin() {
   return person.siteUrl.replace(/\/$/, "");
+}
+
+/** Apex origin used for auth.md skill links that scanners resolve on ayushrai.site. */
+function apexOrigin() {
+  try {
+    const host = new URL(origin()).hostname.replace(/^www\./, "");
+    return `https://${host}`;
+  } catch {
+    return origin();
+  }
 }
 
 export const OAUTH_PRM_PATH = "/.well-known/oauth-protected-resource";
@@ -68,7 +78,8 @@ export function oauthAuthorizationServerDocument() {
     scopes_supported: [SCOPE],
     code_challenge_methods_supported: ["S256"],
     agent_auth: {
-      skill: `${base}/auth.md`,
+      // Apex URL matches the /auth.md host Ora discovers when scanning ayushrai.site.
+      skill: `${apexOrigin()}/auth.md`,
       identity_endpoint: `${base}/agent/identity`,
       claim_endpoint: `${base}/agent/claim`,
       events_endpoint: `${base}/agent/events`,
