@@ -17,6 +17,7 @@ import { DOCS_HTTP_SURFACE, handleMcpRequest } from "../lib/agent/mcpHttp";
 import { buildAgentCard } from "../lib/agent/agentCard";
 import { agentFiles } from "../lib/agent/surfaces";
 import { buildWebBotAuthDirectory } from "../lib/agent/webBotAuth";
+import { isAgentAuthPath } from "../lib/agent/agentAuth";
 import { agentApiResponse, dispatchAgentApi } from "../lib/agent/http";
 import { resetIdempotency } from "../lib/agent/idempotency";
 import { resetJobs } from "../lib/agent/jobs";
@@ -137,15 +138,56 @@ describe("agent auth discovery", () => {
   });
 
   it("walks anonymous identity and public token exchange", () => {
+    expect(isAgentAuthPath("/api/v1")).toBe(true);
+    expect(isAgentAuthPath("/api/sandbox/")).toBe(true);
+    expect(isAgentAuthPath("/agent/identity")).toBe(true);
+    expect(isAgentAuthPath("/oauth/token")).toBe(true);
+    expect(isAgentAuthPath("/api/v1/search")).toBe(false);
+
     expect(dispatchAgentApi("/agent/identity", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/agent/identity", "GET", new URLSearchParams()).status).toBe(200);
+    expect(dispatchAgentApi("/agent/identity", "HEAD", new URLSearchParams()).status).toBe(200);
     const identity = dispatchAgentApi("/agent/identity", "POST", new URLSearchParams(), { type: "anonymous" });
     expect(identity.status).toBe(200);
     expect(JSON.stringify(identity.body)).toContain("oauth/token");
+    expect(dispatchAgentApi("/agent/identity", "POST", new URLSearchParams(), '{"type":"anonymous"}').status).toBe(200);
+    expect(dispatchAgentApi("/agent/identity", "POST", new URLSearchParams(), "not-json").status).toBe(200);
+    expect(dispatchAgentApi("/agent/identity", "POST", new URLSearchParams(), { type: "service_auth" }).status).toBe(400);
+    expect(dispatchAgentApi("/agent/identity", "POST", new URLSearchParams(), ["x"]).status).toBe(200);
+    expect(dispatchAgentApi("/agent/identity", "PUT", new URLSearchParams(), {}).status).toBe(405);
+
     const token = dispatchAgentApi("/oauth/token", "POST", new URLSearchParams(), { grant_type: "public" });
     expect(token.status).toBe(200);
     expect(token.body).toMatchObject({ access_token: "public-read", token_type: "Bearer" });
+    const formToken = dispatchAgentApi("/oauth/token", "POST", new URLSearchParams(), "grant_type=public");
+    expect(formToken.status).toBe(200);
+    expect(
+      dispatchAgentApi("/oauth/token", "POST", new URLSearchParams(), {
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      }).status,
+    ).toBe(200);
+    expect(dispatchAgentApi("/oauth/token", "POST", new URLSearchParams(), { grant_type: "password" }).status).toBe(400);
+    expect(dispatchAgentApi("/oauth/token", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/oauth/token", "GET", new URLSearchParams()).status).toBe(404);
+
     expect(dispatchAgentApi("/agent/claim", "POST", new URLSearchParams(), {}).status).toBe(200);
+    expect(dispatchAgentApi("/agent/claim", "GET", new URLSearchParams()).status).toBe(200);
     expect(dispatchAgentApi("/agent/events", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/agent/events", "GET", new URLSearchParams()).status).toBe(200);
+    expect(dispatchAgentApi("/agent/events", "POST", new URLSearchParams(), {}).status).toBe(200);
+    expect(dispatchAgentApi("/oauth/register", "POST", new URLSearchParams(), {}).status).toBe(200);
+    expect(dispatchAgentApi("/oauth/register", "GET", new URLSearchParams()).status).toBe(200);
+    expect(dispatchAgentApi("/oauth/register", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/oauth/revoke", "POST", new URLSearchParams(), {}).status).toBe(200);
+    expect(dispatchAgentApi("/oauth/revoke", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/oauth/authorize", "GET", new URLSearchParams()).status).toBe(200);
+    expect(dispatchAgentApi("/oauth/authorize", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/api/v1", "POST", new URLSearchParams(), {}).status).toBe(405);
+    expect(dispatchAgentApi("/api/v1", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/api/v1", "HEAD", new URLSearchParams()).status).toBe(401);
+    expect(dispatchAgentApi("/api/sandbox", "POST", new URLSearchParams(), {}).status).toBe(405);
+    expect(dispatchAgentApi("/api/sandbox", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    expect(dispatchAgentApi("/api/sandbox", "HEAD", new URLSearchParams()).status).toBe(200);
   });
 });
 

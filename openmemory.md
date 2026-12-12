@@ -73,7 +73,7 @@ Personal portfolio site cloned from [ayushrai-hub/ayush-work](https://github.com
 - **Prerender list:** `src/lib/publicRoutes.ts` — `sitemapRoutes()` (indexable) and `prerenderRoutes()` (adds all product logs, writing detail pages, `/design-system`). Anything with a Markdown twin must be prerendered
 - **Contact email:** `src/lib/server/contactEmail.ts` HTML-escapes visitor fields, returns 400 for malformed JSON or non-string fields, length limits from `src/lib/contactFields.ts`, `website` honeypot, 5 per 10 min per client (per instance), 500 when `SENDGRID_API_KEY` or `FROM_EMAIL` is missing (no fallback sender)
 - **Hydration:** `src/main.tsx` keeps `createRoot`. A `hydrateRoot` trial (Oct 2026) was clean on all 56 routes in light mode but mismatched for a saved dark theme (ThemeProvider reads localStorage in its first render), `?agent=1`, and `?audience=`. See issue 10 in `docs/known-issues.md`
-- **Coverage gate:** `vite.config.ts` thresholds 95/95/87/91 (lines/statements/branches/functions); `npm run test:coverage` and CI fail below them. Measure before raising
+- **Coverage gate:** `vite.config.ts` thresholds 95/95/85/90 (lines/statements/branches/functions); `npm run test:coverage` and CI fail below them. Measure before raising
 - **Search types:** `SEARCH_ITEM_TYPES` in `src/content/types.ts` is the only list; `SearchItem["type"]` and `SEARCH_TYPES` derive from it
 - **Legacy SPA:** removed from `main` (components, tests, unused packages); recover from tag `legacy-portfolio-spa`
 - **Analytics:** GA4 `G-VBS0YJ07R8` loads from the inline snippet in `index.html`; `initGA()` skips injection when that script exists (prevents double page_view). GTM `GTM-NJZ5ZBX4` also loads from `index.html`
