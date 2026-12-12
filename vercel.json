@@ -4,7 +4,7 @@
   "framework": "vite",
   "redirects": [
     {
-      "source": "/((?!api/|_vercel/|\\.well-known/|ask(?:/|$))(?!.*\\.[A-Za-z0-9]+$).*[^/])",
+      "source": "/((?!api/|agent/|oauth/|_vercel/|\\.well-known/|ask(?:/|$))(?!.*\\.[A-Za-z0-9]+$).*[^/])",
       "destination": "/$1/",
       "permanent": true
     }
