@@ -104,6 +104,18 @@ export type {
   AiEngProjectCard,
   AiEngSkillRow,
 } from "./aiEngineeringHome";
+export {
+  aiEngineeringExperience,
+  aiExpEducation,
+  openaiRlhfShowcaseCard,
+  renderAiEngineeringExperienceBody,
+} from "./aiEngineeringExperience";
+export type {
+  AiExpHighlight,
+  AiExpRole,
+  AiExpThemeCard,
+  AiExpCapabilityGroup,
+} from "./aiEngineeringExperience";
 export type {
   DomainAgentAccess,
   DomainBenchmarkRow,
@@ -185,6 +197,17 @@ export type {
   DomainProjectEntry,
   DomainCardEntry,
 } from "./domainPortfolios";
+export {
+  fromDomainProject,
+  fromFeaturedProof,
+  fromAiEngProject,
+  fromProduct,
+  fromProject,
+  fromGtmProof,
+  resolveWorkflowSlug,
+  toneForIndex,
+} from "./universalProject";
+export type { UniversalProjectCard } from "./universalProject";
 export {
   foundingEngineer,
   foundingCases,

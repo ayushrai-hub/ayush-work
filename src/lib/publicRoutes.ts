@@ -53,6 +53,7 @@ const STATIC_PAGES = [
   "/skills-and-tools",
   "/ai-engineering",
   "/ai-engineering/about",
+  "/ai-engineering/experience",
   "/ai-engineering/skills",
   "/resume",
   "/developers",

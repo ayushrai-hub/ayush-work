@@ -192,6 +192,7 @@ const BASE = {
     description: "Extracts up to five public pages with SSRF and DNS-rebinding guards, keeps cited facts apart from LLM hypotheses, scores segments on a 100-point rubric, and writes Apollo, Sales Navigator, and Clay filters. 48 pytest tests.",
     technologies: ["Python", "Streamlit", "SQLite", "NVIDIA Build API", "Pydantic", "pytest"],
     status: "Local repo", href: "/work/gtm-strato", githubUrl: `${GH}/GTM-Strato`,
+    loomId: "gtm-strato",
     imageSrc: "/images/work/loom-gtm-strato.jpg", imageAlt: "GTM-Strato ICP Finder Loom walkthrough still",
   },
   aiworks: {

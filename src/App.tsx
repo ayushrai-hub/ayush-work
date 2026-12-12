@@ -68,6 +68,9 @@ const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const DomainPage = lazy(() => import("./pages/DomainPage"));
 const AiEngineeringHomePage = lazy(() => import("./pages/AiEngineeringHomePage"));
 const AiEngineeringAboutPage = lazy(() => import("./pages/AiEngineeringAboutPage"));
+const AiEngineeringExperiencePage = lazy(
+  () => import("./pages/AiEngineeringExperiencePage"),
+);
 const AiEngineeringSkillsPage = lazy(() => import("./pages/AiEngineeringSkillsPage"));
 const GtmPage = lazy(() => import("./pages/GtmPage"));
 const PowIndexPage = lazy(() => import("./pages/PowIndexPage"));
@@ -109,6 +112,7 @@ export function AppRoutes() {
           <Route path="ai-engineering" element={<AiEngineeringLayout />}>
             <Route index element={<AiEngineeringHomePage />} />
             <Route path="about" element={<AiEngineeringAboutPage />} />
+            <Route path="experience" element={<AiEngineeringExperiencePage />} />
             <Route path="skills" element={<AiEngineeringSkillsPage />} />
             <Route path="*" element={<DomainPage />} />
           </Route>

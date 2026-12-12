@@ -1,0 +1,40 @@
+/**
+ * Guards the universal project showcase adapters and workflow slug resolution.
+ */
+import { describe, expect, it } from "vitest";
+import { getDomainPortfolio } from "../content/domainPortfolios";
+import {
+  fromDomainProject,
+  fromProduct,
+  resolveWorkflowSlug,
+} from "../content/universalProject";
+import { products } from "../content/products";
+import { getWorkflowBySlug } from "../content/workflows/registry";
+
+describe("universal project adapters", () => {
+  it("resolves registered workflow slugs from id and href", () => {
+    expect(resolveWorkflowSlug({ id: "gtm-strato" })).toBe("gtm-strato");
+    expect(resolveWorkflowSlug({ href: "/work/revenueroles" })).toBe("revenueroles");
+    expect(resolveWorkflowSlug({ id: "not-a-real-slug" })).toBeUndefined();
+  });
+
+  it("maps ML domain projects to cards with workflow when registered", () => {
+    const portfolio = getDomainPortfolio("ml");
+    expect(portfolio).toBeDefined();
+    const cards = portfolio!.projects.map((project, index) =>
+      fromDomainProject(project, index),
+    );
+    expect(cards.length).toBeGreaterThan(0);
+    expect(cards.every((card) => card.problem && card.solution)).toBe(true);
+    const withWorkflow = cards.filter(
+      (card) => card.workflowSlug && getWorkflowBySlug(card.workflowSlug),
+    );
+    expect(withWorkflow.length).toBeGreaterThan(0);
+  });
+
+  it("maps products to /products/:slug case-study hrefs", () => {
+    const card = fromProduct(products[0]!, 0);
+    expect(card.href).toBe(`/products/${products[0]!.slug}`);
+    expect(card.workflowSlug).toBe(products[0]!.slug);
+  });
+});

@@ -23,11 +23,11 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import SectionHeading from "../components/editorial/SectionHeading";
-import MediaGallery from "../components/editorial/MediaGallery";
 import VideoEmbed from "../components/editorial/VideoEmbed";
-import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
+import { UniversalProjectCardView } from "../components/domain/UniversalProjectShowcase";
 import {
   formatUpdated,
+  fromGtmProof,
   getRecordVisuals,
   gtmEvidenceLabels,
   gtmPortfolio,
@@ -402,62 +402,29 @@ export default function GtmPage() {
           <SectionHeading number="07" title="Product and projects" />
           <p className="mb-6 max-w-measure text-sm text-ink-muted">
             Seven real GTM, revenue-data, and relationship-intelligence systems from public GitHub
-            repositories, with their problem, solution, architecture, verifiable repository
-            metrics, visual artifacts, and explicit limits.
+            repositories. Cards use the site-wide Products &amp; Projects presentation; metrics and
+            limits stay under each card.
           </p>
           <ol className="space-y-12">
             {proofs.map((proof, index) => {
               const visuals = getRecordVisuals(proof.slug);
+              const card = fromGtmProof(proof, index);
               return (
                 <li
                   key={proof.slug}
                   id={`gtm-${proof.slug}`}
-                  className="scroll-mt-24 border-t border-rule pt-8"
+                  className="scroll-mt-24 space-y-6 border-t border-rule pt-8"
                 >
-                  <div className="flex flex-wrap items-baseline gap-3">
-                    <span className="font-mono text-xs text-ink-faint">
-                      0{index + 1}
-                    </span>
-                    <h3 className="font-display text-2xl text-ink">{proof.title}</h3>
+                  <UniversalProjectCardView project={card} index={index} />
+                  <div className="flex flex-wrap items-center gap-2">
                     <EvidenceBadge evidence={proof.evidence} />
                     <span className="label">
                       {proof.kind === "product" ? "Product I am building" : "Project"}
                     </span>
                   </div>
-                  <p className="mt-3 max-w-measure text-ink-muted leading-relaxed">
-                    {proof.summary}
-                  </p>
-                  <p className="mt-3 font-mono text-xs text-ink-faint">
-                    {proof.stack.join(" · ")}
-                  </p>
-
-                  {(proof.problem || proof.solution || proof.architectureNote) && (
-                    <div className="mt-6 grid gap-4 border border-rule bg-paper-elevated p-5 md:grid-cols-3">
-                      {proof.problem && (
-                        <div>
-                          <h4 className="label mb-1.5">Problem</h4>
-                          <p className="text-sm text-ink-muted leading-relaxed">{proof.problem}</p>
-                        </div>
-                      )}
-                      {proof.solution && (
-                        <div>
-                          <h4 className="label mb-1.5">Solution</h4>
-                          <p className="text-sm text-ink-muted leading-relaxed">{proof.solution}</p>
-                        </div>
-                      )}
-                      {proof.architectureNote && (
-                        <div>
-                          <h4 className="label mb-1.5">Architecture</h4>
-                          <p className="text-sm text-ink-muted leading-relaxed">
-                            {proof.architectureNote}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )}
 
                   {proof.verifiableMetrics && proof.verifiableMetrics.length > 0 && (
-                    <div className="mt-5 max-w-measure">
+                    <div className="max-w-measure">
                       <h4 className="label mb-2">Verifiable repository proof &amp; scale</h4>
                       <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
                         {proof.verifiableMetrics.map((metric) => (
@@ -467,7 +434,7 @@ export default function GtmPage() {
                     </div>
                   )}
 
-                  <div className="mt-6 grid max-w-4xl gap-6 sm:grid-cols-2">
+                  <div className="grid max-w-4xl gap-6 sm:grid-cols-2">
                     <div>
                       <h4 className="label mb-2">What it shows</h4>
                       <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
@@ -486,37 +453,14 @@ export default function GtmPage() {
                     </div>
                   </div>
 
-                  {visuals && (visuals.diagram || visuals.gallery.length > 0) && (
-                    <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                      {visuals.gallery.length > 0 && (
-                        <MediaGallery
-                          items={visuals.gallery}
-                          heading="Interface & workflow artifacts"
-                          ariaLabel={`${proof.title} screens`}
-                        />
-                      )}
-                      {visuals.diagram && (
-                        <div>
-                          <h4 className="label mb-3">Pipeline flow</h4>
-                          <pre className="overflow-x-auto border border-rule bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
-                            {visuals.diagram}
-                          </pre>
-                        </div>
-                      )}
+                  {visuals?.diagram ? (
+                    <div>
+                      <h4 className="label mb-3">Pipeline flow</h4>
+                      <pre className="overflow-x-auto border border-rule bg-paper-elevated p-4 font-mono text-xs leading-relaxed text-ink">
+                        {visuals.diagram}
+                      </pre>
                     </div>
-                  )}
-
-                  <nav
-                    className="mt-5 flex flex-wrap gap-2"
-                    aria-label={`${proof.title} links`}
-                  >
-                    {proof.demoUrl && <ExternalLink href={proof.demoUrl}>Live</ExternalLink>}
-                    {proof.githubUrl && <ExternalLink href={proof.githubUrl}>GitHub</ExternalLink>}
-                    <Link to={proof.href} className="btn-action">
-                      {proof.kind === "product" ? "Product page" : "Case study"}
-                    </Link>
-                    <WorkflowExploreButton slug={proof.slug} className="btn-action" />
-                  </nav>
+                  ) : null}
                 </li>
               );
             })}

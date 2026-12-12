@@ -153,7 +153,7 @@ describe("flagship product pages", () => {
       .closest("li");
     expect(revenueRoles).not.toBeNull();
     const repo = within(revenueRoles as HTMLElement).getByRole("link", {
-      name: /^GitHub$/,
+      name: /GitHub/,
     });
     expect(repo).toHaveAttribute(
       "href",
@@ -192,7 +192,7 @@ describe("flagship product pages", () => {
       .getByRole("heading", { name: "The Open Framework" })
       .closest("li");
     const live = within(framework as HTMLElement).getByRole("link", {
-      name: /live site/i,
+      name: /live demo/i,
     });
     expect(live).toHaveAttribute("rel", "noopener noreferrer");
   });

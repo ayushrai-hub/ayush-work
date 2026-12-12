@@ -89,9 +89,14 @@ export default function AiEngineeringAboutPage() {
                 </li>
               ))}
             </ol>
-            <Link to="/experience" className="btn-action mt-4">
-              Full experience dossier
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link to="/ai-engineering/experience" className="btn-action">
+                AI Engineering experience
+              </Link>
+              <Link to="/experience" className="btn-action">
+                Full experience dossier
+              </Link>
+            </div>
           </section>
 
           <section className="mt-14 border border-rule bg-paper-elevated p-6">

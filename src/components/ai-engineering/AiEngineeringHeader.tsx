@@ -33,7 +33,11 @@ function isNavActive(to: string, pathname: string): boolean {
   if (to === "/ai-engineering") return path === "/ai-engineering";
   if (to === "/ai-engineering/data") {
     if (path === "/ai-engineering/data") return true;
-    if (path === "/ai-engineering/about" || path === "/ai-engineering/skills") {
+    if (
+      path === "/ai-engineering/about" ||
+      path === "/ai-engineering/experience" ||
+      path === "/ai-engineering/skills"
+    ) {
       return false;
     }
     return path.startsWith("/ai-engineering/");

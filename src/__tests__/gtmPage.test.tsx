@@ -61,11 +61,6 @@ describe("GTM portfolio", () => {
     expect(document.querySelector("iframe")).toBeNull();
     expect(screen.getByRole("heading", { name: /Precision GTM and the future of autonomous revenue systems/i })).toBeInTheDocument();
     expect(screen.getAllByRole("table").length).toBeGreaterThanOrEqual(3);
-    const stageTab = screen.getByRole("button", { name: "02 · 100-pt scoring" });
-    expect(stageTab).toHaveAttribute("aria-pressed", "false");
-    fireEvent.click(stageTab);
-    expect(stageTab).toHaveAttribute("aria-pressed", "true");
-
     for (const proof of gtmProofs()) {
       const item = document.getElementById(`gtm-${proof.slug}`);
       expect(item).not.toBeNull();
@@ -78,11 +73,14 @@ describe("GTM portfolio", () => {
         );
       }
       if (proof.demoUrl) {
-        expect(scope.getByRole("link", { name: "Live ↗" })).toHaveAttribute(
+        expect(scope.getByRole("link", { name: /Live demo/i })).toHaveAttribute(
           "href",
           proof.demoUrl,
         );
       }
+      expect(
+        scope.getByRole("button", { name: /Explore system workflow/i }),
+      ).toBeInTheDocument();
     }
     for (const group of gtmPortfolio.resources.groups) {
       for (const resource of group.items) {

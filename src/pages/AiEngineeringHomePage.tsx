@@ -11,16 +11,14 @@
  * - AiEngineeringLayout chrome; ContactCta; content/aiEngineeringHome.ts
  * - MediaFrame / MediaLightbox; getLoomSlot from homeGtm
  */
-import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
-import MediaFrame from "../components/editorial/MediaFrame";
-import MediaLightbox from "../components/editorial/MediaLightbox";
 import PortraitFrame from "../components/editorial/PortraitFrame";
 import Prose from "../components/editorial/Prose";
 import SectionHeading from "../components/editorial/SectionHeading";
 import AiSystemArchitecture from "../components/ai-engineering/AiSystemArchitecture";
+import UniversalProjectShowcase from "../components/domain/UniversalProjectShowcase";
 import {
   aiEngDomainCards,
   aiEngExperience,
@@ -30,9 +28,9 @@ import {
   aiEngStats,
   aiEngToolGroups,
   aiEngineeringHome,
-  type AiEngProjectCard,
 } from "../content/aiEngineeringHome";
-import { getLoomSlot, person, toolLogoUrl } from "../content";
+import { fromAiEngProject } from "../content/universalProject";
+import { person, toolLogoUrl } from "../content";
 
 /** AI Engineering homepage. */
 export default function AiEngineeringHomePage() {
@@ -151,11 +149,11 @@ export default function AiEngineeringHomePage() {
               title="Selected AI engineering projects"
               link={{ to: "/ai-engineering/data", label: "Full data dossier" }}
             />
-            <ol className="divide-y divide-rule border-y border-rule">
-              {aiEngProjects.map((project) => (
-                <AiEngProjectRow key={project.number} project={project} />
-              ))}
-            </ol>
+            <UniversalProjectShowcase
+              projects={aiEngProjects.map((project, index) =>
+                fromAiEngProject(project, index),
+              )}
+            />
             <ul className="mt-8 flex flex-wrap gap-2">
               {aiEngMoreProjects.map((item) => (
                 <li key={item.href}>
@@ -319,200 +317,5 @@ export default function AiEngineeringHomePage() {
         </div>
       </article>
     </>
-  );
-}
-
-/** One selected project: copy left, Evidence (Loom media when available) right. */
-function AiEngProjectRow({ project }: { project: AiEngProjectCard }) {
-  const loom = project.loomId ? getLoomSlot(project.loomId) : undefined;
-  const loomUrl = loom?.url;
-  const stillSrc = loom?.thumbnail;
-  const enhancedSrc = loom?.enhancedThumbnail;
-  const [mediaMode, setMediaMode] = useState<"image" | "video" | null>(null);
-  const [enhanced, setEnhanced] = useState(false);
-  const closeMedia = useCallback(() => setMediaMode(null), []);
-  const displaySrc = enhanced && enhancedSrc ? enhancedSrc : stillSrc;
-
-  return (
-    <li className="grid gap-6 py-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-      <div>
-        <p className="font-mono text-xs text-ink-faint">{project.number}</p>
-        <h3 className="mt-2 font-display text-2xl text-ink">{project.title}</h3>
-        <p className="mt-4 text-sm text-ink-muted">
-          <span className="font-medium text-ink">Problem. </span>
-          {project.problem}
-        </p>
-        <p className="mt-3 text-sm text-ink-muted">
-          <span className="font-medium text-ink">Approach. </span>
-          {project.approach}
-        </p>
-        <p className="mt-3 text-sm text-ink-muted">
-          <span className="font-medium text-ink">Outcomes. </span>
-          {project.outcomes}
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {project.technologies.map((tech) => (
-            <li
-              key={tech}
-              className="border border-rule bg-paper px-2.5 py-1 font-mono text-xs text-ink-muted"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Link to={project.href} className="btn-action">
-            Case study
-          </Link>
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-action"
-            >
-              GitHub ↗
-            </a>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-action"
-            >
-              Live ↗
-            </a>
-          )}
-          {loomUrl && (
-            <button
-              type="button"
-              className="btn-action"
-              onClick={() => setMediaMode("video")}
-            >
-              Watch walkthrough
-            </button>
-          )}
-          {project.powHref && (
-            <Link to={project.powHref} className="btn-action">
-              Open lab
-            </Link>
-          )}
-        </div>
-      </div>
-
-      <div className="min-w-0">
-        <p className="mb-3 font-mono text-xs uppercase tracking-wide text-ink-faint">
-          Evidence
-        </p>
-        {loomUrl && stillSrc ? (
-          <>
-            <MediaFrame aspect="video" interactive>
-              <div className="group relative h-full w-full">
-                <button
-                  type="button"
-                  className="absolute inset-0 z-0 block h-full w-full cursor-zoom-in"
-                  onClick={() => setMediaMode("image")}
-                  aria-label={`View preview: ${project.title}`}
-                >
-                  <img
-                    src={displaySrc}
-                    alt={loom?.title ?? `${project.title} walkthrough preview`}
-                    width={1280}
-                    height={720}
-                    loading="lazy"
-                    decoding="async"
-                    className="media-frame__image h-full w-full object-cover object-top"
-                  />
-                </button>
-                <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
-                  {enhancedSrc ? (
-                    <button
-                      type="button"
-                      className="btn-action"
-                      aria-pressed={enhanced}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setEnhanced((value) => !value);
-                      }}
-                    >
-                      {enhanced ? "Static preview" : "Enhance preview"}
-                    </button>
-                  ) : (
-                    <span />
-                  )}
-                  <button
-                    type="button"
-                    className="flex items-center gap-2 border border-rule bg-paper/95 px-3 py-2 shadow-sm transition-colors hover:border-accent"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setMediaMode("video");
-                    }}
-                    aria-label={`Watch walkthrough: ${loom?.title ?? project.title}`}
-                  >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-rule text-accent">
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="ml-0.5 h-4 w-4"
-                        fill="currentColor"
-                        aria-hidden
-                      >
-                        <path d="M8 5.5v13l11-6.5L8 5.5z" />
-                      </svg>
-                    </span>
-                    <span className="font-mono text-[0.65rem] uppercase tracking-wide text-ink">
-                      Watch walkthrough
-                    </span>
-                  </button>
-                </div>
-              </div>
-            </MediaFrame>
-            {loom?.description ? (
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                {loom.description}
-              </p>
-            ) : null}
-            <div className="mt-3 flex flex-wrap gap-2">
-              <a
-                href={loomUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-action"
-              >
-                Open on Loom ↗
-              </a>
-              <Link to="/ai-engineering/data" className="btn-action">
-                Data dossier
-              </Link>
-            </div>
-            {mediaMode && (
-              <MediaLightbox
-                open
-                onClose={closeMedia}
-                title={
-                  mediaMode === "video"
-                    ? (loom?.title ?? `${project.title} walkthrough`)
-                    : project.title
-                }
-                mode={mediaMode}
-                imageSrc={stillSrc}
-                imageAlt={loom?.title ?? project.title}
-                videoUrl={loomUrl}
-              />
-            )}
-          </>
-        ) : (
-          <div className="border border-dashed border-rule bg-paper p-5">
-            <p className="text-sm leading-relaxed text-ink-muted">
-              Details, limitations, and linked repositories live on the case study or POW
-              route. Numbers on this card match the published dossier — no extra claims.
-            </p>
-            <Link to="/ai-engineering/data" className="btn-action mt-4">
-              Projects &amp; data
-            </Link>
-          </div>
-        )}
-      </div>
-    </li>
   );
 }

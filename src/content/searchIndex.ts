@@ -339,6 +339,25 @@ export function buildSearchIndex(): SearchItem[] {
   });
 
   items.push({
+    id: "page:ai-engineering-experience",
+    title: "Professional Experience · AI engineering",
+    type: "capability",
+    summary:
+      "AI Evaluation Engineer experience: Caudal/Snorkel, WootzApp benchmarks, Outlier RLHF, FoCDoT AI engineering, OpenAI-RLHF evidence.",
+    href: "/ai-engineering/experience",
+    tags: [
+      "ai",
+      "experience",
+      "rlhf",
+      "evaluation",
+      "benchmark",
+      "caudal",
+      "outlier",
+      "wootzapp",
+    ],
+  });
+
+  items.push({
     id: "page:ai-engineering-skills",
     title: "AI engineering skills",
     type: "capability",

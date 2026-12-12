@@ -45,6 +45,8 @@ import {
   getDomainByPath,
   aiEngineeringAbout,
   aiEngineeringHome,
+  renderAiEngineeringExperienceBody,
+  aiEngineeringExperience,
   aiEngSkills,
   aiEngSkillDepthLabels,
   aiEngProjects,
@@ -1049,6 +1051,15 @@ function buildPages(): AgentPage[] {
         aiEngineeringHome.philosophyTitle,
         ...aiEngineeringHome.philosophyPoints.map((point) => `- ${point}`),
       ].join("\n\n"),
+    ),
+  );
+
+  pages.push(
+    doc(
+      "/ai-engineering/experience",
+      "Professional Experience · AI engineering",
+      aiEngineeringExperience.dek,
+      renderAiEngineeringExperienceBody(),
     ),
   );
 

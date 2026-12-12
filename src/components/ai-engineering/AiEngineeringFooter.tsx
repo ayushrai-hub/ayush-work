@@ -31,7 +31,12 @@ export default function AiEngineeringFooter() {
               </li>
               <li>
                 <Link to="/ai-engineering/about" className="site-footer__link">
-                  Ayush Rai
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link to="/ai-engineering/experience" className="site-footer__link">
+                  Experience
                 </Link>
               </li>
               <li>

@@ -116,11 +116,13 @@ export const timeline: TimelineEntry[] = [
     relatedSlug: "legal-nlp-contracts",
   },
   {
-    id: "2024-focdot",
-    date: "2024-04",
+    id: "2023-focdot",
+    date: "2023-04",
+    endDate: "2025-09",
     kind: "role",
-    title: "SDE, AI Engineer at FoCDoT",
-    summary: "Review model outputs against criteria. Analyze coding and STEM tasks.",
+    title: "AI Engineer at FoCDoT",
+    summary:
+      "AI systems plus LLM evaluation, RLHF data, benchmark, and quality workflows for client programs.",
     relatedSlug: "focdot-sde-ai",
   },
   {
@@ -159,11 +161,31 @@ export const timeline: TimelineEntry[] = [
   {
     id: "2025-outlier",
     date: "2025-08",
+    endDate: "2025-12",
+    kind: "role",
+    title: "Generative AI Engineer (contract), Outlier AI",
+    summary: "LLM training and evaluation, RLHF/SFT, senior review.",
+    relatedSlug: "outlier-genai",
+  },
+  {
+    id: "2026-wootzapp",
+    date: "2026-01",
+    endDate: "2026-04",
+    kind: "role",
+    title: "Benchmark & RL Infrastructure Engineer, WootzApp",
+    summary:
+      "Browser-based RL benchmarking, agent evaluation, and security-conscious validation.",
+    relatedSlug: "wootzapp-benchmark",
+  },
+  {
+    id: "2026-caudal",
+    date: "2026-01",
     endDate: "present",
     kind: "role",
-    title: "AI evaluation contributor (contract), Outlier",
-    summary: "Part-time LLM dataset and evaluation workflows.",
-    relatedSlug: "outlier-genai",
+    title: "AI Evaluation Engineer & Senior Reviewer, Caudal / Snorkel projects",
+    summary:
+      "1,500+ evaluation and training tasks; senior review and calibration. Contract via Caudal AI.",
+    relatedSlug: "caudal-snorkel",
   },
   {
     id: "2026-content-layer",

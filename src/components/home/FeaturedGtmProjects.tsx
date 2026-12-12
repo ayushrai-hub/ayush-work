@@ -1,28 +1,27 @@
 /**
- * Homepage case-study strip for at most five featured GTM systems.
+ * Homepage featured GTM proofs — universal ML-style project showcase.
  *
- * Horizontal rows (copy left, media right) sit on the dotted canvas — no solid
- * card fills. Facts resolve from products/projects/gtm proofs; Loom and
- * screenshots come from homeGtm featured meta and loomSlots.
+ * Uses UniversalProjectShowcase (same structure as /pow/ml-engineer/projects)
+ * so featured cards share pastel stage frames, media column, and workflow CTAs.
  *
  * Connects to:
- * - homeFeaturedProofs in src/content/homeGtm.ts
- * - FeaturedProjectCard, MediaFrame / MediaLightbox
- * - HomePage section #gtm-projects
- * - /explore-projects archive link
+ * - HomePage (#gtm-projects)
+ * - homeFeaturedProofs; fromFeaturedProof; UniversalProjectShowcase
  */
 import { Link } from "react-router-dom";
 import { homeFeaturedProofs } from "../../content";
-import FeaturedProjectCard from "./FeaturedProjectCard";
+import { fromFeaturedProof } from "../../content/universalProject";
+import UniversalProjectShowcase from "../domain/UniversalProjectShowcase";
 
-/** Featured GTM projects case-study section for the homepage. */
+/** Featured GTM systems on the homepage. */
 export default function FeaturedGtmProjects() {
   const proofs = homeFeaturedProofs();
+  const cards = proofs.map((project, index) => fromFeaturedProof(project, index));
 
   return (
     <section
       id="gtm-projects"
-      className="site-shell page-section border-t border-rule scroll-mt-20 bg-transparent"
+      className="site-shell page-section scroll-mt-20 border-t border-rule bg-transparent"
       aria-labelledby="gtm-projects-heading"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -35,22 +34,16 @@ export default function FeaturedGtmProjects() {
             GTM systems I have shipped
           </h2>
           <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">
-            Five public systems. Each one states the problem, the build, and where to go next —
-            with a screenshot or walkthrough on the right.
+            Five public systems. Each card uses the site-wide Products &amp; Projects
+            presentation: problem, solution, stack, screenshots, walkthrough slots, and
+            Explore system workflow when a verified diagram exists.
           </p>
         </div>
         <Link to="/explore-projects" className="btn-action shrink-0">
           Explore all projects
         </Link>
       </div>
-
-      <ol className="featured-cases mt-4 divide-y divide-rule border-y border-rule">
-        {proofs.map((project, index) => (
-          <li key={project.slug} className="min-w-0">
-            <FeaturedProjectCard project={project} index={index + 1} />
-          </li>
-        ))}
-      </ol>
+      <UniversalProjectShowcase projects={cards} />
     </section>
   );
 }

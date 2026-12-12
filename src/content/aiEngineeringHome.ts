@@ -93,7 +93,8 @@ export const aiEngineeringHome = {
 /** Primary destinations in the AI Engineering microsite header. */
 export const aiEngineeringNav = [
   { to: "/ai-engineering", label: "Home" },
-  { to: "/ai-engineering/about", label: "Ayush Rai" },
+  { to: "/ai-engineering/about", label: "About" },
+  { to: "/ai-engineering/experience", label: "Experience" },
   { to: "/ai-engineering/skills", label: "Skills & Tools" },
   { to: "/ai-engineering/data", label: "Data & Projects" },
 ] as const;
@@ -458,9 +459,11 @@ export const aiEngPowLabs = [
   { title: "Insight Lab Data Science", href: "/pow/ai-data-scientist", blurb: "Synthetic retail analytics panel." },
 ] as const;
 
-/** Experience entries for the AI engineering homepage timeline. */
+/** Experience entries for the AI engineering homepage / about timelines. */
 export const aiEngExperience = experience.filter((role) =>
-  ["focdot-sde-ai", "outlier-genai"].includes(role.slug),
+  ["caudal-snorkel", "wootzapp-benchmark", "outlier-genai", "focdot-sde-ai"].includes(
+    role.slug,
+  ),
 );
 
 /** Skills table rows (honest depth labels). */
@@ -492,7 +495,7 @@ export const aiEngineeringAbout = {
   dek: "Who I am as an AI engineer — background, evaluation work, systems I build, and how I decide what a model is allowed to change.",
   intro: [
     `I'm ${person.name}. I work at the boundary between language models and software that has to be correct: evaluation rubrics, grounded extraction, scoring engines, agent tool control, and AI-shaped products with human gates.`,
-    "My paid experience includes SDE / AI Engineer work at FoCDoT Technologies and contract AI evaluation through Outlier. Public repositories and interactive labs on this site show how I turn those habits into systems other people can inspect.",
+    "My paid experience spans AI engineering at FoCDoT, Generative AI / evaluation contracts at Outlier, benchmark and RL infrastructure at WootzApp, and AI Evaluation Engineer & Senior Reviewer work on Caudal AI / Snorkel projects. Public repositories and interactive labs on this site show how I turn those habits into systems other people can inspect. Full role detail: /ai-engineering/experience.",
   ],
   journey: [
     {
@@ -501,7 +504,7 @@ export const aiEngineeringAbout = {
     },
     {
       heading: "Evaluation as the job",
-      body: "At FoCDoT I reviewed model outputs against criteria and analyzed coding and STEM tasks where fluency is not enough. Through Outlier I continue contract evaluation for frontier-lab programs — dataset quality, prompting, and debugging outputs that break under a real check. The labs are not the employer, and I do not publish private harness dumps or agreement statistics.",
+      body: "At FoCDoT I owned LLM evaluation, RLHF data, and quality workflows alongside product AI work. At Outlier I delivered thousands of LLM training and evaluation tasks with senior review. At WootzApp I built browser-based RL benchmarking. On Caudal / Snorkel projects I serve as AI Evaluation Engineer and senior reviewer. Frontier labs and Snorkel are not presented as direct employers. I do not publish private harness dumps or agreement statistics.",
     },
     {
       heading: "Systems around the model",

@@ -8,6 +8,7 @@
  *
  * Connects to:
  * - AboutPage, ResumePage and DomainPage (the /experience dossier and others).
+ * - AI Engineering experience page (`/ai-engineering/experience`) via aiEngExperience.
  * - Markdown twins /about.md and /resume.md; search items of type
  *   "experience" linking to /about#slug.
  * - Slugs are cited by timeline.ts, notes.ts and capabilities.ts.
@@ -18,51 +19,108 @@ import type { Experience } from "./types";
 /** All roles, in display order. */
 export const experience: Experience[] = [
   {
-    slug: "focdot-sde-ai",
-    title: "SDE, AI Engineer",
-    organization: "FoCDoT Technologies Pvt. Ltd",
+    slug: "caudal-snorkel",
+    title: "AI Evaluation Engineer & Senior Reviewer",
+    organization: "Caudal AI / Snorkel AI Projects",
     location: "Remote",
-    start: "2024-04",
-    end: "2025-08",
+    start: "2026-01",
+    end: "present",
+    type: "contract",
+    current: true,
+    narrative:
+      "AI evaluation and training programs across coding, reasoning, LLM evaluation, and structured data-quality workflows. Senior reviewer work on contributor submissions, ambiguous cases, and calibration. Contract / program work through Caudal AI on Snorkel-related projects — not direct Snorkel employment.",
+    highlights: [
+      "1,500+ evaluation and training tasks delivered and reviewed across stacks",
+      "Senior reviewer and leadership responsibilities on ambiguous evaluation cases",
+      "Task specs, evaluation criteria, preference judgments, and dataset validation",
+      "Reviewer calibration and recurring error-pattern analysis",
+    ],
+    technologies: [
+      "Python",
+      "LLM evaluation",
+      "RLHF",
+      "Preference ranking",
+      "Dataset quality",
+      "Quality control",
+    ],
+  },
+  {
+    slug: "wootzapp-benchmark",
+    title: "Benchmark Engineer & RL Infrastructure Engineer",
+    organization: "WootzApp",
+    location: "Remote",
+    start: "2026-01",
+    end: "2026-04",
     type: "full-time",
     current: false,
     narrative:
-      "AI engineering and technical evaluation at FoCDoT. Review model outputs against criteria. Analyze coding and STEM tasks when the answer has to be right, not just fluent.",
+      "Benchmarking and evaluation infrastructure for Slack-based reinforcement learning workflows. Controlled browser-based environments to assess agent behavior and end-to-end task completion, including security-conscious evaluation considerations.",
     highlights: [
-      "RLHF-oriented evaluation and model reliability work",
-      "STEM and coding-task analysis for generative systems",
+      "Browser-based RL benchmarking and evaluation workflows",
+      "Task specifications, execution environments, and structured assessment",
+      "Agent evaluation and RL data infrastructure contributions",
+      "Security-conscious evaluation workflows (OWASP-related considerations)",
+    ],
+    technologies: [
+      "Benchmark engineering",
+      "Agent evaluation",
+      "Browser automation",
+      "RL infrastructure",
+      "Task validation",
+      "Security",
+    ],
+  },
+  {
+    slug: "outlier-genai",
+    title: "Generative AI Engineer",
+    organization: "Outlier AI",
+    location: "Remote",
+    start: "2025-08",
+    end: "2025-12",
+    type: "contract",
+    current: false,
+    narrative:
+      "Contract LLM training and evaluation across coding, reasoning, and AI-assistance workflows. RLHF and SFT execution, senior review, and structured criteria. Frontier labs are not the employer.",
+    highlights: [
+      "5,000+ LLM training and evaluation tasks completed and reviewed",
+      "RLHF and SFT workflows in Python and JavaScript/TypeScript",
+      "Senior reviewer and team-lead responsibilities",
+      "Evaluation for correctness, reasoning, instruction adherence, and failure modes",
+    ],
+    technologies: [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "LLMs",
+      "RLHF",
+      "SFT",
+      "Prompt engineering",
+    ],
+  },
+  {
+    slug: "focdot-sde-ai",
+    title: "AI Engineer",
+    organization: "FoCDoT Technologies Pvt. Ltd",
+    location: "Remote",
+    start: "2023-04",
+    end: "2025-09",
+    type: "full-time",
+    current: false,
+    narrative:
+      "Built AI systems while owning LLM evaluation, RLHF data, benchmark, and quality workflows for client programs. Turing-related volumes refer to client program work, not direct Turing employment.",
+    highlights: [
+      "Production-oriented AI engineering and evaluation ownership",
+      "2,000+ tasks and dataset units on Turing-related client programs",
+      "Evaluation rubrics, task specifications, and reference solutions",
+      "Quality-control processes and evaluation standards",
     ],
     technologies: [
       "Python",
       "RLHF",
       "Machine Learning",
       "LLM evaluation",
-      "STEM analysis",
-    ],
-  },
-  {
-    slug: "outlier-genai",
-    title: "AI evaluation contributor (contract)",
-    organization: "Outlier",
-    location: "Remote",
-    start: "2025-08",
-    end: "present",
-    type: "part-time",
-    current: true,
-    narrative:
-      "Contract evaluation for frontier-lab programs through Outlier. Dataset quality, prompting for Python and JavaScript tasks, and review of model behavior that breaks under a real check. The labs are not the employer.",
-    highlights: [
-      "LLM training dataset and optimization workflows",
-      "Prompting strategies for Python / JavaScript tasks",
-      "Evaluation work for frontier-lab programs (contract)",
-      "Code review, testing, and debugging of model outputs",
-    ],
-    technologies: [
-      "Python",
-      "JavaScript",
-      "LLMs",
-      "Prompt engineering",
-      "ML tooling",
+      "Benchmark development",
+      "Quality engineering",
     ],
   },
   {
@@ -103,5 +161,4 @@ export const experience: Experience[] = [
     technologies: ["Salesforce", "CRM", "Cloud", "Apex"],
     link: "https://drive.google.com/file/d/1WQIAEc7387yi-bh6Eq4LqtCZd4RnGqR7/view?usp=sharing",
   },
-
 ];

@@ -396,13 +396,18 @@ export const domains: DomainRecord[] = [
     ],
     evidence: [
       {
+        href: "/ai-engineering/experience",
+        label: "AI Engineering Professional Experience",
+        note: "Caudal/Snorkel, WootzApp, Outlier, FoCDoT — roles, metrics, and OpenAI-RLHF proof.",
+      },
+      {
         href: "/experience#focdot-sde-ai",
-        label: "FoCDoT, SDE, AI Engineer",
+        label: "FoCDoT, AI Engineer",
         note: "Evaluation and STEM and coding-task analysis.",
       },
       {
         href: "/experience#outlier-genai",
-        label: "Outlier, AI evaluation contributor",
+        label: "Outlier AI, Generative AI Engineer",
         note: "Contract evaluation for frontier-lab programs via the platform.",
       },
       {
@@ -2416,19 +2421,20 @@ export const domains: DomainRecord[] = [
     label: "Background · Roles & Proof of Work",
     showOnHome: true,
     description:
-      "Ayush Rai experience: SDE (AI Engineer) at FoCDoT, contract AI evaluation contributor at Outlier, UiPath Student Developer Champion, and Salesforce Virtual Intern.",
-    dek: "Four recorded roles, backed by role-specific proof-of-work workbenches and shipped GTM and AI systems.",
+      "Ayush Rai experience: AI Evaluation Engineer at Caudal AI / Snorkel projects, Benchmark & RL Infrastructure at WootzApp, Generative AI Engineer at Outlier, AI Engineer at FoCDoT, UiPath Student Developer Champion, and Salesforce Virtual Intern. Detailed AI Engineering narrative: /ai-engineering/experience.",
+    dek: "Six recorded roles, backed by role-specific proof-of-work workbenches and shipped GTM and AI systems.",
     evidenceLevel: "shipped",
     stats: [
       {
-        value: "4",
+        value: "6",
         label: "Recorded roles",
-        context: "FoCDoT (full-time), Outlier (contract), UiPath (champion), Salesforce (intern)",
+        context:
+          "Caudal/Snorkel (contract), WootzApp, Outlier (contract), FoCDoT (full-time), UiPath (champion), Salesforce (intern)",
       },
       {
-        value: "2024–present",
+        value: "2023–present",
         label: "AI evaluation focus",
-        context: "RLHF, coding & STEM task analysis, rubric design, dataset quality",
+        context: "RLHF, coding & STEM task analysis, rubric design, dataset quality, benchmarks",
       },
       {
         value: "12",
@@ -2445,16 +2451,17 @@ export const domains: DomainRecord[] = [
       started:
         "Started in 2022 with automation and CRM fundamentals as a UiPath Student Developer Champion (Jul 2022–Jul 2023) and Salesforce Virtual Intern (Oct–Dec 2022).",
       grind:
-        "AI engineering and technical evaluation as SDE (AI Engineer) at FoCDoT Technologies Pvt. Ltd, and contract AI evaluation on Outlier.",
+        "AI engineering at FoCDoT, contract evaluation at Outlier, benchmark/RL infrastructure at WootzApp, and senior reviewer work on Caudal AI / Snorkel projects.",
       achieved:
-        "Combined 2+ years of hands-on LLM evaluation and code/STEM verification with 7 public GTM/revenue systems and 11 interactive engineering workbenches.",
+        "Combined multi-year LLM evaluation, RLHF, and benchmark work with 7 public GTM/revenue systems and interactive engineering workbenches. AI Engineering detail: /ai-engineering/experience.",
     },
     skillsTable: [
       {
         skill: "LLM technical evaluation & RLHF review",
-        category: "FoCDoT & Outlier (2024–present)",
+        category: "FoCDoT, Outlier, Caudal/Snorkel (2023–present)",
         tools: "Python, JavaScript, multi-criterion rubrics, unit-test verification",
-        depthAndProof: "SDE (AI) at FoCDoT and contract evaluator on Outlier; EVALFORGE lab (/pow/ai-benchmark)",
+        depthAndProof:
+          "AI Engineer at FoCDoT; Generative AI Engineer at Outlier; AI Evaluation Engineer & Senior Reviewer on Caudal/Snorkel projects; EVALFORGE lab (/pow/ai-benchmark)",
         tradeoff: "Task content stays confidential under platform/employer NDAs; methodology is demonstrated on synthetic fixtures.",
         status: "contract",
       },

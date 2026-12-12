@@ -109,12 +109,14 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     note: "LLM evaluation, agents, retrieval, and human-gated AI systems.",
     nav: [
       { to: "/ai-engineering", label: "Home", end: true },
-      { to: "/ai-engineering/about", label: "Ayush Rai" },
+      { to: "/ai-engineering/about", label: "About" },
+      { to: "/ai-engineering/experience", label: "Experience" },
       { to: "/ai-engineering/skills", label: "Skills & Tools" },
       { to: "/ai-engineering/data", label: "Data & Projects" },
     ],
     childPaths: [
       "/ai-engineering/about",
+      "/ai-engineering/experience",
       "/ai-engineering/skills",
       "/ai-engineering/data",
       "/ai-engineering/llm-evaluation",
