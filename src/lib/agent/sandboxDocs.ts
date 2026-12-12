@@ -22,12 +22,13 @@ ${person.name}'s public API is read-only. The sandbox alias lets agents exercise
 
 ## How to reach it
 
+- \`GET ${base}/api/sandbox\` — JSON index of sandbox endpoints (no token)
 - \`GET ${base}/api/sandbox/v1/search?q=agents\`
 - \`GET ${base}/api/sandbox/v1/projects\`
 - \`GET ${base}/api/sandbox/v1/projects/{slug}\`
 - \`GET ${base}/api/sandbox/v1/compare?slugs=overlay-text-box,expert-o\`
 
-Successful responses include \`X-Api-Environment: sandbox\`. Bodies match the corresponding \`/api/v1/*\` routes. There is no separate dataset and no write under this prefix.
+Successful responses under \`/api/sandbox/v1/*\` include \`X-Api-Environment: sandbox\`. Bodies match the corresponding \`/api/v1/*\` routes. There is no separate dataset and no write under this prefix.
 
 ## Verify
 

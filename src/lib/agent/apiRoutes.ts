@@ -16,6 +16,7 @@ import { apiErrorBody } from "./apiError";
 export const API_ROUTES = [
   "/api/search",
   "/api/projects",
+  "/api/v1",
   "/api/v1/search",
   "/api/v1/projects",
   "/api/v1/compare",
@@ -26,12 +27,14 @@ export const API_ROUTES = [
   "/api/v1/batch",
   "/api/v1/jobs",
   "/api/a2a",
+  "/api/sandbox",
   "/api/sandbox/v1/search",
   "/api/sandbox/v1/projects",
   "/api/sandbox/v1/compare",
   "/api/ask",
   "/api/send-email",
   "/api/llms.txt",
+  "/api/agent-auth",
 ] as const;
 
 /** `/api/v1/projects/{slug}` and the sandbox alias of that path. */

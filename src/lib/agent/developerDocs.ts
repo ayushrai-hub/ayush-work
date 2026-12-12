@@ -113,7 +113,7 @@ export function developerSections(): PolicySection[] {
     {
       heading: "Sandbox and test environment",
       paragraphs: [
-        "Human and agent docs: `/sandbox` (HTML) and `/sandbox.md`. Agents can test integrations against `/api/sandbox/v1/search`, `/api/sandbox/v1/projects`, `/api/sandbox/v1/projects/{slug}`, and `/api/sandbox/v1/compare` (or by passing `?environment=sandbox`). Sandbox responses carry `X-Api-Environment: sandbox`, return the same read-only public records, and never mutate production data.",
+        "Human and agent docs: `/sandbox` (HTML) and `/sandbox.md`. `GET /api/sandbox` lists the labeled alias. Agents can test integrations against `/api/sandbox/v1/search`, `/api/sandbox/v1/projects`, `/api/sandbox/v1/projects/{slug}`, and `/api/sandbox/v1/compare` (or by passing `?environment=sandbox`). Sandbox responses carry `X-Api-Environment: sandbox`, return the same read-only public records, and never mutate production data.",
       ],
     },
     {
@@ -151,7 +151,7 @@ export function developerSections(): PolicySection[] {
     {
       heading: "Not provided",
       paragraphs: [
-        "No API key, no OAuth, and no paid tier. Remote MCP is not listed on Smithery or the ChatGPT app directory yet. CLI/SDK/MCP npm packages live under `packages/*` and are ready to publish (`ayushrai`, `ayushrai-sdk`, `ayushrai-mcp`). `POST /api/a2a` is the A2A search endpoint named by `/.well-known/agent-card.json`. Sandbox docs: `/sandbox`. `/api/sandbox/v1/*` is an alias of the public reads, not a second dataset. `POST /api/v1/jobs` returns 202 for a lexical search and `GET /api/v1/jobs/{id}` polls it. `POST /api/v1/batch` runs up to 8 reads. `POST /api/send-email`, the batch, and the job accept an optional `Idempotency-Key` header. The signature directory publishes a public Ed25519 key. The API still accepts unsigned requests. See `/pricing.md` for the free-access statement.",
+        "Concrete reads need no API key. Exact `GET /api/v1` returns 401 with WWW-Authenticate pointing at `/.well-known/oauth-protected-resource`; follow `/auth.md` for anonymous registration and optional `public-read`. No paid tier and no private IdP. Remote MCP is not listed on Smithery or the ChatGPT app directory yet. CLI/SDK/MCP npm packages live under `packages/*` (`ayushrai`, `ayushrai-sdk`, `ayushrai-mcp`). `POST /api/a2a` is the A2A search endpoint named by `/.well-known/agent-card.json`. Sandbox: `/api/sandbox` and `/api/sandbox/v1/*`. `POST /api/v1/jobs` returns 202 for a lexical search and `GET /api/v1/jobs/{id}` polls it. `POST /api/v1/batch` runs up to 8 reads. `POST /api/send-email`, the batch, and the job accept an optional `Idempotency-Key` header. The signature directory publishes a public Ed25519 key. The API still accepts unsigned requests. See `/pricing.md` for the free-access statement.",
       ],
     },
   ];

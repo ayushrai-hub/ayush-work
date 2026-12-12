@@ -15,6 +15,12 @@
  *   in `src/lib/publicRoutes.ts`.
  */
 import { prerenderRoutes } from "../publicRoutes";
+import {
+  OAUTH_AS_PATH,
+  OAUTH_PRM_PATH,
+  oauthAuthorizationServerJson,
+  oauthProtectedResourceJson,
+} from "./agentAuth";
 import { AGENT_CARD_PATH, agentCardJson } from "./agentCard";
 import { agentModeJson } from "./agentMode";
 import { docsServerCardJson, DOCS_SERVER_CARD_PATH } from "./docsMcpCard";
@@ -132,6 +138,8 @@ export function agentFiles(): Record<string, string> {
     [AGENT_CARD_PATH.slice(1)]: agentCardJson(),
     [WEB_BOT_AUTH_DIRECTORY_PATH.slice(1)]: webBotAuthDirectoryJson(),
     [DOCS_SERVER_CARD_PATH.slice(1)]: docsServerCardJson(),
+    [OAUTH_PRM_PATH.slice(1)]: oauthProtectedResourceJson(),
+    [OAUTH_AS_PATH.slice(1)]: oauthAuthorizationServerJson(),
   };
   for (const page of listAgentPages()) {
     const name = markdownPublicPath(page.path).replace(/^\//, "");
@@ -153,7 +161,16 @@ export function markdownForRequestPath(urlPath: string): string | null {
 }
 
 /** Paths that are never pages, so negotiation leaves them to the host. */
-const NON_PAGE_PREFIXES = ["/api/", "/_vercel/", "/.netlify/", "/.well-known/", "/assets/", "/images/"];
+const NON_PAGE_PREFIXES = [
+  "/api/",
+  "/agent/",
+  "/oauth/",
+  "/_vercel/",
+  "/.netlify/",
+  "/.well-known/",
+  "/assets/",
+  "/images/",
+];
 
 let htmlRoutes: Set<string> | null = null;
 

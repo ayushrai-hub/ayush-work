@@ -105,6 +105,48 @@ describe("sandbox alias", () => {
     expect(sandbox.body).toBe(live.body);
     expect(live.headers["X-Api-Environment"]).toBeUndefined();
   });
+
+  it("exposes a sandbox index at GET /api/sandbox", () => {
+    const index = agentApiResponse({
+      pathname: "/api/sandbox",
+      method: "GET",
+      params: new URLSearchParams(),
+      clientKey: "sandbox-index",
+    });
+    expect(index.status).toBe(200);
+    expect(index.headers["X-Api-Environment"]).toBe("sandbox");
+    const body = JSON.parse(index.body ?? "{}") as { environment: string; endpoints: { search: string } };
+    expect(body.environment).toBe("sandbox");
+    expect(body.endpoints.search).toContain("/api/sandbox/v1/search");
+  });
+});
+
+/** Anonymous agent-auth discovery (PRM challenge, identity, public-read token). */
+describe("agent auth discovery", () => {
+  it("challenges exact GET /api/v1 with WWW-Authenticate resource_metadata", () => {
+    const challenge = agentApiResponse({
+      pathname: "/api/v1",
+      method: "GET",
+      params: new URLSearchParams(),
+      clientKey: "auth-entry",
+    });
+    expect(challenge.status).toBe(401);
+    expect(challenge.headers["WWW-Authenticate"]).toContain("resource_metadata=");
+    expect(challenge.headers["WWW-Authenticate"]).toContain("oauth-protected-resource");
+    expect(dispatchAgentApi("/api/v1/search", "GET", new URLSearchParams("q=agents&limit=1")).status).toBe(200);
+  });
+
+  it("walks anonymous identity and public token exchange", () => {
+    expect(dispatchAgentApi("/agent/identity", "OPTIONS", new URLSearchParams()).status).toBe(204);
+    const identity = dispatchAgentApi("/agent/identity", "POST", new URLSearchParams(), { type: "anonymous" });
+    expect(identity.status).toBe(200);
+    expect(JSON.stringify(identity.body)).toContain("oauth/token");
+    const token = dispatchAgentApi("/oauth/token", "POST", new URLSearchParams(), { grant_type: "public" });
+    expect(token.status).toBe(200);
+    expect(token.body).toMatchObject({ access_token: "public-read", token_type: "Bearer" });
+    expect(dispatchAgentApi("/agent/claim", "POST", new URLSearchParams(), {}).status).toBe(200);
+    expect(dispatchAgentApi("/agent/events", "OPTIONS", new URLSearchParams()).status).toBe(204);
+  });
 });
 
 /** Documentation MCP lists pages and returns Markdown. */

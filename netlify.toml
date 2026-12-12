@@ -18,6 +18,28 @@
   to = "https://ayush-rai-work.vercel.app/_vercel/speed-insights/:splat"
   status = 200
 
+# Agent-auth discovery entry, sandbox index, and WorkOS-shaped agent/oauth endpoints.
+# Exact /api/v1 must sit ahead of /api/v1/* and the /api/* splat.
+[[redirects]]
+  from = "/api/v1"
+  to = "/.netlify/functions/agent-auth?path=/api/v1"
+  status = 200
+
+[[redirects]]
+  from = "/api/sandbox"
+  to = "/.netlify/functions/agent-auth?path=/api/sandbox"
+  status = 200
+
+[[redirects]]
+  from = "/agent/*"
+  to = "/.netlify/functions/agent-auth?path=/agent/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/oauth/*"
+  to = "/.netlify/functions/agent-auth?path=/oauth/:splat"
+  status = 200
+
 # Versioned project routes land on the existing projects function.
 # These rules are ahead of the /api/* splat so they match first.
 [[redirects]]
@@ -181,6 +203,20 @@
     Content-Type = "application/json; charset=utf-8"
     Cache-Control = "public, max-age=3600"
     Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/.well-known/oauth-protected-resource"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/oauth-authorization-server"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
 
 [[headers]]
   for = "/.well-known/http-message-signatures-directory"

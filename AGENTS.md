@@ -45,7 +45,7 @@ OpenAPI: `https://www.ayushrai.site/openapi.json`
 API catalog (RFC 9727): `https://www.ayushrai.site/.well-known/api-catalog`
 Developer docs: `https://www.ayushrai.site/developers`
 
-The API is free, public, and needs no key. `/api/sandbox/v1/*` is an alias of the same public reads (same records, no writes, no separate dataset); docs: `/sandbox` and `/sandbox.md`. Responses carry `X-Api-Environment: sandbox`. There is no paid tier. `POST /api/v1/batch` runs up to 8 of those reads in one call. `POST /api/send-email` and the batch accept an optional `Idempotency-Key` header.
+The API is free, public, and needs no key for concrete reads. `/api/sandbox` lists the sandbox alias; `/api/sandbox/v1/*` is that alias of the same public reads (same records, no writes, no separate dataset); docs: `/sandbox` and `/sandbox.md`. Responses carry `X-Api-Environment: sandbox`. There is no paid tier. `POST /api/v1/batch` runs up to 8 of those reads in one call. `POST /api/send-email` and the batch accept an optional `Idempotency-Key` header.
 
 ## Errors and rate limits
 
@@ -107,7 +107,7 @@ WebMCP `search_portfolio_projects` registers on `document.modelContext` when tha
 
 ## Authentication
 
-The REST API, `/ask`, and MCP server are public and unauthenticated. See `/auth.md`. There is no OAuth protected-resource metadata and no `WWW-Authenticate` challenge on these routes by design.
+Concrete REST reads (`/api/v1/search`, `/api/v1/projects`, …), `/ask`, MCP, and `/api/sandbox/v1/*` are public and need no key. Exact `GET /api/v1` is a discovery entry that returns `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource"`. Follow `/auth.md` (and the PRM → AS → `/agent/identity` → `/oauth/token` chain) for anonymous registration and an optional non-secret `public-read` bearer. RFC 9728 and RFC 8414 metadata live at `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`.
 
 ## Agent mode and discovery
 
@@ -121,7 +121,7 @@ The REST API, `/ask`, and MCP server are public and unauthenticated. See `/auth.
 
 ## Domains
 
-AI Engineering hiring homepage is `/ai-engineering` (about `/ai-engineering/about`, skills `/ai-engineering/skills`). The evidence dossier that used to live at `/ai-engineering` is at `/ai-engineering/data`; `/ai-engineering.md` remains that technical dossier twin. Other evidence-backed dossiers live under `/software-engineering`, `/gtm-revops`, `/software-services`, `/experience`, and `/open-source` (`src/content/domains.ts`). There is no `/ai-engineering/inference` or `/software-engineering/distributed-systems` page: those topics are gaps, not empty URLs. There is no published SDK package or OAuth login. Pricing for the public API is documented at `/pricing.md` (free; no paid tiers).
+AI Engineering hiring homepage is `/ai-engineering` (about `/ai-engineering/about`, skills `/ai-engineering/skills`). The evidence dossier that used to live at `/ai-engineering` is at `/ai-engineering/data`; `/ai-engineering.md` remains that technical dossier twin. Other evidence-backed dossiers live under `/software-engineering`, `/gtm-revops`, `/software-services`, `/experience`, and `/open-source` (`src/content/domains.ts`). There is no `/ai-engineering/inference` or `/software-engineering/distributed-systems` page: those topics are gaps, not empty URLs. There is no paid OAuth login or private IdP; anonymous agent-auth discovery is documented at `/auth.md`. CLI/SDK/MCP packages live under `packages/*` (`ayushrai`, `ayushrai-sdk`, `ayushrai-mcp`). Pricing for the public API is documented at `/pricing.md` (free; no paid tiers).
 
 ## Working in this repo
 

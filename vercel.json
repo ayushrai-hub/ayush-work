@@ -11,6 +11,22 @@
   ],
   "rewrites": [
     {
+      "source": "/api/v1",
+      "destination": "/api/agent-auth?path=/api/v1"
+    },
+    {
+      "source": "/api/sandbox",
+      "destination": "/api/agent-auth?path=/api/sandbox"
+    },
+    {
+      "source": "/agent/:path*",
+      "destination": "/api/agent-auth?path=/agent/:path*"
+    },
+    {
+      "source": "/oauth/:path*",
+      "destination": "/api/agent-auth?path=/oauth/:path*"
+    },
+    {
       "source": "/api/v1/projects/:slug",
       "destination": "/api/projects?slug=:slug"
     },
@@ -217,6 +233,40 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     },

@@ -16,6 +16,7 @@ import { readFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { resolve } from "node:path";
 import type { Connect, Plugin } from "vite";
+import { isAgentAuthPath, OAUTH_AS_PATH, OAUTH_PRM_PATH } from "./agentAuth";
 import { agentModeJson, wantsAgentMode } from "./agentMode";
 import { API_CATALOG_CONTENT_TYPE, API_CATALOG_PATH } from "./apiCatalog";
 import { DOCS_MCP_PATH, DOCS_SERVER_CARD_PATH } from "./docsMcpCard";
@@ -61,6 +62,8 @@ const WELL_KNOWN_TYPES: Record<string, Record<string, string>> = {
     "Content-Type": "application/json; charset=utf-8",
     ...DISCOVERY_CORS,
   },
+  [OAUTH_PRM_PATH]: { "Content-Type": "application/json; charset=utf-8", ...DISCOVERY_CORS },
+  [OAUTH_AS_PATH]: { "Content-Type": "application/json; charset=utf-8", ...DISCOVERY_CORS },
 };
 
 /** Writes status, Content-Type, `nosniff`, any extra headers, and the body to a Node response. */
@@ -222,7 +225,13 @@ function attach(middlewares: Connect.Server) {
       return;
     }
 
-    if (pathname === "/api/v1/batch" || pathname === "/api/v1/jobs" || pathname === "/api/a2a" || pathname.startsWith("/api/v1/jobs/")) {
+    if (
+      pathname === "/api/v1/batch" ||
+      pathname === "/api/v1/jobs" ||
+      pathname === "/api/a2a" ||
+      pathname.startsWith("/api/v1/jobs/") ||
+      isAgentAuthPath(pathname)
+    ) {
       void (async () => {
         const chunks: Buffer[] = [];
         for await (const chunk of req) chunks.push(chunk as Buffer);

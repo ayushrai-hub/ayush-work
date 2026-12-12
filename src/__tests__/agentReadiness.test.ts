@@ -440,13 +440,19 @@ describe("MCP discovery", () => {
 
 /** Auth docs, agent-mode JSON, and NLWeb-shaped /ask. */
 describe("auth, agent mode, and ask", () => {
-  it("documents that the public API needs no authentication", () => {
+  it("documents anonymous agent-auth discovery and keyless concrete reads", () => {
     const auth = renderAuthMarkdown();
     expect(auth.startsWith("# Authentication\n")).toBe(true);
-    expect(auth).toContain("public, read-only");
-    expect(auth).toContain("no authentication");
-    expect(auth).not.toContain("identity_endpoint");
+    expect(auth).toContain("need **no authentication**");
+    expect(auth).toContain("identity_endpoint");
+    expect(auth).toContain("/.well-known/oauth-protected-resource");
+    expect(auth).toContain("/.well-known/oauth-authorization-server");
+    expect(auth).toContain("WWW-Authenticate");
     expect(agentFiles()["auth.md"]).toBe(auth);
+    expect(JSON.parse(agentFiles()[".well-known/oauth-protected-resource"]).resource).toContain("/api/v1");
+    expect(JSON.parse(agentFiles()[".well-known/oauth-authorization-server"]).agent_auth.identity_types_supported).toContain(
+      "anonymous",
+    );
   });
 
   it("builds a distinct agent-mode document for ?mode=agent", () => {

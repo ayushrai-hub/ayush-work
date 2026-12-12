@@ -14,6 +14,7 @@
  *   `apiError.ts`, and `../siteOrigins.ts` (the CORS allow-list).
  */
 import { handleA2aRpc } from "./a2a";
+import { dispatchAgentAuth } from "./agentAuth";
 import { A2A_PATH } from "./agentCard";
 import { apiErrorBody, type ApiErrorCode } from "./apiError";
 import { runReadBatch } from "./batch";
@@ -142,6 +143,8 @@ export function dispatchAgentApi(
   body?: unknown,
   idempotencyKey?: string | null,
 ): AgentHttpResult {
+  const auth = dispatchAgentAuth(pathname, method, body);
+  if (auth) return auth;
   if (method === "OPTIONS") return { status: 204, body: null };
   if (method === "POST" && pathname === "/api/v1/batch") {
     return runReadBatch(body, idempotencyKey, (path, query) => dispatchAgentApi(path, "GET", query));
@@ -331,10 +334,16 @@ export function agentApiResponse(input: {
     ...corsHeaders(input.origin),
   };
   if (isSandboxRequest(input.pathname, input.params)) headers["X-Api-Environment"] = "sandbox";
-  const pathname = logicalApiPath(input.pathname);
+  // Keep exact `/api/sandbox` on the auth dispatcher; only rewrite `/api/sandbox/v1/*`.
+  const pathname =
+    input.pathname.replace(/\/+$/, "") === "/api/sandbox"
+      ? "/api/sandbox"
+      : logicalApiPath(input.pathname);
   let result: AgentHttpResult;
   if (method === "OPTIONS") {
-    result = { status: 204, body: null };
+    // Still dispatch so agent-auth surfaces can attach Allow / CORS extras; no rate-limit cost.
+    result = safeDispatch(pathname, method, input.params, input.body, input.idempotencyKey);
+    if (result.headers) Object.assign(headers, result.headers);
   } else {
     const limit = takeRateLimit(input.clientKey);
     Object.assign(headers, limit.headers);
