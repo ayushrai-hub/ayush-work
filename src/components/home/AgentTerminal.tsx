@@ -42,31 +42,27 @@ export default function AgentTerminal() {
         >
           {title}
         </h2>
-        <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">
+        <p className="copy-block copy-block--flush mt-4">
           The same content powers the HTML pages, Markdown twins, search API, and MCP tools.
           Start with the index file, then open any path with <code className="font-mono text-sm">.md</code> appended.
         </p>
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-sm border border-rule bg-[#121211] text-[#e8e6df] shadow-sm">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-          <span className="font-mono text-xs text-white/50">ayushrai.site · agent</span>
-          <button
-            type="button"
-            onClick={copy}
-            className="rounded-sm border border-white/15 px-2.5 py-1 font-mono text-xs text-white/80 transition-colors hover:border-white/40 hover:text-white"
-          >
+      <div className="agent-terminal mt-8 overflow-hidden rounded-sm border border-rule shadow-sm">
+        <div className="agent-terminal__chrome flex items-center justify-between border-b px-4 py-2">
+          <span className="font-mono text-xs opacity-60">ayushrai.site · agent</span>
+          <button type="button" onClick={copy} className="btn-action btn-github">
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
-        <pre className="overflow-x-auto p-5 font-mono text-sm leading-relaxed">
-          <span className="text-[#7eb89a]">$</span> {command}
+        <pre className="agent-terminal__body overflow-x-auto p-5 font-mono text-sm leading-relaxed">
+          <span className="agent-terminal__prompt">$</span> {command}
         </pre>
       </div>
 
-      <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Agent documents">
+      <nav className="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Agent documents">
         {links.map((link) => (
-          <a key={link.href} href={link.href} className="btn-action">
+          <a key={link.href} href={link.href} className="btn-action btn-architecture">
             {link.label}
           </a>
         ))}

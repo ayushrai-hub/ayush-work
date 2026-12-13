@@ -70,16 +70,10 @@ export default function HomePage() {
 
               <div className="home-hero__actions">
                 <nav className="home-hero__action-row" aria-label="Primary actions">
-                  <Link
-                    to="/explore-projects"
-                    className="btn home-hero__btn home-hero__btn--primary home-hero__btn--projects"
-                  >
+                  <Link to="/explore-projects" className="btn-primary btn-projects">
                     All projects
                   </Link>
-                  <Link
-                    to="/contact"
-                    className="btn home-hero__btn home-hero__btn--primary home-hero__btn--contact"
-                  >
+                  <Link to="/contact" className="btn-primary btn-contact">
                     Contact
                   </Link>
                 </nav>
@@ -88,7 +82,7 @@ export default function HomePage() {
                     href={person.primaryProfiles.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn home-hero__btn home-hero__btn--github"
+                    className="btn btn-github"
                   >
                     GitHub ↗
                   </a>
@@ -96,42 +90,33 @@ export default function HomePage() {
                     href={person.primaryProfiles.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn home-hero__btn home-hero__btn--linkedin"
+                    className="btn btn-linkedin"
                   >
                     LinkedIn ↗
                   </a>
-                  <a
-                    href={`mailto:${person.email}`}
-                    className="btn home-hero__btn home-hero__btn--email"
-                  >
+                  <a href={`mailto:${person.email}`} className="btn btn-email">
                     Email ↗
                   </a>
                   <a
                     href={person.primaryProfiles.cal}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn home-hero__btn home-hero__btn--calendly"
+                    className="btn btn-calendly"
                   >
                     Calendly ↗
                   </a>
                 </nav>
                 <nav className="home-hero__action-row" aria-label="On this site">
-                  <Link to="/gtm" className="btn home-hero__btn home-hero__btn--gtm">
+                  <Link to="/gtm" className="btn btn-gtm">
                     GTM engineering
                   </Link>
-                  <Link
-                    to="/ai-engineering"
-                    className="btn home-hero__btn home-hero__btn--ai"
-                  >
+                  <Link to="/ai-engineering" className="btn btn-ai">
                     AI Engineering
                   </Link>
-                  <Link
-                    to="/who-is-ayush"
-                    className="btn home-hero__btn home-hero__btn--who"
-                  >
+                  <Link to="/who-is-ayush" className="btn btn-who">
                     Who is Ayush?
                   </Link>
-                  <a href="#gtm-architecture" className="btn home-hero__btn home-hero__btn--architecture">
+                  <a href="#gtm-architecture" className="btn btn-architecture">
                     Systems architecture
                   </a>
                 </nav>

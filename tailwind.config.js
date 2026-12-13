@@ -25,6 +25,16 @@ export default {
     'copy-block--green',
     'copy-block--blue',
     'copy-block--flush',
+    'btn-projects',
+    'btn-contact',
+    'btn-github',
+    'btn-linkedin',
+    'btn-email',
+    'btn-calendly',
+    'btn-gtm',
+    'btn-ai',
+    'btn-who',
+    'btn-architecture',
   ],
   theme: {
     screens: {

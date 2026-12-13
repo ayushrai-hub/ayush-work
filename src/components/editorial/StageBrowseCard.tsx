@@ -59,7 +59,7 @@ export default function StageBrowseCard({
 
   const openChip =
     showOpenAction && href ? (
-      <Link to={href} className="btn-action">
+      <Link to={href} className="btn-action btn-projects">
         Open
       </Link>
     ) : null;
@@ -67,7 +67,7 @@ export default function StageBrowseCard({
     showOpenAction && externalHref ? (
       <a
         href={externalHref}
-        className="btn-action"
+        className="btn-action btn-architecture"
         target="_blank"
         rel="noopener noreferrer"
       >

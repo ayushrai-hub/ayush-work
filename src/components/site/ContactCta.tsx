@@ -7,7 +7,7 @@
  * Connects to:
  * - DomainPage, WorkDetailPage, AboutPage, and other opportunity pages.
  * - Depends on `person` from src/content; ReadingSurface for Layer-2 chrome.
- * - Shared `.btn` / `.btn-action` design system in src/index.css
+ * - Shared colorful `.btn` / purpose tones (btn-contact, btn-calendly, …) in src/index.css
  */
 
 import { Link } from "react-router-dom";
@@ -37,14 +37,14 @@ export default function ContactCta({ title = "Next step", prompt }: ContactCtaPr
         className="mt-5 flex flex-wrap items-center gap-2"
         aria-label="Opportunity actions"
       >
-        <Link to="/contact" className="btn-action">
+        <Link to="/contact" className="btn-action btn-contact">
           Contact
         </Link>
         <a
           href={person.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-action"
+          className="btn-action btn-github"
         >
           Resume ↗
         </a>
@@ -52,24 +52,24 @@ export default function ContactCta({ title = "Next step", prompt }: ContactCtaPr
           href={person.primaryProfiles.cal}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-action"
+          className="btn-action btn-calendly"
         >
           Calendly ↗
         </a>
-        <a href={`mailto:${person.email}`} className="btn-action">
+        <a href={`mailto:${person.email}`} className="btn-action btn-email">
           Email ↗
         </a>
         <a
           href={person.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-action"
+          className="btn-action btn-gtm"
         >
           WhatsApp ↗
         </a>
       </nav>
       <p className="mt-5">
-        <Link to="/contact" className="btn-primary">
+        <Link to="/contact" className="btn-primary btn-contact">
           Contact page
         </Link>
       </p>

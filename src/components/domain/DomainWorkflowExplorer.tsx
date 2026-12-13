@@ -62,7 +62,7 @@ export default function DomainWorkflowExplorer({
         >
           {title}
         </h2>
-        <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">{dek}</p>
+        <p className="copy-block copy-block--flush mt-4">{dek}</p>
       </div>
 
       <div

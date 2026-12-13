@@ -77,18 +77,66 @@
   --dot-space: 22px;
   --dot-color: rgba(26, 26, 26, 0.28);
 
-  /* Buttons */
-  --btn-bg: color-mix(in srgb, var(--surface-primary) 94%, var(--text-primary) 2%);
+  /* Agent terminal panel (always dark editorial chrome) */
+  --terminal-bg: #1a1c1a;
+  --terminal-fg: #e8e6df;
+  --terminal-chrome: color-mix(in srgb, var(--terminal-fg) 12%, transparent);
+  --terminal-prompt: #7eb89a;
+
+  /* Workflow minimap node fills (React Flow needs concrete colors) */
+  --workflow-minimap-source: #c5d4e0;
+  --workflow-minimap-llm: #d4cce0;
+  --workflow-minimap-decision: #e4d4b8;
+  --workflow-minimap-validation: #c5d9c8;
+  --workflow-minimap-human: #e6cfb8;
+  --workflow-minimap-database: #c8c9cc;
+  --workflow-minimap-output: #b7cfc0;
+
+  /* Buttons — homepage hero tones are the site-wide language */
   --btn-text: var(--text-primary);
-  --btn-border: color-mix(in srgb, var(--text-primary) 16%, var(--border-primary));
-  --btn-hover-bg: color-mix(in srgb, var(--surface-primary) 84%, var(--text-primary) 5%);
-  --btn-hover-border: color-mix(in srgb, var(--text-primary) 32%, var(--border-primary));
   --btn-inset-highlight: color-mix(in srgb, #ffffff 42%, transparent);
   --btn-radius: 0.125rem;
   --btn-min-height: 2.75rem;
   --btn-pad-y: 0.5rem;
   --btn-pad-x: 0.9rem;
   --btn-font-size: 0.72rem;
+
+  /* Soft green (email / GTM / default action chips) */
+  --btn-green-bg: color-mix(in srgb, var(--surface-primary) 72%, var(--accent-primary) 28%);
+  --btn-green-border: color-mix(in srgb, var(--accent-primary) 42%, var(--border-green));
+  --btn-green-accent: var(--accent-primary);
+
+  /* Strong green (primary / All projects) */
+  --btn-projects-bg: color-mix(in srgb, var(--accent-primary) 22%, var(--surface-primary));
+  --btn-projects-border: color-mix(in srgb, var(--accent-primary) 55%, var(--border-green));
+  --btn-projects-accent: var(--accent-primary);
+
+  --btn-blue-bg: var(--surface-blue);
+  --btn-blue-border: var(--border-blue);
+  --btn-blue-accent: var(--accent-blue);
+
+  --btn-rose-bg: var(--surface-rose);
+  --btn-rose-border: var(--border-rose);
+  --btn-rose-accent: var(--accent-rose);
+
+  --btn-warm-bg: var(--surface-warm);
+  --btn-warm-border: var(--border-warm);
+  --btn-warm-accent: var(--stage-business);
+
+  --btn-neutral-bg: var(--surface-neutral);
+  --btn-neutral-border: color-mix(in srgb, var(--text-primary) 32%, var(--border-neutral));
+  --btn-neutral-accent: var(--text-primary);
+
+  --btn-violet-bg: color-mix(in srgb, var(--stage-measure) 12%, var(--surface-primary));
+  --btn-violet-border: color-mix(in srgb, var(--stage-measure) 38%, var(--border-primary));
+  --btn-violet-accent: var(--stage-measure);
+
+  /* Defaults used by bare .btn */
+  --btn-bg: var(--btn-green-bg);
+  --btn-border: var(--btn-green-border);
+  --btn-accent: var(--btn-green-accent);
+  --btn-hover-bg: color-mix(in srgb, var(--btn-bg) 78%, var(--btn-accent) 22%);
+  --btn-hover-border: color-mix(in srgb, var(--btn-accent) 62%, var(--border-primary));
 
   /* Fluid type + surface padding */
   --type-display: clamp(2rem, 4vw, 3.25rem);
@@ -157,12 +205,56 @@
   --dot-space: 24px;
   --dot-color: rgba(237, 240, 235, 0.14);
 
-  --btn-bg: color-mix(in srgb, var(--surface-primary) 90%, var(--text-primary) 4%);
-  --btn-text: var(--text-primary);
-  --btn-border: color-mix(in srgb, var(--text-primary) 18%, var(--border-primary));
-  --btn-hover-bg: color-mix(in srgb, var(--surface-secondary) 88%, var(--text-primary) 6%);
-  --btn-hover-border: color-mix(in srgb, var(--text-primary) 28%, var(--border-primary));
+  --terminal-bg: #121411;
+  --terminal-fg: #edf0eb;
+  --terminal-chrome: color-mix(in srgb, var(--terminal-fg) 14%, transparent);
+  --terminal-prompt: var(--accent-primary);
+
+  --workflow-minimap-source: #3a4660;
+  --workflow-minimap-llm: #4a4060;
+  --workflow-minimap-decision: #554838;
+  --workflow-minimap-validation: #3a5446;
+  --workflow-minimap-human: #554840;
+  --workflow-minimap-database: #3a4340;
+  --workflow-minimap-output: #3a5446;
+
   --btn-inset-highlight: color-mix(in srgb, #ffffff 8%, transparent);
+
+  /* Dark fills sit above tinted cards — slightly lifted from surface-* */
+  --btn-green-bg: color-mix(in srgb, var(--accent-primary) 22%, var(--surface-secondary));
+  --btn-green-border: color-mix(in srgb, var(--accent-primary) 52%, var(--border-green));
+  --btn-green-accent: var(--accent-primary);
+
+  --btn-projects-bg: color-mix(in srgb, var(--accent-primary) 34%, var(--surface-secondary));
+  --btn-projects-border: color-mix(in srgb, var(--accent-primary) 62%, var(--border-green));
+  --btn-projects-accent: var(--accent-primary);
+
+  --btn-blue-bg: color-mix(in srgb, var(--accent-blue) 22%, var(--surface-blue));
+  --btn-blue-border: color-mix(in srgb, var(--accent-blue) 48%, var(--border-blue));
+  --btn-blue-accent: var(--accent-blue);
+
+  --btn-rose-bg: color-mix(in srgb, var(--accent-rose) 24%, var(--surface-rose));
+  --btn-rose-border: color-mix(in srgb, var(--accent-rose) 48%, var(--border-rose));
+  --btn-rose-accent: var(--accent-rose);
+
+  --btn-warm-bg: color-mix(in srgb, var(--stage-business) 22%, var(--surface-warm));
+  --btn-warm-border: color-mix(in srgb, var(--stage-business) 48%, var(--border-warm));
+  --btn-warm-accent: var(--stage-business);
+
+  --btn-neutral-bg: color-mix(in srgb, var(--text-primary) 10%, var(--surface-secondary));
+  --btn-neutral-border: color-mix(in srgb, var(--text-primary) 32%, var(--border-neutral));
+  --btn-neutral-accent: var(--text-primary);
+
+  --btn-violet-bg: color-mix(in srgb, var(--stage-measure) 26%, var(--surface-secondary));
+  --btn-violet-border: color-mix(in srgb, var(--stage-measure) 48%, var(--border-primary));
+  --btn-violet-accent: var(--stage-measure);
+
+  --btn-bg: var(--btn-green-bg);
+  --btn-border: var(--btn-green-border);
+  --btn-accent: var(--btn-green-accent);
+  --btn-text: var(--text-primary);
+  --btn-hover-bg: color-mix(in srgb, var(--btn-bg) 78%, var(--btn-accent) 22%);
+  --btn-hover-border: color-mix(in srgb, var(--btn-accent) 62%, var(--border-primary));
 
   --bg: var(--page-bg);
   --bg-elevated: var(--surface-primary);

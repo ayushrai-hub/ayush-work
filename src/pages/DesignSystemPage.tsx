@@ -98,6 +98,39 @@ export default function DesignSystemPage() {
               Selected
             </button>
           </div>
+          <p className="mt-4 text-sm text-ink-faint">Purpose tones (homepage language)</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className="btn btn-projects">
+              Projects
+            </button>
+            <button type="button" className="btn btn-contact">
+              Contact
+            </button>
+            <button type="button" className="btn btn-github">
+              GitHub
+            </button>
+            <button type="button" className="btn btn-linkedin">
+              LinkedIn
+            </button>
+            <button type="button" className="btn btn-email">
+              Email
+            </button>
+            <button type="button" className="btn btn-calendly">
+              Calendly
+            </button>
+            <button type="button" className="btn btn-gtm">
+              GTM
+            </button>
+            <button type="button" className="btn btn-ai">
+              AI Engineering
+            </button>
+            <button type="button" className="btn btn-who">
+              Who is Ayush?
+            </button>
+            <button type="button" className="btn btn-architecture">
+              Architecture
+            </button>
+          </div>
           <p className="mt-6">
             <a href="#main" className="link-underline">
               Underline link

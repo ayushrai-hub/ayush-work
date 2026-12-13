@@ -240,10 +240,18 @@
   }
 
   /*
-   * Shared button system — technical-docs chips.
-   * Token-driven so light/dark and touch targets stay consistent.
+   * Shared button system — homepage hero language, site-wide.
+   * Soft tinted fills, thin borders, monospace labels, square corners.
+   * Hierarchy: primary (strong green) > secondary (blue) > action (soft green).
+   * Purpose tones: .btn-projects|contact|github|linkedin|email|calendly|gtm|ai|who|architecture
    */
   .btn {
+    --btn-bg: var(--btn-green-bg);
+    --btn-border: var(--btn-green-border);
+    --btn-accent: var(--btn-green-accent);
+    --btn-hover-bg: color-mix(in srgb, var(--btn-bg) 78%, var(--btn-accent) 22%);
+    --btn-hover-border: color-mix(in srgb, var(--btn-accent) 62%, var(--border-primary));
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -255,6 +263,7 @@
     border-radius: var(--btn-radius);
     background: var(--btn-bg);
     color: var(--btn-text);
+    box-shadow: inset 0 1px 0 var(--btn-inset-highlight);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: var(--btn-font-size);
     font-weight: 500;
@@ -268,7 +277,8 @@
       background-color var(--dur-short) var(--ease-out),
       border-color var(--dur-short) var(--ease-out),
       color var(--dur-short) var(--ease-out),
-      box-shadow var(--dur-short) var(--ease-out);
+      box-shadow var(--dur-short) var(--ease-out),
+      transform var(--dur-short) var(--ease-out);
   }
 
   .btn:hover {
@@ -276,6 +286,12 @@
     background: var(--btn-hover-bg);
     color: var(--btn-text);
     text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+    background: color-mix(in srgb, var(--btn-bg) 70%, var(--btn-accent) 30%);
   }
 
   .btn:focus-visible {
@@ -287,65 +303,129 @@
   .btn[aria-disabled="true"] {
     opacity: 0.55;
     cursor: not-allowed;
+    transform: none;
   }
 
+  /* Strong green — primary CTAs (All projects language). */
   .btn-primary {
     @apply btn;
-    border-color: color-mix(in srgb, var(--text-primary) 28%, var(--border-primary));
-    background: var(--surface-primary);
-    color: var(--text-primary);
-    box-shadow: inset 0 1px 0 var(--btn-inset-highlight);
+    --btn-bg: var(--btn-projects-bg);
+    --btn-border: var(--btn-projects-border);
+    --btn-accent: var(--btn-projects-accent);
+    border-width: 1.5px;
+    font-weight: 600;
   }
 
-  .btn-primary:hover {
-    border-color: var(--btn-hover-border);
-    background: var(--btn-hover-bg);
-    color: var(--btn-text);
-  }
-
+  /* Blue — secondary / navigation CTAs (AI / LinkedIn language). */
   .btn-secondary {
     @apply btn;
+    --btn-bg: var(--btn-blue-bg);
+    --btn-border: var(--btn-blue-border);
+    --btn-accent: var(--btn-blue-accent);
   }
 
-  .btn-secondary:hover {
-    border-color: var(--btn-hover-border);
-    background: var(--btn-hover-bg);
-    color: var(--btn-text);
+  /* Soft green — compact card / workflow / utility chips. */
+  .btn-action {
+    @apply btn;
+    --btn-bg: var(--btn-green-bg);
+    --btn-border: var(--btn-green-border);
+    --btn-accent: var(--btn-green-accent);
+    min-height: max(2.5rem, var(--btn-min-height));
+    padding: 0.45rem 0.8rem;
   }
 
   .btn-ghost {
     @apply btn;
-    border-color: transparent;
+    --btn-bg: transparent;
+    --btn-border: transparent;
+    --btn-accent: var(--accent-primary);
+    --btn-hover-bg: var(--btn-green-bg);
+    --btn-hover-border: var(--btn-green-border);
     background: transparent;
+    border-color: transparent;
     color: var(--text-secondary);
     box-shadow: none;
   }
 
   .btn-ghost:hover {
-    border-color: var(--btn-border);
-    background: var(--btn-bg);
     color: var(--text-primary);
   }
 
-  /* Compact action chip (project rows, featured cases, workflow CTA). */
-  .btn-action {
-    @apply btn;
-    min-height: max(2.5rem, var(--btn-min-height));
-    padding: 0.45rem 0.8rem;
+  /* Purpose tones (homepage hero palette, reusable anywhere). */
+  .btn-projects {
+    --btn-bg: var(--btn-projects-bg);
+    --btn-border: var(--btn-projects-border);
+    --btn-accent: var(--btn-projects-accent);
   }
 
-  /* Pressed / selected filter chips stay in the same family. */
+  .btn-contact {
+    --btn-bg: var(--btn-rose-bg);
+    --btn-border: var(--btn-rose-border);
+    --btn-accent: var(--btn-rose-accent);
+  }
+
+  .btn-github {
+    --btn-bg: var(--btn-neutral-bg);
+    --btn-border: var(--btn-neutral-border);
+    --btn-accent: var(--btn-neutral-accent);
+  }
+
+  .btn-linkedin,
+  .btn-ai,
+  .btn-architecture {
+    --btn-bg: var(--btn-blue-bg);
+    --btn-border: var(--btn-blue-border);
+    --btn-accent: var(--btn-blue-accent);
+  }
+
+  .btn-email,
+  .btn-gtm {
+    --btn-bg: var(--btn-green-bg);
+    --btn-border: var(--btn-green-border);
+    --btn-accent: var(--btn-green-accent);
+  }
+
+  .btn-calendly {
+    --btn-bg: var(--btn-violet-bg);
+    --btn-border: var(--btn-violet-border);
+    --btn-accent: var(--btn-violet-accent);
+  }
+
+  .btn-who {
+    --btn-bg: var(--btn-warm-bg);
+    --btn-border: var(--btn-warm-border);
+    --btn-accent: var(--btn-warm-accent);
+  }
+
+  /* Paint props required so Tailwind does not purge purpose-only custom props. */
+  .btn-projects,
+  .btn-contact,
+  .btn-github,
+  .btn-linkedin,
+  .btn-ai,
+  .btn-architecture,
+  .btn-email,
+  .btn-gtm,
+  .btn-calendly,
+  .btn-who {
+    background: var(--btn-bg);
+    border-color: var(--btn-border);
+  }
+
+  /* Pressed / selected filter chips. */
   .btn[aria-pressed="true"],
   .btn-active {
-    border-color: color-mix(in srgb, var(--text-primary) 40%, var(--border-primary));
-    background: color-mix(in srgb, var(--text-primary) 8%, var(--surface-primary));
+    --btn-bg: color-mix(in srgb, var(--btn-accent, var(--accent-primary)) 18%, var(--surface-primary));
+    --btn-border: color-mix(in srgb, var(--btn-accent, var(--accent-primary)) 48%, var(--border-primary));
+    background: var(--btn-bg);
+    border-color: var(--btn-border);
     color: var(--text-primary);
+    font-weight: 600;
   }
 
   .btn[aria-pressed="true"]:hover,
   .btn-active:hover {
-    border-color: color-mix(in srgb, var(--text-primary) 48%, var(--border-primary));
-    background: color-mix(in srgb, var(--text-primary) 12%, var(--surface-primary));
+    background: color-mix(in srgb, var(--btn-accent, var(--accent-primary)) 26%, var(--surface-primary));
   }
 
   @media (min-width: 768px) {
@@ -353,6 +433,28 @@
     .btn-action {
       white-space: nowrap;
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover,
+    .btn:active {
+      transform: none;
+    }
+  }
+
+  /* Agent setup terminal — tokenized dark chrome that follows theme. */
+  .agent-terminal {
+    background: var(--terminal-bg);
+    color: var(--terminal-fg);
+  }
+
+  .agent-terminal__chrome {
+    border-color: var(--terminal-chrome);
+    color: var(--terminal-fg);
+  }
+
+  .agent-terminal__prompt {
+    color: var(--terminal-prompt);
   }
 
   .meta-row {
@@ -364,9 +466,8 @@
   }
 
   /*
-   * Homepage hero only. Mint feature card in the Products-card family
-   * (left accent, quiet wash) using --surface-green. Action tints live here
-   * so shared .btn variants on other pages stay neutral.
+   * Homepage hero — mint feature card. Button colors come from the shared
+   * .btn / .btn-* purpose system (same language as the rest of the site).
    */
   .home-hero {
     position: relative;
@@ -444,108 +545,13 @@
     border-top: 1px solid color-mix(in srgb, var(--border-green) 85%, var(--ink) 10%);
   }
 
-  .home-hero .home-hero__btn {
-    background: var(--hero-btn-bg);
-    border-color: var(--hero-btn-border);
-    color: var(--ink);
-  }
-
-  .home-hero .home-hero__btn--primary {
-    min-height: 2.5rem;
-    padding: 0.55rem 1rem;
-    border-width: 1.5px;
-    font-weight: 600;
-  }
-
-  .home-hero .home-hero__btn--github {
-    --hero-btn: var(--text-primary);
-    --hero-btn-bg: var(--surface-neutral);
-    --hero-btn-border: color-mix(in srgb, var(--text-primary) 32%, var(--border-neutral));
-    background: var(--surface-neutral);
-    border-color: color-mix(in srgb, var(--text-primary) 32%, var(--border-neutral));
-  }
-
-  .home-hero .home-hero__btn--linkedin,
-  .home-hero .home-hero__btn--ai,
-  .home-hero .home-hero__btn--architecture {
-    --hero-btn: var(--accent-blue);
-    --hero-btn-bg: var(--surface-blue);
-    --hero-btn-border: var(--border-blue);
-    background: var(--surface-blue);
-    border-color: var(--border-blue);
-  }
-
-  .home-hero .home-hero__btn--email,
-  .home-hero .home-hero__btn--gtm {
-    --hero-btn: var(--accent-primary);
-    --hero-btn-bg: color-mix(in srgb, var(--surface-primary) 72%, var(--accent-primary) 28%);
-    --hero-btn-border: color-mix(in srgb, var(--accent-primary) 42%, var(--border-green));
-    background: color-mix(in srgb, var(--surface-primary) 72%, var(--accent-primary) 28%);
-    border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border-green));
-  }
-
-  .home-hero .home-hero__btn--projects {
-    --hero-btn: var(--accent-primary);
-    --hero-btn-bg: color-mix(in srgb, var(--accent-primary) 22%, var(--surface-primary));
-    --hero-btn-border: color-mix(in srgb, var(--accent-primary) 55%, var(--border-green));
-    background: color-mix(in srgb, var(--accent-primary) 22%, var(--surface-primary));
-    border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-green));
-  }
-
-  .home-hero .home-hero__btn--calendly {
-    --hero-btn: var(--stage-measure);
-    --hero-btn-bg: color-mix(in srgb, var(--stage-measure) 12%, var(--surface-primary));
-    --hero-btn-border: color-mix(in srgb, var(--stage-measure) 38%, var(--border-primary));
-    background: color-mix(in srgb, var(--stage-measure) 12%, var(--surface-primary));
-    border-color: color-mix(in srgb, var(--stage-measure) 38%, var(--border-primary));
-  }
-
-  .home-hero .home-hero__btn--who {
-    --hero-btn: var(--stage-business);
-    --hero-btn-bg: var(--surface-warm);
-    --hero-btn-border: var(--border-warm);
-    background: var(--surface-warm);
-    border-color: var(--border-warm);
-  }
-
-  .home-hero .home-hero__btn--contact {
-    --hero-btn: var(--accent-rose);
-    --hero-btn-bg: var(--surface-rose);
-    --hero-btn-border: var(--border-rose);
-    background: var(--surface-rose);
-    border-color: var(--border-rose);
-  }
-
-  .home-hero .home-hero__btn:hover {
-    border-color: color-mix(in srgb, var(--hero-btn, var(--text-primary)) 62%, var(--border-primary));
-    background: color-mix(
-      in srgb,
-      var(--hero-btn-bg, var(--surface-primary)) 78%,
-      var(--hero-btn, var(--text-primary)) 22%
-    );
-    color: var(--text-primary);
-    transform: translateY(-1px);
-  }
-
-  .home-hero .home-hero__btn:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
   @media (max-width: 639px) {
     .home-hero .home-hero__actions {
       gap: 0.5rem;
     }
 
-    .home-hero .home-hero__btn {
-      min-height: var(--btn-min-height);
+    .home-hero .home-hero__action-row .btn {
       max-width: 100%;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .home-hero .home-hero__btn:hover {
-      transform: none;
     }
   }
 

@@ -205,14 +205,19 @@ const WorkflowCanvasInner = forwardRef<WorkflowCanvasHandle, WorkflowCanvasProps
           className="workflow-canvas__minimap"
           nodeColor={(n) => {
             const kind = (n.data as WorkflowNodeData | undefined)?.kind;
-            if (kind === "source") return "#c5d4e0";
-            if (kind === "llm") return "#d4cce0";
-            if (kind === "decision") return "#e4d4b8";
-            if (kind === "validation") return "#c5d9c8";
-            if (kind === "human") return "#e6cfb8";
-            if (kind === "database") return "#c8c9cc";
-            if (kind === "output") return "#b7cfc0";
-            return "var(--bg-elevated)";
+            const root = getComputedStyle(document.documentElement);
+            const token = (name: string, fallback: string) => {
+              const value = root.getPropertyValue(name).trim();
+              return value || fallback;
+            };
+            if (kind === "source") return token("--workflow-minimap-source", "#c5d4e0");
+            if (kind === "llm") return token("--workflow-minimap-llm", "#d4cce0");
+            if (kind === "decision") return token("--workflow-minimap-decision", "#e4d4b8");
+            if (kind === "validation") return token("--workflow-minimap-validation", "#c5d9c8");
+            if (kind === "human") return token("--workflow-minimap-human", "#e6cfb8");
+            if (kind === "database") return token("--workflow-minimap-database", "#c8c9cc");
+            if (kind === "output") return token("--workflow-minimap-output", "#b7cfc0");
+            return token("--bg-elevated", "#faf9f7");
           }}
         />
       </ReactFlow>

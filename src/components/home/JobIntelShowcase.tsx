@@ -44,7 +44,7 @@ export default function JobIntelShowcase() {
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary"
+              className="btn-primary btn-projects"
             >
               Open live table ↗
             </a>
@@ -52,11 +52,11 @@ export default function JobIntelShowcase() {
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary"
+              className="btn-action btn-github"
             >
               GitHub ↗
             </a>
-            <Link to={productHref} className="btn-secondary">
+            <Link to={productHref} className="btn-secondary btn-ai">
               Product page
             </Link>
           </div>

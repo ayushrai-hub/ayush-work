@@ -56,28 +56,28 @@ export default function DomainHomeExtras({ domain }: DomainHomeExtrasProps) {
           >
             Explore this domain
           </h2>
-          <p className="mt-3 max-w-measure text-ink-muted">
+          <p className="copy-block copy-block--flush mt-3">
             Canonical pages for this microsite. Labs and case studies above stay where they are.
           </p>
           <ul className="mt-6 flex flex-wrap gap-3">
             <li>
-              <Link to={aboutPath} className="btn-secondary">
+              <Link to={aboutPath} className="btn-secondary btn-who">
                 About
               </Link>
             </li>
             <li>
-              <Link to={skillsPath} className="btn-secondary">
+              <Link to={skillsPath} className="btn-secondary btn-ai">
                 Skills &amp; Tools
               </Link>
             </li>
             <li>
-              <Link to={projectsPath} className="btn-secondary">
+              <Link to={projectsPath} className="btn-secondary btn-projects">
                 Products &amp; Projects
               </Link>
             </li>
             {portfolio.evidencePath ? (
               <li>
-                <Link to={portfolio.evidencePath} className="btn-secondary">
+                <Link to={portfolio.evidencePath} className="btn-secondary btn-architecture">
                   {portfolio.evidenceLabel ?? "Data & Evidence"}
                 </Link>
               </li>

@@ -202,13 +202,13 @@ export default function ProjectDescriptionCard({
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link to={model.href} className="btn-action">
+        <Link to={model.href} className="btn-action btn-projects">
           Open
         </Link>
         {model.demoUrl ? (
           <a
             href={model.demoUrl}
-            className="btn-action"
+            className="btn-action btn-architecture"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -218,7 +218,7 @@ export default function ProjectDescriptionCard({
         {model.githubUrl ? (
           <a
             href={model.githubUrl}
-            className="btn-action"
+            className="btn-action btn-github"
             target="_blank"
             rel="noopener noreferrer"
           >

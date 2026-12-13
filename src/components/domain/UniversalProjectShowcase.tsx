@@ -116,7 +116,7 @@ export function UniversalProjectCardView({
         ) : null}
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link to={project.href} className="btn-primary">
+          <Link to={project.href} className="btn-primary btn-projects">
             Case study
           </Link>
           {project.githubUrl ? (
@@ -124,7 +124,7 @@ export function UniversalProjectCardView({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary"
+              className="btn-action btn-github"
             >
               GitHub ↗
             </a>
@@ -134,21 +134,21 @@ export function UniversalProjectCardView({
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary"
+              className="btn-action btn-architecture"
             >
               Live demo ↗
             </a>
           ) : null}
           {project.secondaryHref && project.secondaryLabel ? (
-            <Link to={project.secondaryHref} className="btn-secondary">
+            <Link to={project.secondaryHref} className="btn-secondary btn-ai">
               {project.secondaryLabel}
             </Link>
           ) : null}
           {hasWorkflow && workflowSlug ? (
-            <WorkflowExploreButton slug={workflowSlug} className="btn-secondary" />
+            <WorkflowExploreButton slug={workflowSlug} className="btn-action btn-architecture" />
           ) : (
             <span
-              className="btn-secondary cursor-not-allowed opacity-60"
+              className="btn-action btn-github cursor-not-allowed opacity-60"
               title="No verified interactive workflow is registered for this entry yet."
               aria-disabled="true"
             >

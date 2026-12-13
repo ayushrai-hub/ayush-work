@@ -94,7 +94,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
         )}
 
         <div className="mt-7 flex flex-wrap gap-2">
-          <Link to={project.href} className="btn-action">
+          <Link to={project.href} className="btn-action btn-projects">
             On this site
           </Link>
           {project.githubUrl && (
@@ -102,7 +102,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-action"
+              className="btn-action btn-github"
             >
               GitHub <span aria-hidden="true">↗</span>
             </a>
@@ -112,17 +112,17 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-action"
+              className="btn-action btn-architecture"
             >
               Live <span aria-hidden="true">↗</span>
             </a>
           )}
           {loomUrl && (
-            <button type="button" className="btn-action" onClick={openVideo}>
+            <button type="button" className="btn-action btn-calendly" onClick={openVideo}>
               Watch walkthrough
             </button>
           )}
-          <WorkflowExploreButton slug={project.slug} className="btn-action" />
+          <WorkflowExploreButton slug={project.slug} className="btn-action btn-architecture" />
         </div>
       </div>
 

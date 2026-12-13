@@ -106,7 +106,7 @@ export default function ProductDetailPage() {
               href={product.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-action"
+              className="btn-action btn-architecture"
             >
               Live site ↗
             </a>
@@ -116,22 +116,22 @@ export default function ProductDetailPage() {
               href={product.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-action"
+              className="btn-action btn-github"
             >
               Source repository ↗
             </a>
           )}
           {product.relatedWorkSlug && (
-            <Link to={`/work/${product.relatedWorkSlug}`} className="btn-action">
+            <Link to={`/work/${product.relatedWorkSlug}`} className="btn-action btn-projects">
               Case study
             </Link>
           )}
           {product.log.length > 0 && (
-            <Link to={`/products/${product.slug}/log`} className="btn-action">
+            <Link to={`/products/${product.slug}/log`} className="btn-action btn-who">
               Build log
             </Link>
           )}
-          <WorkflowExploreButton slug={product.slug} className="btn-action" />
+          <WorkflowExploreButton slug={product.slug} className="btn-action btn-architecture" />
         </p>
 
         {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (

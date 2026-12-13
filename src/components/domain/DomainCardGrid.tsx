@@ -40,7 +40,7 @@ export default function DomainCardGrid({
         <h2 id={headingId} className="mt-2 font-display text-3xl text-ink md:text-4xl">
           {title}
         </h2>
-        <p className="mt-4 max-w-measure text-ink-muted leading-relaxed">{dek}</p>
+        <p className="copy-block copy-block--flush mt-4">{dek}</p>
       </div>
       <ul className="mt-10 grid gap-3 md:grid-cols-2">
         {cards.map((card) => (
@@ -53,7 +53,7 @@ export default function DomainCardGrid({
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{card.summary}</p>
               <p className="mt-3 font-mono text-xs text-ink-faint">{card.tools}</p>
               <p className="mt-4">
-                <span className="btn-action">{card.evidenceLabel}</span>
+                <span className="btn-action btn-projects">{card.evidenceLabel}</span>
               </p>
             </Link>
           </li>

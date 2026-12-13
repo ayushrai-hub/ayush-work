@@ -211,12 +211,12 @@ export default function ContactPage() {
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
-              className="btn-primary"
+              className="btn-primary btn-contact"
               disabled={status === "sending"}
             >
               {status === "sending" ? "Sending…" : "Send"}
             </button>
-            <a href={mailtoHref} className="btn-secondary">
+            <a href={mailtoHref} className="btn-secondary btn-email">
               Open mail app
             </a>
           </div>
