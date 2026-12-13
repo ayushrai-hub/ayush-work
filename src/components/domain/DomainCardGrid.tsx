@@ -8,6 +8,7 @@
  */
 import { Link } from "react-router-dom";
 import type { DomainCardEntry } from "../../content/domainPortfolios";
+import { toneBandClass, type SurfaceTone } from "../editorial/domainSurfaces";
 
 /** Props for the pastel card grid. */
 export interface DomainCardGridProps {
@@ -16,6 +17,8 @@ export interface DomainCardGridProps {
   title: string;
   dek: string;
   cards: readonly DomainCardEntry[];
+  /** Section surface. Cards keep their own stage tones on top of this band. */
+  tone?: SurfaceTone;
   className?: string;
 }
 
@@ -26,13 +29,14 @@ export default function DomainCardGrid({
   title,
   dek,
   cards,
+  tone = "neutral",
   className = "",
 }: DomainCardGridProps) {
   if (cards.length === 0) return null;
 
   return (
     <section
-      className={`scroll-mt-24 ${className}`.trim()}
+      className={toneBandClass(tone, className)}
       aria-labelledby={headingId}
     >
       <div className="max-w-3xl">

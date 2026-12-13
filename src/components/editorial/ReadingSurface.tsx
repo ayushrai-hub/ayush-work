@@ -15,7 +15,10 @@ export type ReadingSurfaceVariant =
   | "warm"
   | "green"
   | "blue"
-  | "rose";
+  | "rose"
+  | "violet"
+  | "slate"
+  | "amber";
 
 /**
  * Static class map so Tailwind content scan keeps every tint rule.
@@ -27,6 +30,9 @@ const VARIANT_CLASS: Record<ReadingSurfaceVariant, string> = {
   green: "reading-surface--green",
   blue: "reading-surface--blue",
   rose: "reading-surface--rose",
+  violet: "reading-surface--violet",
+  slate: "reading-surface--slate",
+  amber: "reading-surface--amber",
 };
 
 /** Props for ReadingSurface. */

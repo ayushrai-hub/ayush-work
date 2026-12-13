@@ -28,7 +28,7 @@ interface ContactCtaProps {
  */
 export default function ContactCta({ title = "Next step", prompt }: ContactCtaProps) {
   return (
-    <section className="mt-14 border-t border-rule pt-8">
+    <section className="tint-band tint-band--green scroll-mt-28">
       <h2 className="font-display text-2xl text-ink">{title}</h2>
       <ReadingSurface variant="green" rail flush className="mt-3">
         <p className="max-w-measure text-ink-muted leading-relaxed">{prompt}</p>

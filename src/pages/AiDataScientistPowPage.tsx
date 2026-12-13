@@ -13,6 +13,7 @@
  */
 import { Link } from "react-router-dom";
 import ReadingSurface from "../components/editorial/ReadingSurface";
+import { DomainCanvas, bandClass, heroBandClass } from "../components/editorial/domainSurfaces";
 import PageSEO from "../components/site/PageSEO";
 import { PowNav } from "../components/pow/PowNav";
 import InsightLab from "../components/pow/ds/InsightLab";
@@ -64,7 +65,9 @@ export default function AiDataScientistPowPage() {
         path={AI_DATA_SCIENTIST_PATH}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
+      <DomainCanvas domain="data">
+      <article className="site-shell page-section domain-page" data-domain="data">
+        <header className={heroBandClass("data")}>
         <p className="label">Ayush Rai · AI data science / proof of work</p>
         <h1 className="mt-3 max-w-measure font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
           Find the signal. Test the assumption. Make the decision.
@@ -99,8 +102,9 @@ export default function AiDataScientistPowPage() {
         <div className="mt-8">
           <PowNav />
         </div>
+        </header>
 
-        <section className="mt-16" aria-labelledby="philosophy">
+        <section className={bandClass("data", "philosophy")} aria-labelledby="philosophy">
           <h2 id="philosophy" className="font-display text-2xl text-ink md:text-3xl">
             A model is only as useful as the decision it improves.
           </h2>
@@ -129,7 +133,7 @@ export default function AiDataScientistPowPage() {
 
         <InsightLab />
 
-        <section className="mt-16 border-t border-rule pt-10" aria-labelledby="projects">
+        <section className={bandClass("data", "projects")} aria-labelledby="projects">
           <h2 id="projects" className="font-display text-2xl text-ink md:text-3xl">
             Repositories I inspected
           </h2>
@@ -158,6 +162,7 @@ export default function AiDataScientistPowPage() {
           </div>
         </section>
       </article>
+      </DomainCanvas>
     </>
   );
 }

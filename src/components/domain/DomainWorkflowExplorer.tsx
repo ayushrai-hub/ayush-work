@@ -11,6 +11,7 @@
  */
 import { useId, useState, type ReactNode } from "react";
 import type { GtmWorkflowStage } from "../../content/homeGtm";
+import { toneBandClass, type SurfaceTone } from "../editorial/domainSurfaces";
 
 /** Props for the shared workflow explorer. */
 export interface DomainWorkflowExplorerProps {
@@ -21,6 +22,8 @@ export interface DomainWorkflowExplorerProps {
   stages: readonly GtmWorkflowStage[];
   /** stage id → gtm-stage--* class */
   tones: Record<string, string>;
+  /** Section surface under the stage cards. */
+  tone?: SurfaceTone;
   /** Optional outer class (e.g. border-t on home pages). */
   className?: string;
 }
@@ -33,6 +36,7 @@ export default function DomainWorkflowExplorer({
   dek,
   stages,
   tones,
+  tone = "blue",
   className = "",
 }: DomainWorkflowExplorerProps) {
   const [activeId, setActiveId] = useState<string>(stages[0]?.id ?? "");
@@ -51,7 +55,7 @@ export default function DomainWorkflowExplorer({
   return (
     <section
       id={sectionId}
-      className={`scroll-mt-24 ${className}`.trim()}
+      className={toneBandClass(tone, className)}
       aria-labelledby={`${sectionId}-heading`}
     >
       <div className="max-w-3xl">

@@ -214,6 +214,26 @@
     background: color-mix(in srgb, var(--surface-blue) 92%, var(--surface-primary));
   }
 
+  .copy-block--rose {
+    border-color: var(--border-rose);
+    background: color-mix(in srgb, var(--surface-rose) 92%, var(--surface-primary));
+  }
+
+  .copy-block--violet {
+    border-color: var(--border-violet);
+    background: color-mix(in srgb, var(--surface-violet) 92%, var(--surface-primary));
+  }
+
+  .copy-block--slate {
+    border-color: var(--border-slate);
+    background: color-mix(in srgb, var(--surface-slate) 92%, var(--surface-primary));
+  }
+
+  .copy-block--amber {
+    border-color: var(--border-amber);
+    background: color-mix(in srgb, var(--surface-amber) 92%, var(--surface-primary));
+  }
+
   .copy-block--flush {
     max-width: none;
   }
@@ -1894,6 +1914,30 @@
     background: color-mix(in srgb, var(--surface-rose) 92%, var(--surface-primary));
   }
 
+  .reading-surface--violet {
+    --reading-fill: var(--surface-violet);
+    --reading-border: var(--border-violet);
+    --reading-accent: var(--stage-measure);
+    border-color: var(--border-violet);
+    background: color-mix(in srgb, var(--surface-violet) 92%, var(--surface-primary));
+  }
+
+  .reading-surface--slate {
+    --reading-fill: var(--surface-slate);
+    --reading-border: var(--border-slate);
+    --reading-accent: var(--accent-blue);
+    border-color: var(--border-slate);
+    background: color-mix(in srgb, var(--surface-slate) 92%, var(--surface-primary));
+  }
+
+  .reading-surface--amber {
+    --reading-fill: var(--surface-amber);
+    --reading-border: var(--border-amber);
+    --reading-accent: var(--stage-business);
+    border-color: var(--border-amber);
+    background: color-mix(in srgb, var(--surface-amber) 92%, var(--surface-primary));
+  }
+
   .reading-surface .prose-site {
     max-width: none;
   }
@@ -1965,5 +2009,182 @@
 
   .skip-link {
     @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-ink focus:px-4 focus:py-2 focus:text-paper-elevated;
+  }
+
+  /* Opaque chrome so the dotted canvas does not show through navigation. */
+  .site-chrome {
+    background: color-mix(in srgb, var(--surface-primary) 97%, var(--page-bg));
+    border-bottom: 1px solid var(--border-primary);
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  }
+}
+
+/*
+ * Domain tint bands. Unlayered so fills and nested lifts beat Tailwind utilities.
+ * Dots stay in the gaps between bands. Text, tables, and labs sit on the fill.
+ */
+.tint-band {
+  --tint-fill: var(--surface-neutral);
+  --tint-border: var(--border-neutral);
+  --tint-accent: var(--stage-slate);
+  margin-top: clamp(1.15rem, 2.8vw, 1.85rem);
+  scroll-margin-top: 7.25rem;
+  border: 1px solid var(--tint-border);
+  background: color-mix(in srgb, var(--tint-fill) 94%, var(--surface-primary));
+  padding: clamp(1.15rem, 2.5vw, 1.85rem) clamp(0.95rem, 2.2vw, 1.6rem);
+  color: var(--text-primary);
+  box-shadow:
+    inset 3px 0 0 var(--tint-accent),
+    inset 0 1px 0 var(--btn-inset-highlight);
+}
+
+.tint-band--hero {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.domain-page > .tint-band--hero:first-child {
+  margin-top: 0;
+}
+
+.tint-band > h2,
+.tint-band > h3,
+.tint-band > header h1,
+.tint-band h1,
+.tint-band h2 {
+  scroll-margin-top: 7.25rem;
+}
+
+.tint-band--neutral {
+  --tint-fill: var(--surface-neutral);
+  --tint-border: var(--border-neutral);
+  --tint-accent: var(--stage-slate);
+}
+
+.tint-band--warm {
+  --tint-fill: var(--surface-warm);
+  --tint-border: var(--border-warm);
+  --tint-accent: var(--stage-business);
+}
+
+.tint-band--green {
+  --tint-fill: var(--surface-green);
+  --tint-border: var(--border-green);
+  --tint-accent: var(--stage-intel);
+}
+
+.tint-band--blue {
+  --tint-fill: var(--surface-blue);
+  --tint-border: var(--border-blue);
+  --tint-accent: var(--stage-discovery);
+}
+
+.tint-band--rose {
+  --tint-fill: var(--surface-rose);
+  --tint-border: var(--border-rose);
+  --tint-accent: var(--accent-rose);
+}
+
+.tint-band--violet {
+  --tint-fill: var(--surface-violet);
+  --tint-border: var(--border-violet);
+  --tint-accent: var(--stage-measure);
+}
+
+.tint-band--slate {
+  --tint-fill: var(--surface-slate);
+  --tint-border: var(--border-slate);
+  --tint-accent: var(--accent-blue);
+}
+
+.tint-band--amber {
+  --tint-fill: var(--surface-amber);
+  --tint-border: var(--border-amber);
+  --tint-accent: var(--stage-business);
+}
+
+/* Intro copy sits on the band. Semantic callouts stay as inner panels. */
+.tint-band .copy-block {
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0 0;
+  max-width: 68ch;
+  color: var(--text-secondary);
+}
+
+.tint-band .copy-block--green,
+.tint-band .copy-block--warm,
+.tint-band .copy-block--blue,
+.tint-band .copy-block--rose,
+.tint-band .copy-block--violet,
+.tint-band .copy-block--slate,
+.tint-band .copy-block--amber {
+  border: 1px solid var(--tint-border);
+  background: color-mix(in srgb, var(--surface-primary) 62%, var(--tint-fill));
+  padding: var(--surface-pad) var(--surface-pad-x);
+  color: var(--text-primary);
+}
+
+.tint-band .reading-surface,
+.tint-band .panel,
+.tint-band .insight-callout,
+.tint-band details,
+.tint-band article {
+  background: color-mix(in srgb, var(--surface-primary) 86%, var(--tint-fill));
+  border-color: var(--tint-border);
+}
+
+.tint-band .bg-paper,
+.tint-band .bg-paper-elevated {
+  background-color: var(--surface-primary);
+}
+
+.tint-band .overflow-x-auto:has(> table) {
+  background: var(--surface-primary);
+  border-color: var(--tint-border);
+}
+
+.tint-band .overflow-x-auto .btn,
+.tint-band .overflow-x-auto .btn-action {
+  min-height: 2rem;
+  margin: 0.15rem 0.2rem 0.15rem 0;
+}
+
+.tint-band pre,
+.domain-page pre {
+  background: var(--terminal-bg);
+  color: var(--terminal-fg);
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--terminal-fg) 16%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.tint-band .text-ink-faint {
+  color: var(--text-secondary);
+}
+
+.domain-page .page-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin-top: 1.15rem;
+  padding: 0.65rem 0.85rem;
+  overflow: visible;
+  border: 1px solid var(--border-slate);
+  background: color-mix(in srgb, var(--surface-slate) 90%, var(--surface-primary));
+}
+
+.domain-page .series-nav {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-slate);
+  background: color-mix(in srgb, var(--surface-slate) 88%, var(--surface-primary));
+}
+
+@media (max-width: 640px) {
+  .tint-band {
+    padding: 1rem 0.85rem;
   }
 }

@@ -8,10 +8,11 @@
  * Connects to:
  * - src/pages/ProductManagementPowPage.tsx, AiResearchEngineeringPowPage, and other pow notebooks.
  * - Sibling routes linked from `PowLinks`: `/pow/fde`, `/pow/product-management`, and `/pow/ml-engineer`.
- * - Section intros use `.copy-block` so prose is not raw on the dotted canvas.
+ * - Section intros use `.copy-block` on a domain tint band from domainSurfaces.
  */
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
+import { useBandClass } from "../editorial/domainSurfaces";
 
 /** Status language used throughout the notebook. The label is the only signal; color is not required. */
 export type PmStatus = "fact" | "hypothesis" | "proposed" | "synthetic" | "unmeasured" | "open";
@@ -197,11 +198,12 @@ export function NotebookSection({
   children: ReactNode;
 }) {
   const headingId = `${id}-heading`;
+  const className = useBandClass(id);
   return (
     <section
       id={id}
       aria-labelledby={headingId}
-      className="mt-16 scroll-mt-28 border-t border-rule pt-10 md:mt-20"
+      className={className}
     >
       <h2 id={headingId} className="font-display text-2xl text-ink md:text-[1.75rem]">
         <span className="mr-3 font-mono text-sm font-normal text-ink-faint">{number}</span>

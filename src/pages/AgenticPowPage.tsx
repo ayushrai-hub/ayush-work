@@ -12,6 +12,7 @@
  * - src/components/pow/PowNav.tsx. Markdown twin from `renderAgenticPowBody`.
  */
 import type { ReactNode } from "react";
+import { DomainCanvas, bandClass, heroBandClass, useBandClass } from "../components/editorial/domainSurfaces";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ReadingSurface from "../components/editorial/ReadingSurface";
@@ -65,8 +66,9 @@ function Section({
   intro?: string;
   children: ReactNode;
 }) {
+  const className = useBandClass(id);
   return (
-    <section id={id} className="mt-20 scroll-mt-28" aria-labelledby={`${id}-title`}>
+    <section id={id} className={className} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="font-display text-2xl text-ink md:text-[1.75rem]">
         <span className="mr-3 font-mono text-sm text-ink-faint">{number}</span>
         {title}
@@ -101,8 +103,9 @@ export default function AgenticPowPage() {
         path={AGENTIC_PATH}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
-        <header className="max-w-[46rem]">
+      <DomainCanvas domain="agents">
+      <article className="site-shell page-section domain-page" data-domain="agents">
+        <header className={heroBandClass("agents")}>
           <p className="label">{agenticPow.eyebrow}</p>
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
             {agenticPow.headline}
@@ -291,7 +294,7 @@ export default function AgenticPowPage() {
           </ul>
         </Section>
 
-        <section id="closing" className="mt-20 scroll-mt-28 border-t border-rule pt-10">
+        <section id="closing" className={bandClass("agents", "closing")}>
           <ReadingSurface variant="green" rail flush>
             <p className="font-display text-2xl leading-snug text-ink">
               An agent is only as useful as the work it can reliably complete, and the evidence that it completed it.
@@ -307,6 +310,7 @@ export default function AgenticPowPage() {
           </p>
         </section>
       </article>
+      </DomainCanvas>
     </>
   );
 }

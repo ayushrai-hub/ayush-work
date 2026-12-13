@@ -10,7 +10,7 @@ Personal portfolio site cloned from [ayushrai-hub/ayush-work](https://github.com
 
 **POW / domain homes:** founding-engineer, ai-benchmark, fde (+ relay), agentic-ai, revops-engineering, product-management, ml-engineer, devops-engineer, cloud-engineer, ai-research-engineering, ai-data-scientist — each with `/about`, `/skills`, `/projects` via `domainPortfolios`. GTM stays on `/gtm` (main site); AI Engineering keeps its microsite.
 
-**Universal visual contract:** Layer-1 dotted canvas (`body::before`) · Layer-2 surfaces (`ReadingSurface`, `copy-block`, `.gtm-stage`, panels) · Layer-3 type + colorful `.btn` / purpose tones. Shared domain chrome (`DomainCardGrid`, `DomainWorkflowExplorer`, `DomainHomeExtras`) must wrap section deks in `copy-block` so POW microsites never leave intros on the dots.
+**Universal visual contract:** Layer-1 dotted canvas (`body::before`) · Layer-2 surfaces (`ReadingSurface`, `copy-block`, `.gtm-stage`, panels, and domain `.tint-band` sections) · Layer-3 type + colorful `.btn` / purpose tones. Shared domain chrome (`DomainCardGrid`, `DomainWorkflowExplorer`, `DomainHomeExtras`) sits on a tint band. POW section ids map to a subject tone in `src/components/editorial/domainSurfaces.tsx` (`DomainCanvas` + `bandClass` / `useBandClass`). Tones: neutral, warm, green, blue, rose, violet, slate, amber — light and dark tokens in `tokens.css`. Unlayered `.tint-band*` rules in `index.css` keep headings, prose, tables, and labs off the dots; gaps between bands keep the dotted identity. Intro `.copy-block` flattens onto the band; semantic callouts, reading surfaces, tables, and stage cards stay as inner objects.
 
 ## Architecture
 - **Entry:** `src/main.tsx` → `src/App.tsx` (react-router, lazy pages)

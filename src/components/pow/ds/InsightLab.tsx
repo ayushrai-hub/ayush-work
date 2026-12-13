@@ -10,6 +10,7 @@
  * - src/pages/AiDataScientistPowPage.tsx.
  */
 import { useMemo, useState, type ReactNode } from "react";
+import { useBandClass } from "../../editorial/domainSurfaces";
 import { analyzeRetail } from "../../../lib/dataScience/analysis";
 import { describeErrors } from "../../../lib/dataScience/models";
 import { priceGrid, priceOutcome, DEMAND_ANCHOR, DEMAND_SLOPE } from "../../../lib/dataScience/pricing";
@@ -25,8 +26,9 @@ function fmt(value: number | null | undefined, digits = 2): string {
 
 /** Shared section heading. */
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  const className = useBandClass(id);
   return (
-    <section className="mt-16 border-t border-rule pt-10" aria-labelledby={id}>
+    <section className={className} aria-labelledby={id}>
       <h2 id={id} className="font-display text-2xl text-ink md:text-3xl">
         {title}
       </h2>

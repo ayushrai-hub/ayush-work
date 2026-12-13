@@ -16,6 +16,7 @@ import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
 import ReadingSurface from "../components/editorial/ReadingSurface";
+import { DomainCanvas, bandClass, heroBandClass } from "../components/editorial/domainSurfaces";
 import { PowNav } from "../components/pow/PowNav";
 import BuildLog from "../components/pow/founding/BuildLog";
 import {
@@ -78,9 +79,11 @@ export default function FoundingEngineerPowPage() {
         path="/pow/founding-engineer"
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
-        <p className="label mb-4">Founding engineer / proof of work</p>
+      <DomainCanvas domain="founding">
+      <article className="site-shell page-section domain-page" data-domain="founding">
         <PowNav />
+        <header className={heroBandClass("founding")}>
+        <p className="label mb-4">Founding engineer / proof of work</p>
         <div className="mt-8">
           <PageHeader
             title={foundingEngineer.headline}
@@ -106,8 +109,9 @@ export default function FoundingEngineerPowPage() {
           <Outbound href={person.siteUrl}>ayushrai.site</Outbound>
           <Outbound href={person.deepDive?.url ?? "https://life.ayushrai.site/"}>Life notes</Outbound>
         </p>
+        </header>
 
-        <section className="mt-16" aria-labelledby="founding-means">
+        <section className={bandClass("founding", "founding-means")} aria-labelledby="founding-means">
           <h2 id="founding-means" className="font-display text-2xl text-ink">
             What founding engineering means here
           </h2>
@@ -128,7 +132,7 @@ export default function FoundingEngineerPowPage() {
           </ReadingSurface>
         </section>
 
-        <section className="mt-16" id="buildlog" aria-labelledby="buildlog-heading">
+        <section className={bandClass("founding", "buildlog")} id="buildlog" aria-labelledby="buildlog-heading">
           <h2 id="buildlog-heading" className="font-display text-2xl text-ink">
             {foundingEngineer.workbenchName}, From problem to product
           </h2>
@@ -138,7 +142,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" id="case-studies" aria-labelledby="cases-heading">
+        <section className={bandClass("founding", "case-studies")} id="case-studies" aria-labelledby="cases-heading">
           <h2 id="cases-heading" className="font-display text-2xl text-ink">
             Project evidence
           </h2>
@@ -175,7 +179,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="decisions-heading">
+        <section className={bandClass("founding", "decisions")} aria-labelledby="decisions-heading">
           <h2 id="decisions-heading" className="font-display text-2xl text-ink">
             Architecture decision log
           </h2>
@@ -188,7 +192,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="timeline-heading">
+        <section className={bandClass("founding", "timeline")} aria-labelledby="timeline-heading">
           <h2 id="timeline-heading" className="font-display text-2xl text-ink">
             Reference engineering timeline
           </h2>
@@ -200,7 +204,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="production-heading">
+        <section className={bandClass("founding", "production")} aria-labelledby="production-heading">
           <h2 id="production-heading" className="font-display text-2xl text-ink">
             After deployment
           </h2>
@@ -231,7 +235,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="constraints-heading">
+        <section className={bandClass("founding", "constraints")} aria-labelledby="constraints-heading">
           <h2 id="constraints-heading" className="font-display text-2xl text-ink">
             Engineering under constraints
           </h2>
@@ -244,7 +248,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="testing-heading">
+        <section className={bandClass("founding", "testing")} aria-labelledby="testing-heading">
           <h2 id="testing-heading" className="font-display text-2xl text-ink">
             Quality and testing
           </h2>
@@ -257,7 +261,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="ai-heading">
+        <section className={bandClass("founding", "ai")} aria-labelledby="ai-heading">
           <h2 id="ai-heading" className="font-display text-2xl text-ink">
             Where AI belongs in the product
           </h2>
@@ -272,7 +276,7 @@ export default function FoundingEngineerPowPage() {
           </ReadingSurface>
         </section>
 
-        <section className="mt-16" aria-labelledby="stack-heading">
+        <section className={bandClass("founding", "stack")} aria-labelledby="stack-heading">
           <h2 id="stack-heading" className="font-display text-2xl text-ink">
             Full-stack map
           </h2>
@@ -285,7 +289,7 @@ export default function FoundingEngineerPowPage() {
           </div>
         </section>
 
-        <section className="mt-16" aria-labelledby="loop-heading">
+        <section className={bandClass("founding", "loop")} aria-labelledby="loop-heading">
           <h2 id="loop-heading" className="font-display text-2xl text-ink">
             Product decisions and engineering decisions
           </h2>
@@ -299,7 +303,7 @@ export default function FoundingEngineerPowPage() {
           <p className="copy-block copy-block--flush mt-4 text-sm">{feedbackLoop.body}</p>
         </section>
 
-        <section className="mt-16" aria-labelledby="principles-heading">
+        <section className={bandClass("founding", "principles")} aria-labelledby="principles-heading">
           <h2 id="principles-heading" className="font-display text-2xl text-ink">
             Working principles
           </h2>
@@ -315,7 +319,7 @@ export default function FoundingEngineerPowPage() {
           </ReadingSurface>
         </section>
 
-        <section className="mt-16" aria-labelledby="next-heading">
+        <section className={bandClass("founding", "next")} aria-labelledby="next-heading">
           <h2 id="next-heading" className="font-display text-2xl text-ink">
             The next build
           </h2>
@@ -340,6 +344,7 @@ export default function FoundingEngineerPowPage() {
           </ul>
         </section>
       </article>
+      </DomainCanvas>
     </>
   );
 }

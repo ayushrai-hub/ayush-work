@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import PageSEO from "../components/site/PageSEO";
 import PageHeader from "../components/editorial/PageHeader";
 import ReadingSurface from "../components/editorial/ReadingSurface";
+import { DomainCanvas, heroBandClass } from "../components/editorial/domainSurfaces";
 import MlLab from "../components/pow/ml/Lab";
 import { PowLinks } from "../components/pow/PmChrome";
 import {
@@ -58,16 +59,16 @@ export default function MlEngineerPowPage() {
         path={ML_ENGINEER_PATH}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
+      <DomainCanvas domain="ml">
+      <article className="site-shell page-section domain-page" data-domain="ml">
         <PowLinks />
-        <div className="mt-8">
+        <header className={heroBandClass("ml")}>
           <PageHeader
             label={`${person.name} · Machine learning engineering`}
             title={ML_HEADLINE}
             dek={ML_SUPPORT}
             updated={pageUpdatedAt("ml-engineer")}
           />
-        </div>
         <p className="copy-block copy-block--flush text-sm">
           Frontend simulation. The lab uses a synthetic retail-demand table and disclosed functions. It does not train, serve, or monitor a real model.
         </p>
@@ -101,7 +102,7 @@ export default function MlEngineerPowPage() {
             </Link>
           </li>
         </ul>
-        <nav aria-label="Lifecycle stages" className="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <nav aria-label="Lifecycle stages" className="page-toc flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {[
             ["#problem", "Problem"],
             ["#data", "Data"],
@@ -121,8 +122,10 @@ export default function MlEngineerPowPage() {
             </a>
           ))}
         </nav>
+        </header>
         <MlLab />
       </article>
+      </DomainCanvas>
     </>
   );
 }

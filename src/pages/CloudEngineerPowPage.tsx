@@ -12,6 +12,7 @@
  * - Markdown twin from `renderCloudEngineerBody` in src/lib/agent/markdown.ts.
  */
 import type { ReactNode } from "react";
+import { DomainCanvas, heroBandClass, useBandClass } from "../components/editorial/domainSurfaces";
 import { Link } from "react-router-dom";
 import ReadingSurface from "../components/editorial/ReadingSurface";
 import {
@@ -72,8 +73,9 @@ function Section({
   intro?: string;
   children: ReactNode;
 }) {
+  const className = useBandClass(id);
   return (
-    <section id={id} className="mt-16 scroll-mt-28 border-t border-rule pt-10" aria-labelledby={`${id}-title`}>
+    <section id={id} className={className} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="font-display text-2xl text-ink md:text-[1.75rem]">
         <span className="mr-3 font-mono text-sm font-normal text-ink-faint">{number}</span>
         {title}
@@ -106,9 +108,10 @@ export default function CloudEngineerPowPage() {
         path={CLOUD_ENGINEER_PATH}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
+      <DomainCanvas domain="cloud">
+      <article className="site-shell page-section domain-page" data-domain="cloud">
         <PowNav />
-        <header className="mt-8 max-w-[46rem]">
+        <header className={heroBandClass("cloud", "mt-8")}>
           <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
             I build, deploy, and operate the infrastructure behind software.
           </h1>
@@ -145,7 +148,7 @@ export default function CloudEngineerPowPage() {
           </p>
         </header>
 
-        <nav className="mt-12 flex gap-2 overflow-x-auto border-y border-rule py-3" aria-label="On this page">
+        <nav className="page-toc flex gap-2 overflow-x-auto" aria-label="On this page">
           {cloudSections.map((section) => (
             <Link key={section.id} to={`#${section.id}`} className="shrink-0 px-2 py-2 text-sm text-ink-muted hover:text-ink">
               {section.label}
@@ -325,6 +328,7 @@ export default function CloudEngineerPowPage() {
           </ol>
         </Section>
       </article>
+      </DomainCanvas>
     </>
   );
 }

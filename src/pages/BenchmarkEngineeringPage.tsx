@@ -20,6 +20,7 @@ import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import ReadingSurface from "../components/editorial/ReadingSurface";
 import SectionHeading from "../components/editorial/SectionHeading";
+import { DomainCanvas, bandClass, heroBandClass } from "../components/editorial/domainSurfaces";
 import DatasetInspector from "../components/benchmark/DatasetInspector";
 import LifecyclePanel from "../components/benchmark/LifecyclePanel";
 import Playground from "../components/benchmark/Playground";
@@ -67,7 +68,9 @@ export default function BenchmarkEngineeringPage() {
         path={benchmarkPage.path}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
+      <DomainCanvas domain="benchmark">
+      <article className="site-shell page-section domain-page" data-domain="benchmark">
+        <header className={heroBandClass("benchmark")}>
         <PageHeader
           label={benchmarkPage.eyebrow}
           title={benchmarkPage.headline}
@@ -99,8 +102,9 @@ export default function BenchmarkEngineeringPage() {
           </a>
         </div>
         <PowNav />
+        </header>
 
-        <section className="mt-16" id="thesis">
+        <section className={bandClass("benchmark", "thesis")} id="thesis">
           <SectionHeading number="01" title="The engineering thesis" />
           <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
             <div className="flex flex-col gap-2" role="group" aria-label="Principles">
@@ -130,12 +134,12 @@ export default function BenchmarkEngineeringPage() {
           </div>
         </section>
 
-        <section className="mt-16" id="lifecycle">
+        <section className={bandClass("benchmark", "lifecycle")} id="lifecycle">
           <SectionHeading number="02" title="The evaluation lifecycle" />
           <LifecyclePanel />
         </section>
 
-        <section className="mt-16" id="specification">
+        <section className={bandClass("benchmark", "specification")} id="specification">
           <SectionHeading number="03" title="Benchmark specification" />
           <ReadingSurface variant="blue" flush>
             <div className="max-w-measure space-y-3 text-sm leading-relaxed text-ink-muted">
@@ -191,32 +195,32 @@ export default function BenchmarkEngineeringPage() {
           </ReadingSurface>
         </section>
 
-        <section className="mt-16" id="dataset">
+        <section className={bandClass("benchmark", "dataset")} id="dataset">
           <SectionHeading number="04" title="Dataset quality" />
           <DatasetInspector />
         </section>
 
-        <section className="mt-16" id="playground">
+        <section className={bandClass("benchmark", "playground")} id="playground">
           <SectionHeading number="05" title="Evaluation playground" />
           <Playground run={run} />
         </section>
 
-        <section className="mt-16" id="scoring">
+        <section className={bandClass("benchmark", "scoring")} id="scoring">
           <SectionHeading number="06" title="Scoring engine" />
           <ScoringPanel run={run} />
         </section>
 
-        <section className="mt-16" id="results">
+        <section className={bandClass("benchmark", "results")} id="results">
           <SectionHeading number="07" title="Results" />
           <ResultsDashboard run={run} />
         </section>
 
-        <section className="mt-16" id="reliability">
+        <section className={bandClass("benchmark", "reliability")} id="reliability">
           <SectionHeading number="08" title="Statistical reliability" />
           <ReliabilityPanel run={run} />
         </section>
 
-        <section className="mt-16" id="provenance">
+        <section className={bandClass("benchmark", "provenance")} id="provenance">
           <SectionHeading number="09" title="What is verified, what is demonstrated, what is later" />
           <ReadingSurface variant="neutral" flush>
             <div className="max-w-measure space-y-6">
@@ -251,6 +255,7 @@ export default function BenchmarkEngineeringPage() {
 
         <ContactCta prompt="If you want to talk about evaluation design, rubric rules, or a system that has to show its work, write or schedule a call." />
       </article>
+      </DomainCanvas>
     </>
   );
 }

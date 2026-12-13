@@ -14,6 +14,7 @@
  * - Markdown twin `/pow/fde/relay.md` from `renderFdeRelayBody` in src/lib/agent/markdown.ts.
  */
 import type { ReactNode } from "react";
+import { DomainCanvas, bandClass, heroBandClass, useBandClass } from "../components/editorial/domainSurfaces";
 import { Link } from "react-router-dom";
 import ReadingSurface from "../components/editorial/ReadingSurface";
 import PageSEO from "../components/site/PageSEO";
@@ -61,8 +62,9 @@ function Section({
   intro?: string;
   children: ReactNode;
 }) {
+  const className = useBandClass(id);
   return (
-    <section id={id} className="mt-20 scroll-mt-28" aria-labelledby={`${id}-title`}>
+    <section id={id} className={className} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="font-display text-2xl text-ink md:text-[1.75rem]">
         <span className="mr-3 font-mono text-sm text-ink-faint">{number}</span>
         {title}
@@ -96,14 +98,14 @@ export default function FdeRelayPage() {
         path={fdePow.path}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
-        <p className="mb-6 text-sm text-ink-muted">
-          <Link to={FDE_PATH} className="btn-action">
-            ← Back to FDE portfolio
-          </Link>
-        </p>
-
-        <header className="max-w-[46rem]">
+      <DomainCanvas domain="fde">
+      <article className="site-shell page-section domain-page" data-domain="fde">
+        <header className={heroBandClass("fde")}>
+          <p className="mb-6 text-sm text-ink-muted">
+            <Link to={FDE_PATH} className="btn-action">
+              ← Back to FDE portfolio
+            </Link>
+          </p>
           <p className="label">{fdePow.eyebrow}</p>
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl md:text-5xl">
             {fdePow.headline}
@@ -127,7 +129,7 @@ export default function FdeRelayPage() {
           </div>
         </header>
 
-        <nav className="mt-12 flex gap-2 overflow-x-auto border-y border-rule py-3" aria-label="On this page">
+        <nav className="page-toc flex gap-2 overflow-x-auto" aria-label="On this page">
           {fdeSections.map((section) => (
             <Link
               key={section.id}
@@ -298,7 +300,7 @@ export default function FdeRelayPage() {
           </ul>
         </Section>
 
-        <section id="close" className="mt-20 scroll-mt-28 border-t border-rule pt-12">
+        <section id="close" className={bandClass("fde", "close")}>
           <ReadingSurface variant="green" rail flush>
             <h2 className="max-w-[40rem] font-display text-2xl leading-snug text-ink md:text-3xl">
               {fdePow.closing}
@@ -336,6 +338,7 @@ export default function FdeRelayPage() {
           </ul>
         </section>
       </article>
+      </DomainCanvas>
     </>
   );
 }

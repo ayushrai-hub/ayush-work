@@ -83,7 +83,7 @@ export default function DomainHeader({ onOpenSearch, domain }: DomainHeaderProps
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/80 backdrop-blur-md">
+    <header className="site-chrome sticky top-0 z-40 backdrop-blur-md">
       <div className="site-shell flex h-14 items-center justify-between gap-4 md:h-16">
         <Link
           to={domain.homePath}
@@ -130,7 +130,7 @@ export default function DomainHeader({ onOpenSearch, domain }: DomainHeaderProps
           <NavLink to="/contact" className="nav-link text-sm text-ink-muted hover:text-ink">
             Contact
           </NavLink>
-          <NavLink to={POW_PATH} className="nav-link text-sm text-ink-muted hover:text-ink">
+          <NavLink to={POW_PATH} end className="nav-link text-sm text-ink-muted hover:text-ink">
             All domains
           </NavLink>
           <NavLink to="/" className="nav-link text-sm text-ink-muted hover:text-ink">
@@ -214,6 +214,7 @@ export default function DomainHeader({ onOpenSearch, domain }: DomainHeaderProps
             </NavLink>
             <NavLink
               to={POW_PATH}
+              end
               className="block px-3 py-2 text-base text-ink-muted hover:text-ink"
               onClick={() => setMobileOpen(false)}
             >

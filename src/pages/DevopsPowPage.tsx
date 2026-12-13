@@ -12,6 +12,7 @@
  * - Sibling links from powPages, the header, the footer, and the product-management nav.
  */
 import type { ReactNode } from "react";
+import { DomainCanvas, heroBandClass, useBandClass } from "../components/editorial/domainSurfaces";
 import { Link } from "react-router-dom";
 import ReadingSurface from "../components/editorial/ReadingSurface";
 import ArtifactExplorer from "../components/devops/ArtifactExplorer";
@@ -57,8 +58,9 @@ function Section({
   intro?: string;
   children: ReactNode;
 }) {
+  const className = useBandClass(id);
   return (
-    <section id={id} className="mt-20 scroll-mt-28" aria-labelledby={`${id}-title`}>
+    <section id={id} className={className} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="font-display text-2xl text-ink md:text-[1.75rem]">
         <span className="mr-3 font-mono text-sm text-ink-faint">{number}</span>
         {title}
@@ -91,8 +93,9 @@ export default function DevopsPowPage() {
         path={devopsPow.path}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
-        <header className="max-w-measure">
+      <DomainCanvas domain="devops">
+      <article className="site-shell page-section domain-page" data-domain="devops">
+        <header className={heroBandClass("devops")}>
           <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl md:text-[2.75rem]">
             {devopsPow.headline}
           </h1>
@@ -122,7 +125,7 @@ export default function DevopsPowPage() {
           </ul>
         </header>
 
-        <nav className="mt-12 flex gap-2 overflow-x-auto border-y border-rule py-3" aria-label="On this page">
+        <nav className="page-toc flex gap-2 overflow-x-auto" aria-label="On this page">
           {devopsSections.map((section) => (
             <Link
               key={section.id}
@@ -256,6 +259,7 @@ export default function DevopsPowPage() {
           </ReadingSurface>
         </Section>
       </article>
+      </DomainCanvas>
     </>
   );
 }

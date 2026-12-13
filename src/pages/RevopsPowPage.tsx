@@ -12,6 +12,7 @@
  * - Content in src/content/revopsPow.ts. Markdown twin via `renderRevopsBody`.
  */
 import { useState, type ReactNode } from "react";
+import { DomainCanvas, heroBandClass, useBandClass } from "../components/editorial/domainSurfaces";
 import { Link } from "react-router-dom";
 import MediaGallery from "../components/editorial/MediaGallery";
 import ReadingSurface from "../components/editorial/ReadingSurface";
@@ -56,8 +57,9 @@ function Section({
   title: string;
   children: ReactNode;
 }) {
+  const className = useBandClass(id);
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 scroll-mt-28 border-t border-rule pt-10">
+    <section id={id} aria-labelledby={`${id}-title`} className={className}>
       <h2 id={`${id}-title`} className="font-display text-2xl text-ink md:text-[1.75rem]">
         <span className="mr-3 font-mono text-sm font-normal text-ink-faint">{number}</span>
         {title}
@@ -99,7 +101,9 @@ export default function RevopsPowPage() {
   return (
     <>
       <PageSEO title={REVOPS_TITLE} description={REVOPS_DESCRIPTION} path={REVOPS_PATH} jsonLd={jsonLd} />
-      <article className="site-shell page-section">
+      <DomainCanvas domain="revops">
+      <article className="site-shell page-section domain-page" data-domain="revops">
+        <header className={heroBandClass("revops")}>
         <p className="label">{revopsHero.eyebrow}</p>
         <h1 className="mt-3 max-w-measure font-display text-3xl text-ink sm:text-4xl md:text-[2.75rem]">
           {revopsHero.headline}
@@ -133,6 +137,7 @@ export default function RevopsPowPage() {
         <div className="mt-8">
           <PowNav />
         </div>
+        </header>
 
         <Section id="thesis" number="B" title="Revenue operations is a systems problem.">
           <ReadingSurface variant="warm" rail flush>
@@ -407,6 +412,7 @@ export default function RevopsPowPage() {
           </ul>
         </Section>
       </article>
+      </DomainCanvas>
     </>
   );
 }

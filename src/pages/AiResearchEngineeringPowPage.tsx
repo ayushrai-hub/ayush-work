@@ -13,6 +13,7 @@
  */
 import { Link } from "react-router-dom";
 import ReadingSurface from "../components/editorial/ReadingSurface";
+import { DomainCanvas, bandClass, heroBandClass } from "../components/editorial/domainSurfaces";
 import PageSEO from "../components/site/PageSEO";
 import { NotebookSection, StatusMark } from "../components/pow/PmChrome";
 import ResearchNotebook from "../components/pow/ResearchNotebook";
@@ -69,8 +70,9 @@ export default function AiResearchEngineeringPowPage() {
         path={AI_RESEARCH_PATH}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
-        <header className="max-w-measure">
+      <DomainCanvas domain="research">
+      <article className="site-shell page-section domain-page" data-domain="research">
+        <header className={heroBandClass("research")}>
           <p className="label mb-3">{aiResearchHero.eyebrow}</p>
           <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl md:text-[2.75rem]">
             {aiResearchHero.headline}
@@ -166,6 +168,7 @@ export default function AiResearchEngineeringPowPage() {
           <ResearchNotebook />
         </div>
       </article>
+      </DomainCanvas>
     </>
   );
 }

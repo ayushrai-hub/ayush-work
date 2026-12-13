@@ -31,6 +31,13 @@ import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import Prose from "../components/editorial/Prose";
 import ReadingSurface from "../components/editorial/ReadingSurface";
+import {
+  DomainCanvas,
+  bandClass,
+  heroBandClass,
+  toneBandClass,
+  type DomainKey,
+} from "../components/editorial/domainSurfaces";
 import MediaFrame from "../components/editorial/MediaFrame";
 import SectionHeading from "../components/editorial/SectionHeading";
 import MediaGallery from "../components/editorial/MediaGallery";
@@ -150,6 +157,7 @@ export default function DomainPage() {
   };
 
   const repos = page.path === "/open-source" ? uniqueRepos() : [];
+  const surfaceDomain: DomainKey = page.path === "/ai-engineering/agents" ? "agents" : "dossier";
 
   return (
     <>
@@ -159,8 +167,10 @@ export default function DomainPage() {
         path={page.path}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
-        <nav aria-label="Breadcrumb" className="mb-8">
+      <DomainCanvas domain={surfaceDomain}>
+      <article className="site-shell page-section domain-page" data-domain={surfaceDomain}>
+        <header className={heroBandClass(surfaceDomain)}>
+        <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap gap-x-2 gap-y-1 text-sm text-ink-muted">
             {crumbs.map((crumb, index) => (
               <li key={crumb.path} className="flex items-center gap-2">
@@ -176,17 +186,17 @@ export default function DomainPage() {
             ))}
           </ol>
         </nav>
-
         <PageHeader
           label={page.label}
           title={page.h1}
           dek={page.dek}
           updated={pageUpdatedAt("domains")}
         />
-        <p className="label -mt-6 mb-8">{evidenceLevelLabels[page.evidenceLevel]}</p>
+        <p className="label">{evidenceLevelLabels[page.evidenceLevel]}</p>
+        </header>
 
         <nav
-          className="mb-10 flex flex-wrap gap-2 border-y border-rule py-3 text-sm"
+          className="page-toc flex flex-wrap gap-2 text-sm"
           aria-label="Domain sections"
         >
           <a href="#domain-journey" className="px-2 py-1 text-ink-muted hover:text-ink">
@@ -213,7 +223,7 @@ export default function DomainPage() {
         </nav>
 
         {page.stats.length > 0 && (
-          <section className="mb-12" aria-label="Numbers in the game">
+          <section id="domain-stats" className={bandClass(surfaceDomain, "domain-stats")} aria-label="Numbers in the game">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {page.stats.map((stat) => (
                 <div key={stat.label} className="border border-rule bg-paper-elevated p-4">
@@ -226,7 +236,7 @@ export default function DomainPage() {
           </section>
         )}
 
-        <section id="domain-journey" className="mb-14 scroll-mt-24">
+        <section id="domain-journey" className={bandClass(surfaceDomain, "domain-journey")}>
           <SectionHeading number="01" title="The journey: how we started, the grind, what we achieved" />
           <div className="grid gap-4 md:grid-cols-3">
             <div className="gtm-stage gtm-stage--business border p-5">
@@ -249,7 +259,7 @@ export default function DomainPage() {
           const visuals = visualSlug ? getRecordVisuals(visualSlug) : undefined;
           if (!visuals || visuals.gallery.length === 0) return null;
           return (
-            <section className="mb-14 max-w-3xl" aria-label={`${page.title} visual evidence`}>
+            <section className={toneBandClass("slate")} aria-label={`${page.title} visual evidence`}>
               <MediaGallery
                 items={visuals.gallery}
                 heading="Primary system artifact"
@@ -260,7 +270,7 @@ export default function DomainPage() {
         })()}
 
         {children.length > 0 && (
-          <section className="mb-14">
+          <section className={toneBandClass("neutral")}>
             <SectionHeading title="In this section" />
             <ul className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
               {children.map((child) => (
@@ -283,7 +293,7 @@ export default function DomainPage() {
         )}
 
         {page.path === "/ai-engineering/data" && (
-          <section className="mt-14 scroll-mt-24" aria-labelledby="ai-tools-visual-heading">
+          <section className={toneBandClass("blue")} aria-labelledby="ai-tools-visual-heading">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-3">
               <div>
                 <p className="font-mono text-xs text-ink-faint">Visual directory</p>
@@ -333,7 +343,7 @@ export default function DomainPage() {
         )}
 
         {page.skillsTable.length > 0 && (
-          <section id="domain-skills" className="mt-14 scroll-mt-24">
+          <section id="domain-skills" className={bandClass(surfaceDomain, "domain-skills")}>
             <SectionHeading number="02" title="Table of skills & engineering depth" />
             <ReadingSurface variant="neutral" flush className="mb-5">
               <p className="max-w-measure text-sm text-ink-muted">
@@ -389,7 +399,7 @@ export default function DomainPage() {
         )}
 
         {page.coreBenchmarks.length > 0 && (
-          <section id="domain-benchmarks" className="mt-16 scroll-mt-24">
+          <section id="domain-benchmarks" className={bandClass(surfaceDomain, "domain-benchmarks")}>
             <SectionHeading number="03" title="Core domain benchmarks, harnesses & specs" />
             <ReadingSurface variant="neutral" flush className="mb-5">
               <p className="max-w-measure text-sm text-ink-muted">
@@ -440,7 +450,7 @@ export default function DomainPage() {
         )}
 
         {page.solutions.length > 0 && (
-          <section id="domain-solutions" className="mt-16 scroll-mt-24">
+          <section id="domain-solutions" className={bandClass(surfaceDomain, "domain-solutions")}>
             <SectionHeading number="04" title="Scalable solutions & live proof of work" />
             <ReadingSurface variant="neutral" flush className="mb-6">
               <p className="max-w-measure text-sm text-ink-muted">
@@ -540,7 +550,7 @@ export default function DomainPage() {
 
         <section
           id="domain-walkthrough"
-          className="mt-16 scroll-mt-24"
+          className={bandClass(surfaceDomain, "domain-walkthrough")}
           aria-labelledby="domain-video-heading"
         >
           <SectionHeading number="05" title="Video walkthrough (Loom / YouTube)" />
@@ -555,7 +565,7 @@ export default function DomainPage() {
           />
         </section>
 
-        <section id="domain-agent-access" className="mt-16 scroll-mt-24">
+        <section id="domain-agent-access" className={bandClass(surfaceDomain, "domain-agent-access")}>
           <SectionHeading number="06" title="How humans & AI agents find, search, and verify this domain" />
           <div className="border border-rule bg-paper-elevated p-5">
             <div className="grid gap-4 md:grid-cols-3">
@@ -629,7 +639,7 @@ export default function DomainPage() {
         </section>
 
         {page.sections.map((section) => (
-          <section key={section.heading} className="mt-12 max-w-measure">
+          <section key={section.heading} className={bandClass(surfaceDomain, "domain-prose")}>
             <h2 className="font-display text-2xl text-ink">{section.heading}</h2>
             <ReadingSurface variant="neutral" rail flush className="mt-4">
               <Prose>
@@ -660,7 +670,7 @@ export default function DomainPage() {
         ))}
 
         {page.path === "/experience" && (
-          <section className="mt-14">
+          <section className={bandClass(surfaceDomain, "domain-prose")}>
             <SectionHeading title="Roles" />
             <ul className="grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
               {experience.map((role) => (
@@ -681,7 +691,7 @@ export default function DomainPage() {
         )}
 
         {page.path === "/open-source" && (
-          <section className="mt-14">
+          <section className={bandClass(surfaceDomain, "domain-prose")}>
             <SectionHeading title="Repositories already linked from this site" />
             <ul className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
               {repos.map((repo) => (
@@ -701,7 +711,7 @@ export default function DomainPage() {
           </section>
         )}
 
-        <section id="domain-evidence" className="mt-14 scroll-mt-24">
+        <section id="domain-evidence" className={bandClass(surfaceDomain, "domain-evidence")}>
           <SectionHeading number="07" title="Evidence" />
           <ul className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
             {page.evidence.map((item) => (
@@ -714,7 +724,7 @@ export default function DomainPage() {
         </section>
 
         {page.related.length > 0 && (
-          <section className="mt-14">
+          <section className={bandClass(surfaceDomain, "domain-prose")}>
             <SectionHeading title="Related" />
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {page.related.map((item) => (
@@ -727,7 +737,7 @@ export default function DomainPage() {
         )}
 
         {page.reading.length > 0 && (
-          <section className="mt-14">
+          <section className={toneBandClass("neutral")}>
             <SectionHeading title="Further reading" />
             <ul className="max-w-measure space-y-3">
               {page.reading.map((item) => (
@@ -745,7 +755,7 @@ export default function DomainPage() {
         )}
 
         {page.gaps.length > 0 && (
-          <section className="mt-14">
+          <section className={toneBandClass("rose")}>
             <SectionHeading title="Gaps" />
             <ReadingSurface variant="rose" flush>
               <ul className="max-w-measure list-disc space-y-2 pl-5 text-ink-muted">
@@ -761,6 +771,7 @@ export default function DomainPage() {
           prompt={`For collaboration on ${inSentence(page.title)}, use contact, resume, or Calendly. Email ${person.email}.`}
         />
       </article>
+      </DomainCanvas>
     </>
   );
 }

@@ -19,6 +19,7 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import ReadingSurface from "../components/editorial/ReadingSurface";
+import { DomainCanvas, bandClass, heroBandClass } from "../components/editorial/domainSurfaces";
 import SectionHeading from "../components/editorial/SectionHeading";
 import PowNav from "../components/pow/PowNav";
 import {
@@ -101,7 +102,9 @@ export default function FdePowPage() {
         path={fdePortfolio.path}
         jsonLd={jsonLd}
       />
-      <article className="site-shell page-section">
+      <DomainCanvas domain="fde">
+      <article className="site-shell page-section domain-page" data-domain="fde">
+        <header className={heroBandClass("fde")}>
         <PageHeader
           label={fdePortfolio.eyebrow}
           title={fdePortfolio.title}
@@ -136,9 +139,10 @@ export default function FdePowPage() {
             Email
           </a>
         </div>
+        </header>
 
         <nav
-          className="mt-10 flex flex-wrap gap-2 border-y border-rule py-3 text-sm"
+          className="page-toc flex flex-wrap gap-2 text-sm"
           aria-label="FDE page sections"
         >
           <a href="#fde-tech-skills" className="px-2 py-1 text-ink-muted hover:text-ink">
@@ -161,7 +165,7 @@ export default function FdePowPage() {
           </a>
         </nav>
 
-        <section id="fde-tech-skills" className="mt-14 scroll-mt-24">
+        <section id="fde-tech-skills" className={bandClass("fde", "fde-tech-skills")}>
           <SectionHeading number="01" title="Technical skill stack" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             Core engineering stack across AI applications, backend APIs, data stores, and verification.
@@ -202,7 +206,7 @@ export default function FdePowPage() {
           </div>
         </section>
 
-        <section id="fde-soft-skills" className="mt-16 scroll-mt-24">
+        <section id="fde-soft-skills" className={bandClass("fde", "fde-soft-skills")}>
           <SectionHeading number="02" title="Forward deployed & soft skills" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             How I work with ambiguous problems, operators, and imperfect customer systems.
@@ -239,7 +243,7 @@ export default function FdePowPage() {
           </div>
         </section>
 
-        <section id="fde-projects-table" className="mt-16 scroll-mt-24">
+        <section id="fde-projects-table" className={bandClass("fde", "fde-projects-table")}>
           <SectionHeading number="03" title="Selected systems & projects" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             One line per system with stack, honest status, and direct links to inspect the code or live build.
@@ -334,7 +338,7 @@ export default function FdePowPage() {
           </dl>
         </section>
 
-        <section id="fde-project-details" className="mt-16 scroll-mt-24">
+        <section id="fde-project-details" className={bandClass("fde", "fde-project-details")}>
           <SectionHeading number="04" title="Project breakdown" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             What each system demonstrates for forward deployed work, alongside its explicit limits.
@@ -387,7 +391,7 @@ export default function FdePowPage() {
           </ol>
         </section>
 
-        <section id="fde-experience" className="mt-16 scroll-mt-24">
+        <section id="fde-experience" className={bandClass("fde", "fde-experience")}>
           <SectionHeading number="05" title="Experience & education" />
           <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <ul className="divide-y divide-rule border-y border-rule">
@@ -440,7 +444,7 @@ export default function FdePowPage() {
           </div>
         </section>
 
-        <section id="fde-relay" className="mt-16 scroll-mt-24">
+        <section id="fde-relay" className={bandClass("fde", "fde-relay")}>
           <div className="border border-rule bg-paper-elevated p-6 sm:p-8">
             <p className="label">{fdePortfolio.relayCallout.eyebrow}</p>
             <h2 className="mt-2 font-display text-2xl text-ink">
@@ -465,10 +469,11 @@ export default function FdePowPage() {
           prompt="Send the problem statement or role details — happy to walk through any repository live."
         />
 
-        <div className="mt-12 border-t border-rule pt-8">
+        <div className="mt-4">
           <PowNav />
         </div>
       </article>
+      </DomainCanvas>
     </>
   );
 }

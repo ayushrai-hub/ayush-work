@@ -10,6 +10,7 @@
  * - The header POW control in src/components/site/SiteHeader.tsx links here and hovers the same list.
  */
 import PageHeader from "../components/editorial/PageHeader";
+import { heroBandClass, toneBandClass } from "../components/editorial/domainSurfaces";
 import StageBrowseCard, { toneByIndex } from "../components/editorial/StageBrowseCard";
 import PageSEO from "../components/site/PageSEO";
 import { pageUpdatedAt, POW_PATH, powIndexDescription, powIndexTitle, powMenu } from "../content";
@@ -19,14 +20,17 @@ export default function PowIndexPage() {
   return (
     <>
       <PageSEO title={powIndexTitle} description={powIndexDescription} path={POW_PATH} />
-      <div className="site-shell page-section">
+      <div className="site-shell page-section domain-page" data-domain="index">
+        <header className={heroBandClass("index")}>
         <PageHeader
           label="Proof of work"
           title={powIndexTitle}
           dek="Each entry opens that engineering domain’s homepage or microsite. Demonstrations stay labeled as demonstrations."
           updated={pageUpdatedAt("pow")}
         />
-        <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+        </header>
+        <div className={toneBandClass("slate")}>
+        <ul className="grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {powMenu.map((item, index) => (
             <li key={item.to} className="min-w-0">
               <StageBrowseCard
@@ -39,6 +43,7 @@ export default function PowIndexPage() {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </>
   );

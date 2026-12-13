@@ -20,6 +20,7 @@ import { CaseStudyPanel, DiscoveryPanel, FrameworkPanel, JourneyPanel } from "..
 import { PrdDocument, PrioritizationExplorer } from "../components/pow/PmDecide";
 import { AnalyticsSample, ExperimentExplorer, MetricPanel } from "../components/pow/PmMeasure";
 import { NotebookSection, PowLinks, StatusMark } from "../components/pow/PmChrome";
+import { DomainCanvas, heroBandClass } from "../components/editorial/domainSurfaces";
 import {
   learnings,
   otherWork,
@@ -61,8 +62,9 @@ export default function ProductManagementPowPage() {
         path={PRODUCT_MANAGEMENT_PATH}
         jsonLd={jsonLd}
       />
-      <article>
-        <header className="site-shell pb-10 pt-16 md:pt-24">
+      <DomainCanvas domain="product">
+      <article className="domain-page" data-domain="product">
+        <header className={`site-shell pb-10 pt-16 md:pt-24 ${heroBandClass("product")}`}>
           <PowLinks />
           <h1 className="mt-8 max-w-[18ch] font-display text-4xl leading-tight text-ink sm:text-5xl">
             I turn ambiguous problems into products people can use.
@@ -92,7 +94,7 @@ export default function ProductManagementPowPage() {
           </p>
         </header>
 
-        <div className="sticky top-14 z-30 border-y border-rule bg-paper/95 backdrop-blur-md md:top-16">
+        <div className="page-toc sticky top-14 z-30 backdrop-blur-md md:top-16">
           <nav aria-label="On this page" className="site-shell flex gap-4 overflow-x-auto py-3 text-sm">
             {productManagementToc.map((item) => (
               <a key={item.id} href={`#${item.id}`} className="shrink-0 text-ink-muted hover:text-ink">
@@ -272,6 +274,7 @@ export default function ProductManagementPowPage() {
           </NotebookSection>
         </div>
       </article>
+      </DomainCanvas>
     </>
   );
 }

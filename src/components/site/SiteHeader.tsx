@@ -232,7 +232,7 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/80 backdrop-blur-md">
+    <header className="site-chrome sticky top-0 z-40 backdrop-blur-md">
       <div className="site-shell flex h-14 items-center justify-between gap-4 md:h-16">
         <Link
           to="/"

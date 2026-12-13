@@ -14,7 +14,7 @@ import { powMenu } from "../../content/powPages";
 /** Series links shared by the proof-of-work pages. */
 export function PowNav() {
   return (
-    <nav aria-label="Proof of work" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+    <nav aria-label="Proof of work" className="series-nav flex flex-wrap gap-x-4 gap-y-2 text-sm">
       <NavLink
         to="/"
         end

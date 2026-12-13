@@ -11,6 +11,7 @@
 import { Link } from "react-router-dom";
 import { getDomainPortfolio } from "../../content/domainPortfolios";
 import type { EngineeringDomain } from "../../content/engineeringDomains";
+import { asDomainKey, toneBandClass, toneFor } from "../editorial/domainSurfaces";
 import DomainCardGrid from "./DomainCardGrid";
 import DomainWorkflowExplorer from "./DomainWorkflowExplorer";
 
@@ -27,6 +28,7 @@ export default function DomainHomeExtras({ domain }: DomainHomeExtrasProps) {
   const skillsPath = `${domain.homePath}/skills`;
   const projectsPath = `${domain.homePath}/projects`;
   const aboutPath = `${domain.homePath}/about`;
+  const surface = asDomainKey(domain.id);
 
   return (
     <div className="border-t border-rule">
@@ -37,6 +39,7 @@ export default function DomainHomeExtras({ domain }: DomainHomeExtrasProps) {
           title={`${domain.short} engineering domains`}
           dek="Pastel cards map this universe’s focus areas to existing proof pages. They organize evidence already on this site — they do not invent new specialties."
           cards={portfolio.domainCards}
+          tone={toneFor(surface, "core-capabilities")}
         />
 
         <DomainWorkflowExplorer
@@ -46,9 +49,13 @@ export default function DomainHomeExtras({ domain }: DomainHomeExtrasProps) {
           dek={portfolio.workflow.dek}
           stages={portfolio.workflow.stages}
           tones={portfolio.workflow.tones}
+          tone={toneFor(surface, "domain-workflow")}
         />
 
-        <section aria-labelledby={`${domain.id}-universe-nav`}>
+        <section
+          aria-labelledby={`${domain.id}-universe-nav`}
+          className={toneBandClass(toneFor(surface, "universe-nav"))}
+        >
           <p className="font-mono text-xs text-ink-faint">Domain universe</p>
           <h2
             id={`${domain.id}-universe-nav`}
