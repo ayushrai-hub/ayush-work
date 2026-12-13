@@ -216,6 +216,7 @@ export function UniversalProjectCardView({
               "Architecture and trade-offs",
             ]}
             thumbnailSrc={loom?.thumbnail ?? project.imageSrc}
+            inline={Boolean(loom?.url)}
             slot={project.id}
             className="mt-0 max-w-none"
           />

@@ -21,10 +21,13 @@ describe("homeFeaturedProofs case studies", () => {
       if (card.loomId === "gtm-strato") {
         expect(card.loom?.url).toContain("loom.com/share/");
       }
-      if (card.loomId === "revenueroles") {
-        expect(card.loom?.url).toBeUndefined();
+      if (card.slug === "revenueroles") {
+        expect(card.loomId).toBe("revenueroles-pipeline");
+        expect(card.loom?.url).toContain("f06ae556258f44cf93edadb950635628");
+        expect(card.loom?.thumbnail).toBe("/images/work/loom-revenueroles-pipeline.gif");
       }
     }
+    expect(getLoomSlot("revenueroles")?.url).toBeUndefined();
   });
 
   it("only exposes demo and GitHub URLs that exist on the source records", () => {

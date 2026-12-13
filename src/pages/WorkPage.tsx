@@ -17,6 +17,7 @@ import PageSEO from "../components/site/PageSEO";
 import ContactCta from "../components/site/ContactCta";
 import PageHeader from "../components/editorial/PageHeader";
 import MediaGallery from "../components/editorial/MediaGallery";
+import LoomWalkthrough from "../components/editorial/LoomWalkthrough";
 import ProjectDescriptionCard, {
   archiveCardFromWork,
 } from "../components/editorial/ProjectDescriptionCard";
@@ -36,6 +37,7 @@ const FILTERS: Array<{ label: string; value: WorkType | "all" }> = [
 export default function WorkPage() {
   const [filter, setFilter] = useState<WorkType | "all">("all");
   const rrVisuals = getRecordVisuals("revenueroles");
+  const jobVisuals = getRecordVisuals("job-intelligence-pipeline");
   const rieVisuals = getRecordVisuals("revenue-intelligence-engine");
 
   const items = useMemo(() => {
@@ -47,7 +49,7 @@ export default function WorkPage() {
     <>
       <PageSEO
         title="Work"
-        description="Ayush Rai work index: AI product, GTM system, and software case studies, including RevenueRoles, GTM-Strato, Revenue Intelligence Engine, The Open Framework, MedVoice, AGENYRA, and client sites."
+        description="Ayush Rai work index: AI product, GTM system, and software case studies, including the Job Intelligence pipeline, RevenueRoles, GTM-Strato, Revenue Intelligence Engine, The Open Framework, MedVoice, AGENYRA, and client sites."
         path="/work"
       />
       <div className="site-shell page-section">
@@ -58,18 +60,30 @@ export default function WorkPage() {
           updated={pageUpdatedAt("work")}
         />
 
-        {(rrVisuals || rieVisuals) && (
+        <section className="mb-10 grid gap-8 lg:grid-cols-2" aria-label="Recorded walkthroughs">
+          <LoomWalkthrough loomId="job-intelligence-pipeline" className="mb-0" />
+          <LoomWalkthrough loomId="revenueroles-pipeline" className="mb-0" />
+        </section>
+
+        {(jobVisuals || rrVisuals || rieVisuals) && (
           <section className="mb-12 grid gap-6 lg:grid-cols-2" aria-label="Featured system screens">
-            {rrVisuals && (
+            {jobVisuals && jobVisuals.gallery.some((item) => item.src) && (
               <MediaGallery
-                items={rrVisuals.gallery}
+                items={jobVisuals.gallery.filter((item) => item.src)}
+                heading="Job intelligence pipeline · working sheet"
+                ariaLabel="Job intelligence pipeline visual gallery"
+              />
+            )}
+            {rrVisuals && rrVisuals.gallery.some((item) => item.src) && (
+              <MediaGallery
+                items={rrVisuals.gallery.filter((item) => item.src)}
                 heading="RevenueRoles · job discovery & work-based taxonomy"
                 ariaLabel="RevenueRoles visual gallery"
               />
             )}
-            {rieVisuals && (
+            {rieVisuals && rieVisuals.gallery.some((item) => item.src) && (
               <MediaGallery
-                items={rieVisuals.gallery}
+                items={rieVisuals.gallery.filter((item) => item.src)}
                 heading="Revenue Intelligence Engine · 6-stage GTM pipeline"
                 ariaLabel="Revenue Intelligence Engine visual gallery"
               />

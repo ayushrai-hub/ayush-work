@@ -16,7 +16,7 @@
  *   TimelinePage link here.
  * - Content from src/content (`getWorkBySlug`, `products`); components PageSEO, PageHeader, Prose,
  *   TechnicalMetadata, EditorialSection, ReadingSurface, StructuredList, HighlightedInsight,
- *   MediaGallery, MediaFrame.
+ *   MediaGallery, MediaFrame, LoomWalkthrough, RelatedRecords.
  * - Markdown twin `/work/<slug>.md` built by `workPage()` in src/lib/agent/markdown.ts.
  */
 import { Link, useParams } from "react-router-dom";
@@ -35,8 +35,10 @@ import StructuredList, {
 } from "../components/editorial/StructuredList";
 import MediaGallery from "../components/editorial/MediaGallery";
 import MediaFrame from "../components/editorial/MediaFrame";
+import LoomWalkthrough from "../components/editorial/LoomWalkthrough";
+import RelatedRecords from "../components/editorial/RelatedRecords";
 import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
-import { getRecordVisuals, getWorkBySlug, products } from "../content";
+import { getRecordVisuals, getWorkBySlug, products, relatedRecordLinks } from "../content";
 import { yearLabel } from "../lib/format";
 
 /** Work case study component. Lazy-loaded by the `work/:slug` route in src/App.tsx. */
@@ -58,7 +60,9 @@ export default function WorkDetailPage() {
   const visuals = getRecordVisuals(item.slug);
   const thinkingPoints = splitOrdinalPoints(item.thinking);
   const executionSteps = splitExecutionSteps(item.execution);
+  const related = relatedRecordLinks(item.relatedSlugs, item.slug);
   const metaItems = [
+    ...(item.categoryLabel ? [{ label: "Category", value: item.categoryLabel }] : []),
     { label: "Type", value: item.type.replace("-", " ") },
     { label: "Status", value: item.status },
     {
@@ -125,8 +129,10 @@ export default function WorkDetailPage() {
           <WorkflowExploreButton slug={item.slug} className="btn-action" />
         </p>
 
+        <LoomWalkthrough loomId={item.loomId} />
+
         {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (
-          <section className="mb-10 grid gap-6 lg:grid-cols-2">
+          <section className="mb-10 space-y-6">
             {visuals.gallery.length > 0 && (
               <MediaGallery
                 items={visuals.gallery}
@@ -213,6 +219,8 @@ export default function WorkDetailPage() {
             </div>
           </section>
         )}
+
+        <RelatedRecords links={related} />
 
         {item.needsConfirmation && item.needsConfirmation.length > 0 && (
           <aside className="mt-12 max-w-measure rounded-sm border border-rule bg-paper-elevated px-4 py-3 text-sm text-ink-faint italic">

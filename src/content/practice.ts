@@ -25,7 +25,7 @@ export const practice = {
     {
       title: "Revenue systems",
       summary:
-        "RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine.",
+        "RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, the Relationship Intelligence Engine, and the job intelligence pipeline.",
       href: "/explore-projects",
     },
     {
@@ -42,7 +42,7 @@ export const practice = {
     "Software for an actual operation. MedVoice takes a spoken wholesale line and lets rules decide the medicine, the tax in paise, and whether an invoice posts. AGENYRA starts from structured product data. Client sites, including Praful H., are the same job: build the thing the business asked for.",
   ],
   doing: [
-    "GTM and revenue data: account scoring, lead qualification, and RevenueRoles.",
+    "GTM and revenue data: account scoring, lead qualification, RevenueRoles, and the job intelligence pipeline.",
     "Evaluation work through Outlier on code, STEM, and dataset quality.",
     "MedVoice, AGENYRA, and The Open Framework.",
   ],

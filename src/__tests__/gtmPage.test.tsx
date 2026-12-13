@@ -58,7 +58,10 @@ describe("GTM portfolio", () => {
     expect(await renderGtm()).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByText(/Loom walkthrough coming soon/)).toBeInTheDocument();
-    expect(document.querySelector("iframe")).toBeNull();
+    expect(screen.getByTitle("Building Unified GTM Job Data Pipelines")).toHaveAttribute(
+      "src",
+      "https://www.loom.com/embed/f06ae556258f44cf93edadb950635628",
+    );
     expect(screen.getByRole("heading", { name: /Precision GTM and the future of autonomous revenue systems/i })).toBeInTheDocument();
     expect(screen.getAllByRole("table").length).toBeGreaterThanOrEqual(3);
     for (const proof of gtmProofs()) {
@@ -96,7 +99,6 @@ describe("GTM portfolio", () => {
     gtmPortfolio.walkthrough.loomUrl = "https://www.loom.com/share/abc123";
     await renderGtm();
     expect(screen.queryByText(/Loom walkthrough coming soon/)).toBeNull();
-    expect(document.querySelector("iframe")).toBeNull();
     fireEvent.click(
       screen.getByRole("button", {
         name: "Watch walkthrough: GTM engineering walkthrough on Loom",

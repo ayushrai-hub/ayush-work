@@ -719,8 +719,8 @@ export const gtmPortfolio: GtmPortfolio = {
       heading: "GTM platforms",
       items: [
         { name: "Apollo.io", level: "used", note: "Used as a product; GTM-Strato generates Apollo prospecting filter definitions. Direct REST enrichment API is not wired into a repo yet." },
-        { name: "Clay", level: "studying", note: "GTM-Strato generates Clay filter definitions; actively studying waterfalls, HTTP API columns, and where Clay hands off to a custom backend." },
-        { name: "HubSpot", level: "studying", note: "CRM object model, associations, and idempotent create-or-update through the v3 API." },
+        { name: "Clay", level: "used", note: "Enrichment and Claygent research on the job intelligence pipeline. GTM-Strato still only generates Clay filter definitions. Waterfall cost control is still a study topic, and there is no public Clay repo." },
+        { name: "HubSpot", level: "used", note: "Working system of record on the job intelligence pipeline, alongside Sheets. Public demos do not write to a live CRM. Idempotent upserts remain a study topic." },
       ],
     },
     {

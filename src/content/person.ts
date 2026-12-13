@@ -35,20 +35,19 @@ export const person: Person = {
   tagline:
     "I build intelligent GTM systems for research, qualification, and outbound. The model proposes. The software decides what is allowed to stick.",
   positioning:
-    "I'm Ayush Rai, a GTM engineer. I turn fragmented account data, research, and repetitive revenue workflows into systems a team can run and audit. Software development and AI evaluation sit underneath that work. The public systems are RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine.",
+    "I'm Ayush Rai, a GTM engineer. I turn fragmented account data, research, and repetitive revenue workflows into systems a team can run and audit. Software development and AI evaluation sit underneath that work. The public systems are RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine. The job intelligence and lead-generation pipeline is a separate operating workflow, documented on this site. Open to global remote roles.",
   footerLine:
     "GTM engineer. Revenue systems, agentic automation, and software for businesses.",
   siteUrl: "https://www.ayushrai.site",
-  resumeUrl:
-    "https://drive.google.com/file/d/1JdAckW6i057eYNpdRVLYDMFp2Xo5vyJs/view?usp=sharing",
-  resumeDownloadUrl:
-    "https://drive.google.com/uc?export=download&id=1JdAckW6i057eYNpdRVLYDMFp2Xo5vyJs",
+  // Canonical role-specific resumes. An older Drive PDF is no longer linked.
+  resumeUrl: "https://life.ayushrai.site/resume",
+  resumeDownloadUrl: "https://life.ayushrai.site/resume",
   portrait: "/ayush-portrait.jpg",
   deepDive: {
     label: "MyLifeOS",
     url: "https://life.ayushrai.site/",
     description:
-      "A longer personal archive with more of the life, work, and context behind this site.",
+      "Longer archive with role-specific resumes, conference notes, and the life context behind this site. Canonical resumes: https://life.ayushrai.site/resume.",
   },
   primaryProfiles: {
     github: "https://github.com/ayushrai-hub",

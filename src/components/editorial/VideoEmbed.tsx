@@ -1,15 +1,17 @@
 /**
  * Reusable Loom / YouTube / Vimeo walkthrough control with a planned-slot fallback.
  *
- * Share URLs normalize through `videoEmbedUrl`. Recorded videos sit in MediaFrame
- * with a play overlay and open MediaLightbox (iframe unmounts on close). Empty
- * `url` renders a structured replacement slot — never a fake player.
+ * Share URLs normalize through `videoEmbedUrl`. `inline` puts the player on the
+ * page. Otherwise a recorded video sits in MediaFrame with a play overlay and
+ * opens MediaLightbox (iframe unmounts on close). Empty `url` renders a
+ * structured replacement slot — never a fake player.
  *
  * Connects to:
  * - GtmPage, HowIWorkPage, DomainPage, WhoIsAyushPage, AboutPage, HomePage, DesignSystem
  * - MediaFrame, MediaLightbox, videoEmbedUrl from src/content
  */
 import { useCallback, useState } from "react";
+import { videoEmbedUrl } from "../../content";
 import MediaFrame from "./MediaFrame";
 import MediaLightbox from "./MediaLightbox";
 
@@ -29,6 +31,8 @@ export interface VideoEmbedProps {
   slot?: string;
   /** Optional still/thumbnail shown inside the framed preview. */
   thumbnailSrc?: string;
+  /** When true and `url` is set, the player is on the page instead of behind a click. */
+  inline?: boolean;
   /** Extra classes on the outer wrapper. */
   className?: string;
 }
@@ -42,11 +46,37 @@ export default function VideoEmbed({
   caption,
   slot = "walkthrough-video",
   thumbnailSrc,
+  inline = false,
   className = "",
 }: VideoEmbedProps) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const outer = ["mt-4 max-w-3xl", className].filter(Boolean).join(" ");
+
+  if (url && inline) {
+    return (
+      <figure className={outer}>
+        <MediaFrame aspect="video">
+          <iframe
+            src={videoEmbedUrl(url)}
+            title={title}
+            className="absolute inset-0 h-full w-full border-0"
+            allow="fullscreen; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        </MediaFrame>
+        {caption && (
+          <figcaption className="mt-2 font-mono text-xs text-ink-faint">{caption}</figcaption>
+        )}
+        <p className="mt-2">
+          <a href={url} className="link-accent text-sm" target="_blank" rel="noopener noreferrer">
+            Watch on Loom
+          </a>
+        </p>
+      </figure>
+    );
+  }
 
   if (url) {
     return (

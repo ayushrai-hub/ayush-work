@@ -13,7 +13,8 @@
  *   sitemap via src/lib/publicRoutes.ts. ProductsPage, HomePage, and WorkDetailPage link here.
  * - Content from src/content (`getProductBySlug`, `productStageLabels`, `productCategoryLabels`,
  *   type `Product`, `getWorkflowBySlug`); `productNode` from src/lib/structuredData.ts; components
- *   PageSEO, PageHeader, Prose, MetaList, WorkflowExploreButton.
+ *   PageSEO, PageHeader, Prose, MetaList, WorkflowExploreButton, LoomWalkthrough,
+ *   RelatedRecords. A Loom slot and related links come from the matching case study.
  * - Markdown twin `/products/<slug>.md` built by `productPage()` in src/lib/agent/markdown.ts.
  */
 import { Link, useParams } from "react-router-dom";
@@ -27,13 +28,17 @@ import ReadingSurface from "../components/editorial/ReadingSurface";
 import EditorialSection from "../components/editorial/EditorialSection";
 import MediaGallery from "../components/editorial/MediaGallery";
 import MediaFrame from "../components/editorial/MediaFrame";
+import LoomWalkthrough from "../components/editorial/LoomWalkthrough";
+import RelatedRecords from "../components/editorial/RelatedRecords";
 import StructuredList from "../components/editorial/StructuredList";
 import WorkflowExploreButton from "../components/workflow/WorkflowExploreButton";
 import {
   getProductBySlug,
   getRecordVisuals,
+  getWorkBySlug,
   productCategoryLabels,
   productStageLabels,
+  relatedRecordLinks,
   type Product,
 } from "../content";
 import { productNode } from "../lib/structuredData";
@@ -68,6 +73,8 @@ export default function ProductDetailPage() {
   );
   const stageLabel = productStageLabels[product.stage];
   const visuals = getRecordVisuals(product.slug);
+  const study = product.relatedWorkSlug ? getWorkBySlug(product.relatedWorkSlug) : undefined;
+  const related = relatedRecordLinks(study?.relatedSlugs, product.slug);
 
   return (
     <>
@@ -134,8 +141,10 @@ export default function ProductDetailPage() {
           <WorkflowExploreButton slug={product.slug} className="btn-action btn-architecture" />
         </p>
 
+        <LoomWalkthrough loomId={study?.loomId} />
+
         {visuals && (visuals.gallery.length > 0 || visuals.diagram) && (
-          <section className="mb-10 grid gap-6 lg:grid-cols-2">
+          <section className="mb-10 space-y-6">
             {visuals.gallery.length > 0 && (
               <MediaGallery
                 items={visuals.gallery}
@@ -270,6 +279,8 @@ export default function ProductDetailPage() {
             </ReadingSurface>
           </section>
         )}
+
+        <RelatedRecords links={related} />
 
         <ContactCta
           title="Discuss this product"

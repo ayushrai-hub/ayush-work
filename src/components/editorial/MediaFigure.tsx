@@ -26,6 +26,8 @@ export interface MediaFigureProps {
   badge?: string;
   /** Stable slot identifier shown when `src` is omitted so future screenshots drop in cleanly. */
   slot?: string;
+  /** Directory under the repo where the file should be added. Shown only on empty slots. */
+  assetDir?: string;
   /** Intrinsic width hint to avoid layout shift. */
   width?: number;
   /** Intrinsic height hint to avoid layout shift. */
@@ -50,6 +52,7 @@ export default function MediaFigure({
   caption,
   badge,
   slot,
+  assetDir = "public/images/work/",
   width = 1280,
   height = 800,
   aspectClassName = "aspect-[16/10]",
@@ -95,7 +98,7 @@ export default function MediaFigure({
             </div>
             <p className="max-w-md text-sm text-ink-muted">{alt}</p>
             <p className="font-mono text-xs text-ink-faint">
-              Drop replacement asset into public/images/work/ and set src
+              Add the file under {assetDir} and set src
             </p>
           </div>
         </MediaFrame>

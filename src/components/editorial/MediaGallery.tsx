@@ -28,6 +28,8 @@ export interface MediaGalleryItem {
   badge?: string;
   /** Replacement slot identifier when `src` is not yet set. */
   slot?: string;
+  /** Directory hint shown on an empty slot. Defaults to public/images/work/. */
+  assetDir?: string;
 }
 
 /** Props for MediaGallery. */
@@ -61,6 +63,7 @@ export default function MediaGallery({
           caption={current.caption}
           badge={current.badge}
           slot={current.slot}
+          assetDir={current.assetDir}
         />
       </div>
     );
@@ -100,6 +103,7 @@ export default function MediaGallery({
         caption={current.caption}
         badge={current.badge}
         slot={current.slot}
+        assetDir={current.assetDir}
       />
     </div>
   );

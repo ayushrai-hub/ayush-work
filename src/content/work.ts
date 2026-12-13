@@ -34,7 +34,8 @@ export const work: WorkItem[] = [
     problem:
       "Technical revenue roles are scattered across employer applicant tracking systems under inconsistent titles. A role titled 'Growth Operations' at one company is a Python-and-Clay GTM Engineering role at another, while 'GTM Engineer' elsewhere is a quota-carrying SDR role. Candidates and hiring teams have to read every posting to tell what the job actually does.",
     context:
-      "RevenueRoles (revenueroles.in) is a monorepo created on 30 June 2026 with Next.js web and API applications, a Python FastAPI classification service, Inngest scheduled discovery functions, and Supabase Postgres with pgvector and row-level security. On 18 October 2026 the live homepage listed 71 verified roles (last updated 23 September 2026) with 58% compensation coverage.",
+      "RevenueRoles (revenueroles.in) is a monorepo created on 30 June 2026 with Next.js web and API applications, a Python FastAPI classification service, Inngest scheduled discovery functions, and Supabase Postgres with pgvector and row-level security. On 18 October 2026 the live homepage listed 71 verified roles (last updated 23 September 2026) with 58% compensation coverage. A separate prospecting workflow, the Job Intelligence & Lead Generation Pipeline, turns hiring activity into company and decision-maker records. That system has its own case study.",
+    loomId: "revenueroles-pipeline",
     role:
       "Sole builder across the ingestion connectors, normalization schema, Python classification worker, deduplication rules, Supabase migrations, and Next.js application.",
     thinking:
@@ -65,7 +66,50 @@ export const work: WorkItem[] = [
       demo: "https://revenueroles.in",
       github: "https://github.com/ayushrai-hub/RevenueRoles",
     },
+    relatedSlugs: ["revenueroles", "job-intelligence-pipeline"],
+  },
+  {
+    slug: "job-intelligence-pipeline",
+    title: "AI-Powered Job Intelligence & Lead Generation Pipeline",
+    type: "project",
+    summary:
+      "A GTM pipeline that turns job postings from several hiring platforms into enriched company records, ICP fit scores, and a prioritized list of people to contact.",
+    problem:
+      "Hiring posts are useful timing signals, and they arrive as fragmented rows: a title on one board, a company name on another, and no industry, funding stage, or hiring owner attached. Qualifying them by hand means re-reading the same posting for role fit, compensation, and location, then starting company and people research from scratch.",
+    context:
+      "I built this as an operating prospecting system for GTM work. It collects opportunities from Greenhouse, Lever, Ashby, YC Jobs, and Himalayas, qualifies them against a defined Ideal Customer Profile, and writes company and decision-maker records a person can act on. RevenueRoles is the public product that classifies technical revenue roles and lists them at revenueroles.in. This pipeline keeps the company and the person. The two systems do not share a database or a scoring model.",
+    role:
+      "I owned the system end to end: workflow design, data acquisition, ICP definition, enrichment logic, automation between the tools, the record structure, and the verification steps.",
+    thinking:
+      "Three rules keep the pipeline usable. First, a posting is evidence that a company is hiring, and the record a seller acts on is the company plus a person. Second, ICP checks on role, skills, experience, compensation, and location run before enrichment, so research time goes to accounts that already fit. Third, industry, size, funding, stack, and contact paths keep a source, a last-verified time, and a validation method, so a fit score is traceable.",
+    execution:
+      "Multi-source acquisition pulls opportunities from Greenhouse, Lever, Ashby, YC Jobs, and Himalayas through platform APIs, automated workflows, and custom scripts into one table. ICP qualification scores each opportunity against the role, the technical skills, the experience level, the compensation, and the location. Company enrichment adds industry, employee size, funding stage, business context, technology stack, and the hiring requirement. Decision-maker research names founders, hiring managers, and recruiters, with paths through LinkedIn, X, and contact details the sources actually expose. Verification stores the source, the last-verified time, and the validation method, including email verification where a contact is present. Prioritization assigns a fit score, a priority tier, and a recommended next action so the table reads as a pipeline.",
+    outcome:
+      "The working system is one company and opportunity database instead of a pile of board exports. It cuts the repeated research between a posting and a decision about who to contact, and the same shape can serve B2B sales, recruitment intelligence, account-based prospecting, and agency lead generation. The collection in use is about 2,000 opportunities. No conversion rate or revenue figure is claimed.",
+    lessons: [
+      "Hiring intent is the trigger. The company record, with a fit score and a next action, is what makes the trigger operable.",
+      "A last-verified time on enriched fields stops an old contact path from looking as current as one checked this week.",
+    ],
+    status: "active",
+    selected: true,
+    yearStart: 2026,
+    yearEnd: "present",
+    categoryLabel: "GTM Engineering · AI Automation · Data Enrichment · Lead Generation",
+    loomId: "job-intelligence-pipeline",
+    technologies: [
+      "Grokbot",
+      "Clay",
+      "HubSpot",
+      "Google Sheets",
+      "Python",
+      "JavaScript",
+      "Platform APIs",
+      "Email verification",
+    ],
     relatedSlugs: ["revenueroles"],
+    needsConfirmation: [
+      "The count of about 2,000 opportunities is the operator's figure for the working collection. That dataset is not stored in this repository, so the count is not re-counted here.",
+    ],
   },
   {
     slug: "gtm-strato",

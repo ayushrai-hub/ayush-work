@@ -33,7 +33,7 @@ export default function FeaturedProjectCard({ project, index }: FeaturedProjectC
   const [mediaMode, setMediaMode] = useState<MediaMode>(null);
   const loomUrl = project.loom?.url;
   /** Still frame only by default — never the animated enhanced preview. */
-  const stillSrc = project.loom?.thumbnail ?? project.image.src;
+  const stillSrc = project.image.src ?? project.loom?.thumbnail;
   const enhancedSrc = project.loom?.enhancedThumbnail;
   const closeMedia = useCallback(() => setMediaMode(null), []);
 

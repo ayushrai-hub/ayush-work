@@ -206,6 +206,25 @@ export const timeline: TimelineEntry[] = [
     relatedSlug: "revenueroles",
   },
   {
+    id: "2026-devcon-8",
+    date: "2026-11",
+    endDate: "2026-11",
+    kind: "life",
+    title: "Devcon 8, Mumbai",
+    summary:
+      "Attended Devcon 8, the Ethereum developer conference, at Jio World Centre. Session notes stay on https://life.ayushrai.site/sites/conferences/devcon-8.",
+  },
+  {
+    id: "2026-job-intelligence",
+    date: "2026-12",
+    endDate: "present",
+    kind: "project",
+    title: "Job intelligence and lead-generation pipeline",
+    summary:
+      "Operating prospecting workflow: company and decision-maker records, separate from RevenueRoles.",
+    relatedSlug: "job-intelligence-pipeline",
+  },
+  {
     id: "2026-gtm-systems",
     date: "2026-11",
     endDate: "present",

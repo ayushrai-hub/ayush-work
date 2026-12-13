@@ -48,6 +48,7 @@ export default function ExploreProjectsPage() {
         "revenue-intelligence-engine",
         "aiworks-leads",
         "relationship-intelligence-engine",
+        "job-intelligence-pipeline",
       ].includes(item.slug),
   );
 

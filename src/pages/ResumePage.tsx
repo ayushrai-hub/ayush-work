@@ -1,9 +1,9 @@
 /**
  * `/resume`: short on-site resume with positioning, experience highlights, and education.
  *
- * Static render; no state. No download link is rendered here (`person.resumeUrl` is not used
- * on this page); the dek says a refreshed PDF will be linked later, and the meta description makes
- * no download promise.
+ * Static render; no state. Header and domain resume buttons use `person.resumeUrl`
+ * (life.ayushrai.site/resume). This page is the on-site digest and links there in the prose.
+ * The meta description makes no download promise.
  *
  * Connects to:
  * - Routed in src/App.tsx as `resume`; prerendered via STATIC_PAGES in src/lib/publicRoutes.ts.
@@ -29,11 +29,22 @@ export default function ResumePage() {
         <PageHeader
           label="Resume"
           title="Summary export"
-          dek="A short on-site digest. A refreshed PDF will be linked here once it is updated."
+          dek="A short on-site digest of the roles and education already published here."
         />
 
         <Prose className="mb-10">
           <p>{person.positioning}</p>
+          <p>
+            Open to global remote roles. Role-specific resumes, including a GTM version, are on{" "}
+            <a href="https://life.ayushrai.site/resume" className="link-accent">
+              life.ayushrai.site/resume
+            </a>
+            . Mentoring bookings are on{" "}
+            <a href="https://topmate.io/ayush_rai02" className="link-accent">
+              Topmate
+            </a>
+            .
+          </p>
         </Prose>
 
         <section className="mb-12">

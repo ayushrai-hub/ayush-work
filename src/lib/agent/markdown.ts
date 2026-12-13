@@ -93,6 +93,8 @@ import {
   AI_DATA_SCIENTIST_PATH,
   aiDataScientistDescription,
   renderAiDataScientistBody,
+  getLoomSlot,
+  relatedRecordLinks,
   research,
   selectedWork,
   timeline,
@@ -223,6 +225,22 @@ function architectureBlock(architecture: Product["architecture"]): string {
   return lines.join("\n");
 }
 
+/** Loom slot as a Markdown section. Empty when the case study has no slot. */
+function walkthroughBlock(loomId?: string): string {
+  if (!loomId) return "";
+  const slot = getLoomSlot(loomId);
+  if (!slot) return "";
+  const recording = slot.url ? `Walkthrough: ${slot.url}` : "Not recorded yet.";
+  return `\n## ${slot.title}\n\n${slot.description}\n\n${recording}`;
+}
+
+/** Related records as a Markdown list. Empty when nothing resolves. */
+function relatedBlock(slugs: readonly string[] | undefined, selfSlug: string): string {
+  const links = relatedRecordLinks(slugs, selfSlug);
+  if (links.length === 0) return "";
+  return `\n## Related\n\n${links.map((link) => `- ${link.title}: ${link.href}`).join("\n")}`;
+}
+
 /** `/work/{slug}`: a case study from problem to lessons, technologies, and links. */
 function workPage(item: (typeof work)[number]): AgentPage {
   const links = [
@@ -271,6 +289,8 @@ function workPage(item: (typeof work)[number]): AgentPage {
       "",
       bullets(item.technologies),
       links ? `\n## Links\n\n${links}` : "",
+      walkthroughBlock(item.loomId),
+      relatedBlock(item.relatedSlugs, item.slug),
       caveats(item.needsConfirmation),
     ].join("\n"),
   );
@@ -328,6 +348,15 @@ function productPage(item: (typeof products)[number]): AgentPage {
       item.demoUrl ? `\nLive site: ${item.demoUrl}` : "",
       item.githubUrl ? `Source repository: ${item.githubUrl}` : "",
       item.relatedWorkSlug ? `Case study: /work/${item.relatedWorkSlug}` : "",
+      walkthroughBlock(
+        item.relatedWorkSlug ? work.find((entry) => entry.slug === item.relatedWorkSlug)?.loomId : undefined,
+      ),
+      relatedBlock(
+        item.relatedWorkSlug
+          ? work.find((entry) => entry.slug === item.relatedWorkSlug)?.relatedSlugs
+          : undefined,
+        item.slug,
+      ),
     ].join("\n"),
   );
 }
@@ -398,7 +427,7 @@ function buildPages(): AgentPage[] {
         `GitHub: ${person.primaryProfiles.github}`,
         `Source repository: https://github.com/ayushrai-hub/ayush-work`,
         `LinkedIn: ${person.primaryProfiles.linkedin}`,
-        `Resume: ${person.resumeUrl}`,
+        `Resume: https://life.ayushrai.site/resume`,
         `Who is Ayush: ${abs("/who-is-ayush")}`,
         `Agent index: ${abs("/llms.txt")}`,
         person.deepDive
@@ -880,10 +909,11 @@ function buildPages(): AgentPage[] {
     doc(
       "/resume",
       "Resume",
-      "Short on-site digest. Prefer the PDF for applications.",
+      "Short on-site digest. Role-specific resumes are at https://life.ayushrai.site/resume.",
       [
-        `Open: ${person.resumeUrl}`,
-        `Download: ${person.resumeDownloadUrl}`,
+        "Open to global remote roles.",
+        "Role-specific resumes: https://life.ayushrai.site/resume",
+        "Mentoring: https://topmate.io/ayush_rai02",
         "",
         person.positioning,
         "",

@@ -9,6 +9,7 @@
  * - definitions/* modules
  */
 import type { WorkflowDocument } from "./types";
+import { jobIntelligencePipelineWorkflow } from "./definitions/jobIntelligencePipeline";
 import { revenuerolesWorkflow } from "./definitions/revenueroles";
 import { gtmStratoWorkflow } from "./definitions/gtmStrato";
 import { revenueIntelligenceEngineWorkflow } from "./definitions/revenueIntelligenceEngine";
@@ -32,6 +33,7 @@ import { notionPortfolioArchiveWorkflow } from "./definitions/notionPortfolioArc
 
 /** All registered workflow documents. */
 export const workflowDocuments: readonly WorkflowDocument[] = [
+  jobIntelligencePipelineWorkflow,
   revenuerolesWorkflow,
   gtmStratoWorkflow,
   revenueIntelligenceEngineWorkflow,

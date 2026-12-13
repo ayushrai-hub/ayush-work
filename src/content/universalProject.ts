@@ -22,6 +22,7 @@ import {
 } from "./products";
 import { projectCategoryLabels } from "./projects";
 import { getRecordVisuals } from "./visuals";
+import { getWorkBySlug } from "./work";
 import { getWorkflowBySlug } from "./workflows/registry";
 
 /** Canonical card data for the ML-style universal showcase. */
@@ -114,6 +115,7 @@ export function fromDomainProject(
     loomId: project.loomId,
     imageSrc: project.imageSrc,
     imageAlt: project.imageAlt,
+    gallerySrcs: project.gallerySrcs,
     workflowSlug: resolveWorkflowSlug({ id: project.id, href: project.href }),
     tone: toneForIndex(index),
   };
@@ -172,6 +174,15 @@ export function fromAiEngProject(
   };
 }
 
+/** Loom slot from the matching case study, or the known GTM-Strato slot. */
+function loomIdFor(slug: string, relatedWorkSlug?: string): string | undefined {
+  return (
+    getWorkBySlug(slug)?.loomId ??
+    (relatedWorkSlug ? getWorkBySlug(relatedWorkSlug)?.loomId : undefined) ??
+    (slug === "gtm-strato" ? "gtm-strato" : undefined)
+  );
+}
+
 /** Catalog product → universal card. */
 export function fromProduct(product: Product, index: number): UniversalProjectCard {
   const visuals = getRecordVisuals(product.slug);
@@ -187,6 +198,7 @@ export function fromProduct(product: Product, index: number): UniversalProjectCa
     href: `/products/${product.slug}`,
     githubUrl: product.githubUrl,
     demoUrl: product.demoUrl,
+    loomId: loomIdFor(product.slug, product.relatedWorkSlug),
     imageSrc: shot?.src,
     imageAlt: shot?.alt ?? `No screenshot published for ${product.title} yet.`,
     gallerySrcs: visuals?.gallery.filter((g) => g.src).map((g) => g.src as string) ?? [],
@@ -213,6 +225,7 @@ export function fromProject(project: Project, index: number): UniversalProjectCa
     href: caseHref,
     githubUrl: project.links?.github,
     demoUrl: project.links?.demo,
+    loomId: loomIdFor(project.slug, project.relatedWorkSlug),
     imageSrc: shot?.src,
     imageAlt: shot?.alt ?? `No screenshot published for ${project.title} yet.`,
     gallerySrcs: visuals?.gallery.filter((g) => g.src).map((g) => g.src as string) ?? [],
@@ -258,7 +271,7 @@ export function fromGtmProof(
     href: proof.href,
     githubUrl: proof.githubUrl,
     demoUrl: proof.demoUrl,
-    loomId: proof.slug === "gtm-strato" ? "gtm-strato" : undefined,
+    loomId: loomIdFor(proof.slug),
     imageSrc: shot?.src,
     imageAlt: shot?.alt ?? `No screenshot published for ${proof.title} yet.`,
     gallerySrcs: visuals?.gallery.filter((g) => g.src).map((g) => g.src as string) ?? [],

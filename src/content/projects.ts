@@ -63,6 +63,28 @@ export const projectTypeLabels: Record<string, string> = {
  */
 export const projects: Project[] = [
   {
+    slug: "job-intelligence-pipeline",
+    title: "AI-Powered Job Intelligence & Lead Generation Pipeline",
+    summary:
+      "Operating GTM pipeline that collects job opportunities from Greenhouse, Lever, Ashby, YC Jobs, and Himalayas, qualifies them against an ICP, enriches the company, researches hiring decision-makers, and ranks the result with a fit score, a priority tier, and a next action. A public repository URL is not published. The working collection is about 2,000 opportunities; that count is not stored in this site.",
+    type: "project",
+    category: "data",
+    status: "active",
+    yearStart: 2026,
+    yearEnd: "present",
+    technologies: [
+      "Grokbot",
+      "Clay",
+      "HubSpot",
+      "Google Sheets",
+      "Python",
+      "JavaScript",
+      "Platform APIs",
+      "Email verification",
+    ],
+    relatedWorkSlug: "job-intelligence-pipeline",
+  },
+  {
     slug: "gtm-strato",
     title: "GTM-Strato (ICP Finder)",
     summary:

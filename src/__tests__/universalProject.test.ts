@@ -32,6 +32,19 @@ describe("universal project adapters", () => {
     expect(withWorkflow.length).toBeGreaterThan(0);
   });
 
+  it("attaches the recorded walkthroughs and captures to listed GTM projects", () => {
+    const fde = getDomainPortfolio("fde");
+    const revenue = fde?.projects.find((project) => project.id === "revenueroles");
+    const job = fde?.projects.find((project) => project.id === "job-intelligence-pipeline");
+    expect(revenue?.loomId).toBe("revenueroles-pipeline");
+    expect(revenue?.gallerySrcs).toContain("/images/projects/revenueroles/repository.webp");
+    expect(job?.loomId).toBe("job-intelligence-pipeline");
+    expect(job?.imageSrc).toBe("/images/projects/job-intelligence/pipeline.webp");
+    const card = fromDomainProject(revenue!, 0);
+    expect(card.loomId).toBe("revenueroles-pipeline");
+    expect(card.gallerySrcs).toContain("/images/ssdd/job-table.webp");
+  });
+
   it("maps products to /products/:slug case-study hrefs", () => {
     const card = fromProduct(products[0]!, 0);
     expect(card.href).toBe(`/products/${products[0]!.slug}`);

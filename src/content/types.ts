@@ -276,6 +276,13 @@ export interface WorkItem {
   yearStart: number;
   yearEnd?: number | "present";
   technologies: string[];
+  /** Short category line on the case study. Omitted when the type label is enough. */
+  categoryLabel?: string;
+  /**
+   * `homeGtm.loomSlots` id for this case study’s walkthrough.
+   * The slot title distinguishes a project walkthrough from a pipeline demo.
+   */
+  loomId?: string;
   links?: {
     demo?: string;
     github?: string;

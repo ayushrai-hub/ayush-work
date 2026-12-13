@@ -3,7 +3,10 @@
  *
  * Maps product, project, case-study, and GTM slugs to verified repository screenshots
  * (`public/images/work/*`), deterministic ASCII architecture diagrams, and explicit replacement
- * slots where a live capture is not yet bundled. Keeping this registry in `src/content` ensures
+ * slots where a live capture is not yet bundled. New captures for the job-intelligence
+ * pipeline and the RevenueRoles data pipeline belong under
+ * `public/images/projects/job-intelligence/` and `public/images/projects/revenueroles/`.
+ * Set `src` on the matching slot when the file is added. Keeping this registry in `src/content` ensures
  * GtmPage, ProductDetailPage, WorkDetailPage, and HomePage render the same truthful provenance.
  *
  * Connects to:
@@ -19,6 +22,11 @@ export interface VisualArtifact {
   caption?: string;
   badge?: string;
   slot?: string;
+  /**
+   * Directory under the site root where a future file belongs, shown on empty slots.
+   * Example: `public/images/projects/job-intelligence/`.
+   */
+  assetDir?: string;
 }
 
 /** Visual gallery and architecture diagram for a product, project, or case study. */
@@ -66,6 +74,45 @@ export const recordVisuals: Record<string, RecordVisuals> = {
         caption: "Compensation range distribution view across ingested postings.",
         badge: "Repository artifact",
       },
+      {
+        label: "Repository",
+        src: "/images/projects/revenueroles/repository.webp",
+        alt: "GitHub repository ayushrai-hub/RevenueRoles, with apps, services/ai-pipeline, supabase, and production deployments",
+        caption: "Public monorepo: web and API apps, the AI pipeline service, Supabase, and the production deployments.",
+        badge: "GitHub repository",
+      },
+      {
+        label: "Pipeline overview",
+        alt: "RevenueRoles data pipeline overview, from ATS discovery through classification to the published listing",
+        caption: "Pipeline capture slot. The file is not in the repo yet.",
+        badge: "Awaiting capture",
+        slot: "revenueroles-pipeline-overview",
+        assetDir: "public/images/projects/revenueroles/",
+      },
+      {
+        label: "Source connectors",
+        alt: "RevenueRoles source connectors for Greenhouse, Lever, Ashby, and RemoteOK",
+        caption: "Connector capture slot. The file is not in the repo yet.",
+        badge: "Awaiting capture",
+        slot: "revenueroles-source-connectors",
+        assetDir: "public/images/projects/revenueroles/",
+      },
+      {
+        label: "Classification",
+        alt: "RevenueRoles classification worker assigning a role family from the posting body",
+        caption: "Classification capture slot. The file is not in the repo yet.",
+        badge: "Awaiting capture",
+        slot: "revenueroles-classification",
+        assetDir: "public/images/projects/revenueroles/",
+      },
+      {
+        label: "Dedup and verify",
+        alt: "RevenueRoles deduplication and verification step preserving the employer apply link",
+        caption: "Verification capture slot. The file is not in the repo yet.",
+        badge: "Awaiting capture",
+        slot: "revenueroles-dedup-verify",
+        assetDir: "public/images/projects/revenueroles/",
+      },
     ],
     diagram: [
       "Greenhouse / Lever / Ashby / RemoteOK",
@@ -81,6 +128,86 @@ export const recordVisuals: Record<string, RecordVisuals> = {
       "    |",
       "    v",
       "Supabase Postgres + pgvector (RLS) -> Next.js app at revenueroles.in",
+    ].join("\n"),
+  },
+  "job-intelligence-pipeline": {
+    gallery: [
+      {
+        label: "Working pipeline",
+        src: "/images/projects/job-intelligence/pipeline.webp",
+        alt: "Daily leads automation sheet with job title, organization, source board, verification, and fit score",
+        caption: "Working pipeline: opportunities from Greenhouse, Lever, Ashby, and Himalayas, with verification and a fit score.",
+        badge: "Working sheet",
+      },
+      {
+        label: "Source collection",
+        alt: "Job intelligence source collection across Greenhouse, Lever, Ashby, YC Jobs, and Himalayas",
+        caption: "Screenshot slot for the multi-source intake. Add the file, then set src.",
+        badge: "Awaiting capture",
+        slot: "job-intel-sources",
+        assetDir: "public/images/projects/job-intelligence/",
+      },
+      {
+        label: "ICP qualification",
+        alt: "Job intelligence ICP qualification against role, skills, experience, compensation, and location",
+        caption: "Screenshot slot for ICP qualification. Add the file, then set src.",
+        badge: "Awaiting capture",
+        slot: "job-intel-icp",
+        assetDir: "public/images/projects/job-intelligence/",
+      },
+      {
+        label: "Company enrichment",
+        alt: "Job intelligence company record with industry, employee size, funding stage, and technology stack",
+        caption: "Screenshot slot for company enrichment. Add the file, then set src.",
+        badge: "Awaiting capture",
+        slot: "job-intel-company",
+        assetDir: "public/images/projects/job-intelligence/",
+      },
+      {
+        label: "Decision-makers",
+        alt: "Job intelligence decision-maker research for founders, hiring managers, and recruiters",
+        caption: "Screenshot slot for decision-maker research. Add the file, then set src.",
+        badge: "Awaiting capture",
+        slot: "job-intel-people",
+        assetDir: "public/images/projects/job-intelligence/",
+      },
+      {
+        label: "Verification",
+        alt: "Job intelligence verification ledger with source attribution, last-verified time, and validation method",
+        caption: "Screenshot slot for verification tracking. Add the file, then set src.",
+        badge: "Awaiting capture",
+        slot: "job-intel-verification",
+        assetDir: "public/images/projects/job-intelligence/",
+      },
+      {
+        label: "Prioritized pipeline",
+        alt: "Job intelligence prioritized pipeline with fit score, priority tier, and recommended next action",
+        caption: "Screenshot slot for lead prioritization. Add the file, then set src.",
+        badge: "Awaiting capture",
+        slot: "job-intel-priority",
+        assetDir: "public/images/projects/job-intelligence/",
+      },
+    ],
+    diagram: [
+      "Greenhouse / Lever / Ashby / YC Jobs / Himalayas",
+      "    |",
+      "    v",
+      "Acquire postings (APIs, workflows, scripts) -> one opportunity table",
+      "    |",
+      "    v",
+      "ICP qualification (role, skills, experience, compensation, location)",
+      "    |",
+      "    v",
+      "Company enrichment (industry, size, funding, context, stack, hiring need)",
+      "    |",
+      "    v",
+      "Decision-maker research (founders, hiring managers, recruiters, contact paths)",
+      "    |",
+      "    v",
+      "Verification (source, last-verified time, validation method)",
+      "    |",
+      "    v",
+      "Fit score + priority tier + next action -> company and opportunity pipeline",
     ].join("\n"),
   },
   "revenue-intelligence-engine": {

@@ -20,9 +20,9 @@ import type { NowStatus } from "./types";
  * `pageUpdatedAt("now")` in siteMeta.ts, which is maintained separately.
  */
 export const now: NowStatus = {
-  lastUpdated: "2026-11-21",
+  lastUpdated: "2026-12-14",
   workingOn: [
-    "GTM engineering and revenue data systems: GTM-Strato (ICP Finder with deterministic 100-point fit scoring and Apollo/Sales Nav/Clay filters), AIworks lead qualification CLI, RevenueRoles, and the Revenue Intelligence Engine",
+    "GTM engineering and revenue data systems: GTM-Strato (ICP Finder with deterministic 100-point fit scoring and Apollo/Sales Nav/Clay filters), AIworks lead qualification CLI, RevenueRoles, the Revenue Intelligence Engine, and the job intelligence and lead-generation pipeline",
     "Contract evaluation through Outlier: code, STEM, and dataset review for frontier-lab programs",
     "MedVoice: voice-assisted pharma wholesale billing. Speech proposes a line. Rules decide the medicine, the GST in paise, and whether the invoice posts",
     "AGENYRA: structured product data before any agent placement. The Open Framework: a civil-society coordination prototype",

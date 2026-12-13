@@ -8,8 +8,8 @@
  * aiResearchPow.ts, foundingEngineer.ts, mlEngineerPow.ts, aiDataScientist.ts, products.ts, projects.ts).
  * Tool status is shipped | used | explored. Workflow stages are explanatory visualizations, not
  * production claims. No Loom URL, metric, client, or employer is added here; `loomId` is only ever a
- * slot that already exists in homeGtm.loomSlots with a real URL. `imageSrc` is only ever a file that
- * exists under public/images/work/.
+ * slot that already exists in homeGtm.loomSlots with a real URL. `imageSrc` and `gallerySrcs` are
+ * only files that exist under public/images/.
  *
  * Mechanism: a few small builders (`tool`, `group`, `stage`, `card`) keep the copy short, and a
  * shared `BASE` table of project entries is specialised per domain through `p(key, overrides)`.
@@ -23,7 +23,7 @@
  * - DomainMicrositeLayout pages and src/lib/agent/markdown.ts via `getDomainPortfolio` and
  *   `renderDomainPortfolioMarkdown` (markdown twins for about, skills, and projects).
  */
-import type { GtmToolGroup, GtmToolItem, GtmWorkflowStage } from "./homeGtm";
+import { getLoomSlot, type GtmToolGroup, type GtmToolItem, type GtmWorkflowStage } from "./homeGtm";
 
 /** One project card in a domain portfolio. */
 export interface DomainProjectEntry {
@@ -39,11 +39,13 @@ export interface DomainProjectEntry {
   href: string;
   githubUrl?: string;
   demoUrl?: string;
-  /** Only a slot in homeGtm.loomSlots that has a real url (currently intro and gtm-strato). */
+  /** Only a slot in homeGtm.loomSlots that has a real url. */
   loomId?: string;
-  /** Only real paths under /images/work/. */
+  /** Only a real path under /images/. */
   imageSrc?: string;
   imageAlt: string;
+  /** Extra stills under /images/, not including a duplicate of imageSrc. */
+  gallerySrcs?: readonly string[];
 }
 
 /** One pastel domain card. */
@@ -175,7 +177,22 @@ const BASE = {
     description: "Discover, extract, verify, classify, and publish pipeline over supported ATS sources. Homepage and jobs API are live; saved jobs, applications, and notifications are not built.",
     technologies: ["Next.js", "FastAPI", "Supabase Postgres", "pgvector", "Inngest", "Vercel"],
     status: "Live", href: "/work/revenueroles", githubUrl: `${GH}/RevenueRoles`, demoUrl: "https://revenueroles.in",
+    loomId: "revenueroles-pipeline",
     imageSrc: "/images/work/revenueroles-homepage.png", imageAlt: "RevenueRoles homepage",
+    gallerySrcs: [
+      "/images/projects/revenueroles/repository.webp",
+      "/images/ssdd/job-table.webp",
+    ],
+  },
+  jobIntelligence: {
+    id: "job-intelligence-pipeline", title: "Job Intelligence & Lead Generation Pipeline", categoryLabel: "GTM pipeline",
+    problem: "Hiring posts are timing signals, and they arrive without the company or the person a seller can act on.",
+    description: "Operating prospecting workflow: ICP fit, company enrichment, and a prioritized list of decision-makers. Separate database and scoring model from RevenueRoles. No public repository.",
+    technologies: ["Python", "Clay", "HubSpot", "Google Sheets", "Platform APIs"],
+    status: "Operating workflow", href: "/work/job-intelligence-pipeline",
+    loomId: "job-intelligence-pipeline",
+    imageSrc: "/images/projects/job-intelligence/pipeline.webp",
+    imageAlt: "Daily leads automation sheet with job title, organization, source, verification, and fit score",
   },
   rie: {
     id: "revenue-intelligence-engine", title: "Revenue Intelligence Engine", categoryLabel: "Intelligence engine",
@@ -549,6 +566,7 @@ export const domainPortfolios: Record<PowDomainId, DomainPortfolio> = {
     projects: [
       p("relay", { categoryLabel: "Blueprint" }),
       p("revenueroles", { categoryLabel: "Live product" }),
+      p("jobIntelligence"),
       p("rie", { categoryLabel: "Approval-gated pipeline" }),
       p("gtmStrato", { loomId: "gtm-strato", categoryLabel: "Hardened ingestion" }),
       p("medvoice", { categoryLabel: "High-consequence workflow" }),
@@ -613,6 +631,7 @@ export const domainPortfolios: Record<PowDomainId, DomainPortfolio> = {
     projects: [
       p("pmCase"),
       p("revenueroles", { categoryLabel: "Live product", description: "The product behind the case study: discover, extract, verify, classify, publish. No user or revenue numbers are published." }),
+      p("jobIntelligence"),
       p("agenyra", { categoryLabel: "Early-stage product" }),
       p("openFramework", { categoryLabel: "Concept prototype" }),
       p("medvoice", { categoryLabel: "Workflow design" }),
@@ -937,6 +956,8 @@ export const domainPortfolios: Record<PowDomainId, DomainPortfolio> = {
     ],
     projects: [
       p("revflow"),
+      p("revenueroles", { categoryLabel: "Live product" }),
+      p("jobIntelligence"),
       p("rie", { categoryLabel: "Case study", description: "The repository-backed RevOps pipeline: first-wins dedupe, mock enrichment, signal classifier, fixed rubric, and approval states. No CRM adapter and no outbound." }),
       p("aiworks", { categoryLabel: "Data quality gate" }),
       p("gtmStrato", { loomId: undefined, categoryLabel: "Segment scoring" }),
@@ -1065,6 +1086,7 @@ export const domainPortfolios: Record<PowDomainId, DomainPortfolio> = {
     projects: [
       p("buildlog"),
       p("revenueroles", { categoryLabel: "Case study", description: "Monorepo with web, API, Inngest discovery, and a Python worker. Verified: live homepage and connector fixtures. Unfinished: signed-in paths not all verified, saved jobs and notifications not built." }),
+      p("jobIntelligence"),
       p("rie", { categoryLabel: "Case study" }),
       p("agenyra", { categoryLabel: "Case study" }),
       p("openFramework", { categoryLabel: "Case study" }),
@@ -1271,6 +1293,13 @@ function projectsMarkdown(portfolio: DomainPortfolio): string {
         project.githubUrl ? `[GitHub](${project.githubUrl})` : "",
         project.demoUrl ? `[Demo](${project.demoUrl})` : "",
       ].filter(Boolean);
+      const media = [
+        project.imageSrc ? `Image: ${project.imageSrc}` : "",
+        ...(project.gallerySrcs ?? []).map((src) => `Image: ${src}`),
+        project.loomId && getLoomSlot(project.loomId)?.url
+          ? `Walkthrough: ${getLoomSlot(project.loomId)?.url}`
+          : "",
+      ].filter(Boolean);
       return [
         `### ${project.title}`,
         "",
@@ -1284,6 +1313,7 @@ function projectsMarkdown(portfolio: DomainPortfolio): string {
         "",
         links.join(" · "),
         "",
+        ...media.flatMap((line) => [line, ""]),
       ];
     }),
   ].join("\n").trimEnd();

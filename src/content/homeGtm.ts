@@ -206,8 +206,8 @@ export const homeGtm = {
       title: "GTM intelligence and prospecting",
       description: "Find accounts, contacts, and buying signals.",
       items: [
-        { name: "Clay", domain: "clay.com", status: "explored", note: "Studying tables and Claygent for enrichment workflows." },
-        { name: "Claygent", domain: "clay.com", status: "explored", note: "Agent-style enrichment inside Clay." },
+        { name: "Clay", domain: "clay.com", status: "used", note: "Enrichment tables on the job intelligence pipeline. No public Clay repo." },
+        { name: "Claygent", domain: "clay.com", status: "used", note: "Agent-style research inside that Clay workflow." },
         { name: "Apollo", domain: "apollo.io", status: "used", note: "Filters and lists; GTM-Strato writes Apollo-ready filters." },
         { name: "Sales Navigator", domain: "linkedin.com", status: "used", note: "Filter export from GTM-Strato." },
         { name: "11x", domain: "11x.ai", status: "explored", note: "Studying agentic outbound patterns." },
@@ -224,7 +224,7 @@ export const homeGtm = {
       items: [
         { name: "Smartlead", domain: "smartlead.ai", status: "explored", note: "Cold email infrastructure study." },
         { name: "Instantly", domain: "instantly.ai", status: "explored", note: "Sequencer patterns and deliverability." },
-        { name: "HubSpot", domain: "hubspot.com", status: "explored", note: "CRM sync patterns; no live CRM writes from public demos." },
+        { name: "HubSpot", domain: "hubspot.com", status: "used", note: "System of record on the job intelligence pipeline, with Sheets. Public demos do not write to a live CRM." },
       ],
     },
     {
@@ -320,7 +320,7 @@ export const homeGtm = {
       items: [
         { name: "Findymail", domain: "findymail.com", status: "explored", note: "Email finder and verification for outbound." },
         { name: "BetterContact", domain: "bettercontact.rocks", status: "explored", note: "Waterfall contact enrichment." },
-        { name: "Clay", domain: "clay.com", status: "explored", note: "Table-based enrichment and Claygent workflows." },
+        { name: "Clay", domain: "clay.com", status: "used", note: "Table enrichment and Claygent research on the job intelligence pipeline." },
       ],
     },
     {
@@ -328,7 +328,7 @@ export const homeGtm = {
       title: "Web search and extraction",
       description: "Crawl, scrape, and semantic web search for research agents.",
       items: [
-        { name: "Apify", domain: "apify.com", status: "explored", note: "Actor-based web scraping and automation." },
+        { name: "Apify", domain: "apify.com", status: "used", note: "Scraping and extraction in prospecting workflows. No public actor is linked from this site." },
         { name: "Firecrawl", domain: "firecrawl.dev", status: "explored", note: "LLM-oriented crawl and scrape APIs." },
         { name: "Exa", domain: "exa.ai", status: "explored", note: "Neural web search for research agents." },
       ],
@@ -338,7 +338,7 @@ export const homeGtm = {
       title: "Buying signals",
       description: "Intent, hiring, and trigger events for prioritization.",
       items: [
-        { name: "Clay", domain: "clay.com", status: "explored", note: "Signal columns and agent enrichment on tables." },
+        { name: "Clay", domain: "clay.com", status: "used", note: "Hiring and fit signals on the job intelligence pipeline." },
         { name: "Findymail", domain: "findymail.com", status: "explored", note: "Signal-oriented contact discovery." },
         { name: "Rodz", domain: "rodz.ai", status: "explored", note: "Buying-signal monitoring for GTM." },
       ],
@@ -381,7 +381,7 @@ export const homeGtm = {
       title: "CRM and lead routing",
       description: "Systems of record and meeting/router handoff.",
       items: [
-        { name: "HubSpot", domain: "hubspot.com", status: "explored", note: "CRM and marketing hub; studied for sync patterns." },
+        { name: "HubSpot", domain: "hubspot.com", status: "used", note: "CRM system of record on the job intelligence pipeline. Marketing Hub stays a study." },
         { name: "Salesforce", domain: "salesforce.com", status: "explored", note: "Enterprise CRM reference architecture." },
         { name: "Attio", domain: "attio.com", status: "explored", note: "Flexible CRM for modern GTM teams." },
         { name: "Chili Piper", domain: "chilipiper.com", status: "explored", note: "Inbound routing and meeting scheduling." },
@@ -419,7 +419,7 @@ export const homeGtm = {
       items: [
         { name: "Vector", domain: "vector.co", status: "explored", note: "ABM and website visitor orchestration." },
         { name: "Claude Code", domain: "anthropic.com", status: "used", note: "Agentic coding for custom ABM tooling." },
-        { name: "Clay", domain: "clay.com", status: "explored", note: "Account lists and signal orchestration." },
+        { name: "Clay", domain: "clay.com", status: "used", note: "Account lists on the job intelligence pipeline." },
       ],
     },
     {
@@ -543,7 +543,7 @@ export const homeGtm = {
       slug: "revenueroles",
       kind: "product" as const,
       categoryLabel: "Product",
-      loomId: "revenueroles",
+      loomId: "revenueroles-pipeline",
       image: {
         src: "/images/ssdd/job-table.webp",
         alt: "RevenueRoles job intelligence table with relevance, score, role family, and work-mode columns",
@@ -597,8 +597,28 @@ export const homeGtm = {
     productHref: "/products/revenueroles",
     screenshots: [
       {
+        src: "/images/projects/job-intelligence/pipeline.webp",
+        alt: "Daily leads automation sheet with job title, organization, source, verification, and fit score",
+      },
+      {
+        src: "/images/projects/revenueroles/repository.webp",
+        alt: "GitHub repository ayushrai-hub/RevenueRoles, with apps, the AI pipeline, and production deploys",
+      },
+      {
         src: "/images/ssdd/job-table.webp",
         alt: "RevenueRoles job table with relevance, score, role family, and work-mode columns",
+      },
+    ],
+    walkthroughs: [
+      {
+        loomId: "job-intelligence-pipeline",
+        href: "/work/job-intelligence-pipeline",
+        linkLabel: "Case study",
+      },
+      {
+        loomId: "revenueroles-pipeline",
+        href: "/work/revenueroles",
+        linkLabel: "Case study",
       },
     ],
     note:
@@ -620,6 +640,24 @@ export const homeGtm = {
       id: "revenueroles",
       title: "RevenueRoles walkthrough",
       description: "From ATS ingest to classified listing.",
+    },
+    {
+      id: "revenueroles-pipeline",
+      title: "Building Unified GTM Job Data Pipelines",
+      description:
+        "How RevenueRoles discovers, normalizes, classifies, verifies, and deduplicates job postings before they reach the public listing.",
+      url: "https://www.loom.com/share/f06ae556258f44cf93edadb950635628",
+      thumbnail: "/images/work/loom-revenueroles-pipeline.gif",
+      enhancedThumbnail: "/images/work/loom-revenueroles-pipeline.gif",
+    },
+    {
+      id: "job-intelligence-pipeline",
+      title: "Job Intelligence Pipeline for GTM Prospecting",
+      description:
+        "How the job intelligence pipeline collects postings, qualifies them against an ICP, enriches companies, and prioritizes decision-makers.",
+      url: "https://www.loom.com/share/2aa079d420e34d0cafd620f0c7a9f024",
+      thumbnail: "/images/work/loom-job-intelligence.gif",
+      enhancedThumbnail: "/images/work/loom-job-intelligence.gif",
     },
     {
       id: "gtm-strato",
@@ -681,7 +719,7 @@ export const homeGtm = {
       {
         heading: "What I work on now",
         body: [
-          "GTM and revenue data: account scoring, lead qualification, job intelligence, and approval-gated research. The public systems are RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine.",
+          "GTM and revenue data: account scoring, lead qualification, job intelligence, and approval-gated research. The public systems are RevenueRoles, GTM-Strato, the Revenue Intelligence Engine, AIworks leads, and the Relationship Intelligence Engine. The job intelligence and lead-generation pipeline is a separate operating workflow, with its own case study.",
           "AI engineering remains active through evaluation work and agent labs such as ORBIT, where a plan stops before a write and can show the row it changed.",
         ],
       },

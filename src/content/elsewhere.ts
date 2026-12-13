@@ -260,10 +260,16 @@ export const elsewhereProfiles: ProfileLink[] = [
   {
     id: "cal",
     name: "Cal.com",
-    url: "https://cal.com/ayush-rai-02",
+    url: "https://cal.com/ayush-rai-02/15min",
     category: "scheduling",
-    description: "Alternate booking link",
-    archive: true,
+    description: "15-minute call",
+  },
+  {
+    id: "topmate",
+    name: "Topmate",
+    url: "https://topmate.io/ayush_rai02",
+    category: "scheduling",
+    description: "Mentoring bookings",
   },
 
   // Portfolio mirrors

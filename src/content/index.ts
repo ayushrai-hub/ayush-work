@@ -27,6 +27,8 @@ export { siteMeta, formatUpdated, pageUpdatedAt } from "./siteMeta";
 export { person } from "./person";
 export { now } from "./now";
 export { work, selectedWork, getWorkBySlug } from "./work";
+export { relatedRecordLinks } from "./relatedRecords";
+export type { RelatedRecordLink } from "./relatedRecords";
 export {
   products,
   getProductBySlug,
