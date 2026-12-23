@@ -16,7 +16,7 @@ import type {
   FeedbackNote,
   ScopeFeature,
   WorkbenchTask,
-} from "../content/foundingEngineer";
+} from "../content/pow/foundingEngineer";
 
 /** Visitor classification for one backlog item. */
 export type FeatureBand = "required" | "defer" | "cut";

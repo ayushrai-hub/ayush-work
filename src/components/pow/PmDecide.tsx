@@ -10,7 +10,7 @@
  * - src/content/productManagementPow.ts (`initiatives`, `prdSections`, `scoreLimitations`)
  */
 import { useMemo, useState } from "react";
-import { initiatives, prdSections, scoreLimitations } from "../../content/productManagementPow";
+import { initiatives, prdSections, scoreLimitations } from "../../content/pow/productManagementPow";
 import {
   clampScore,
   DEFAULT_WEIGHTS,

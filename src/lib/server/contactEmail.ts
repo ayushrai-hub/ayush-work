@@ -21,7 +21,7 @@
  * - @sendgrid/mail.
  */
 import sgMail from "@sendgrid/mail";
-import { person } from "../../content/person";
+import { person } from "../../content/core/person";
 import { fingerprintBody, lookupIdempotent, readIdempotencyKey, storeIdempotent } from "../agent/idempotency";
 import { createRateLimiter, type RateLimitPolicy } from "../agent/rateLimit";
 import { CONTACT_FIELD_LIMITS, CONTACT_HONEYPOT_FIELD } from "../contactFields";

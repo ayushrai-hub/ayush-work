@@ -19,7 +19,7 @@ import {
   releaseChecklist,
   scopeFeatures,
   workbenchTasks,
-} from "../../../content/foundingEngineer";
+} from "../../../content/pow/foundingEngineer";
 import {
   architectureById,
   assessScope,

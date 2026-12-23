@@ -37,7 +37,7 @@ import {
   architectureParts,
   unusedInspection,
   workbenchName,
-} from "../../content/aiResearchPow";
+} from "../../content/pow/aiResearchPow";
 import {
   causalBlockers,
   changeWarnings,

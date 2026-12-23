@@ -10,7 +10,7 @@
  */
 import { Link } from "react-router-dom";
 import { formatUpdated, person, siteMeta } from "../../content";
-import { aiEngPowLabs } from "../../content/aiEngineeringHome";
+import { aiEngPowLabs } from "../../content/domains/aiEngineeringHome";
 
 const copyrightYear = siteMeta.siteUpdatedAt.slice(0, 4);
 

@@ -28,69 +28,82 @@ import { Fragment } from "react";
 import SiteLayout from "./components/site/SiteLayout";
 import AiEngineeringLayout from "./components/ai-engineering/AiEngineeringLayout";
 import DomainMicrositeLayout from "./components/domain/DomainMicrositeLayout";
-import { powMicrositeDomains } from "./content/engineeringDomains";
+import KnowledgeUniverseLayout from "./components/knowledge/KnowledgeUniverseLayout";
+import { powMicrositeDomains } from "./content/domains/engineeringDomains";
+import { knowledgeUniverses } from "./content/universes/knowledgeUniverses";
 import { initGA } from "./lib/analytics";
 
-const HomePage = lazy(() => import("./pages/HomePage"));
-const WhoIsAyushPage = lazy(() => import("./pages/WhoIsAyushPage"));
-const ExploreProjectsPage = lazy(() => import("./pages/ExploreProjectsPage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const WorkPage = lazy(() => import("./pages/WorkPage"));
-const WorkDetailPage = lazy(() => import("./pages/WorkDetailPage"));
-const ProductsPage = lazy(() => import("./pages/ProductsPage"));
-const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
-const ProductLogPage = lazy(() => import("./pages/ProductLogPage"));
-const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
-const ResearchPage = lazy(() => import("./pages/ResearchPage"));
-const ResearchDetailPage = lazy(() => import("./pages/ResearchDetailPage"));
-const WritingPage = lazy(() => import("./pages/WritingPage"));
-const WritingDetailPage = lazy(() => import("./pages/WritingDetailPage"));
-const NotesPage = lazy(() => import("./pages/NotesPage"));
-const NoteDetailPage = lazy(() => import("./pages/NoteDetailPage"));
-const NowPage = lazy(() => import("./pages/NowPage"));
-const IdeasPage = lazy(() => import("./pages/IdeasPage"));
-const PrinciplesPage = lazy(() => import("./pages/PrinciplesPage"));
-const HowIWorkPage = lazy(() => import("./pages/HowIWorkPage"));
-const TimelinePage = lazy(() => import("./pages/TimelinePage"));
-const EducationPage = lazy(() => import("./pages/EducationPage"));
-const LeadershipPage = lazy(() => import("./pages/LeadershipPage"));
-const RecognitionPage = lazy(() => import("./pages/RecognitionPage"));
-const ElsewherePage = lazy(() => import("./pages/ElsewherePage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
-const ArchivePage = lazy(() => import("./pages/ArchivePage"));
-const UsesPage = lazy(() => import("./pages/UsesPage"));
-const SkillsAndToolsPage = lazy(() => import("./pages/SkillsAndToolsPage"));
-const ResumePage = lazy(() => import("./pages/ResumePage"));
-const DesignSystemPage = lazy(() => import("./pages/DesignSystemPage"));
-const DevelopersPage = lazy(() => import("./pages/DevelopersPage"));
-const PricingPage = lazy(() => import("./pages/PricingPage"));
-const SandboxPage = lazy(() => import("./pages/SandboxPage"));
-const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
-const DomainPage = lazy(() => import("./pages/DomainPage"));
-const AiEngineeringHomePage = lazy(() => import("./pages/AiEngineeringHomePage"));
-const AiEngineeringAboutPage = lazy(() => import("./pages/AiEngineeringAboutPage"));
+const HomePage = lazy(() => import("./pages/main/HomePage"));
+const WhoIsAyushPage = lazy(() => import("./pages/main/WhoIsAyushPage"));
+const ExploreProjectsPage = lazy(() => import("./pages/portfolio/ExploreProjectsPage"));
+const AboutPage = lazy(() => import("./pages/main/AboutPage"));
+const WorkPage = lazy(() => import("./pages/portfolio/WorkPage"));
+const WorkDetailPage = lazy(() => import("./pages/portfolio/WorkDetailPage"));
+const ProductsPage = lazy(() => import("./pages/portfolio/ProductsPage"));
+const ProductDetailPage = lazy(() => import("./pages/portfolio/ProductDetailPage"));
+const ProductLogPage = lazy(() => import("./pages/portfolio/ProductLogPage"));
+const ProjectsPage = lazy(() => import("./pages/portfolio/ProjectsPage"));
+const ResearchPage = lazy(() => import("./pages/portfolio/ResearchPage"));
+const ResearchDetailPage = lazy(() => import("./pages/portfolio/ResearchDetailPage"));
+const WritingPage = lazy(() => import("./pages/portfolio/WritingPage"));
+const WritingDetailPage = lazy(() => import("./pages/portfolio/WritingDetailPage"));
+const NotesPage = lazy(() => import("./pages/portfolio/NotesPage"));
+const NoteDetailPage = lazy(() => import("./pages/portfolio/NoteDetailPage"));
+const GalleryPage = lazy(() => import("./pages/portfolio/GalleryPage"));
+const GalleryManagePage = lazy(() => import("./pages/portfolio/GalleryManagePage"));
+const NowPage = lazy(() => import("./pages/main/NowPage"));
+const IdeasPage = lazy(() => import("./pages/main/IdeasPage"));
+const PrinciplesPage = lazy(() => import("./pages/main/PrinciplesPage"));
+const HowIWorkPage = lazy(() => import("./pages/main/HowIWorkPage"));
+const TimelinePage = lazy(() => import("./pages/main/TimelinePage"));
+const EducationPage = lazy(() => import("./pages/main/EducationPage"));
+const LeadershipPage = lazy(() => import("./pages/main/LeadershipPage"));
+const RecognitionPage = lazy(() => import("./pages/main/RecognitionPage"));
+const ElsewherePage = lazy(() => import("./pages/main/ElsewherePage"));
+const ContactPage = lazy(() => import("./pages/main/ContactPage"));
+const ArchivePage = lazy(() => import("./pages/main/ArchivePage"));
+const UsesPage = lazy(() => import("./pages/main/UsesPage"));
+const SkillsAndToolsPage = lazy(() => import("./pages/portfolio/SkillsAndToolsPage"));
+const ResumePage = lazy(() => import("./pages/main/ResumePage"));
+const DesignSystemPage = lazy(() => import("./pages/platform/DesignSystemPage"));
+const DevelopersPage = lazy(() => import("./pages/platform/DevelopersPage"));
+const PricingPage = lazy(() => import("./pages/platform/PricingPage"));
+const SandboxPage = lazy(() => import("./pages/platform/SandboxPage"));
+const PrivacyPage = lazy(() => import("./pages/main/PrivacyPage"));
+const DomainPage = lazy(() => import("./pages/platform/DomainPage"));
+const AiEngineeringHomePage = lazy(() => import("./pages/ai-engineering/AiEngineeringHomePage"));
+const AiEngineeringAboutPage = lazy(() => import("./pages/ai-engineering/AiEngineeringAboutPage"));
 const AiEngineeringExperiencePage = lazy(
-  () => import("./pages/AiEngineeringExperiencePage"),
+  () => import("./pages/ai-engineering/AiEngineeringExperiencePage"),
 );
-const AiEngineeringSkillsPage = lazy(() => import("./pages/AiEngineeringSkillsPage"));
-const GtmPage = lazy(() => import("./pages/GtmPage"));
-const PowIndexPage = lazy(() => import("./pages/PowIndexPage"));
-const FdePowPage = lazy(() => import("./pages/FdePowPage"));
-const FdeRelayPage = lazy(() => import("./pages/FdeRelayPage"));
-const ProductManagementPowPage = lazy(() => import("./pages/ProductManagementPowPage"));
-const MlEngineerPowPage = lazy(() => import("./pages/MlEngineerPowPage"));
-const AiResearchEngineeringPowPage = lazy(() => import("./pages/AiResearchEngineeringPowPage"));
-const BenchmarkEngineeringPage = lazy(() => import("./pages/BenchmarkEngineeringPage"));
-const FoundingEngineerPowPage = lazy(() => import("./pages/FoundingEngineerPowPage"));
-const DevopsPowPage = lazy(() => import("./pages/DevopsPowPage"));
-const CloudEngineerPowPage = lazy(() => import("./pages/CloudEngineerPowPage"));
-const AgenticPowPage = lazy(() => import("./pages/AgenticPowPage"));
-const RevopsPowPage = lazy(() => import("./pages/RevopsPowPage"));
-const AiDataScientistPowPage = lazy(() => import("./pages/AiDataScientistPowPage"));
-const DomainAboutPage = lazy(() => import("./pages/DomainAboutPage"));
-const DomainSkillsPage = lazy(() => import("./pages/DomainSkillsPage"));
-const DomainProjectsPage = lazy(() => import("./pages/DomainProjectsPage"));
-const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const AiEngineeringSkillsPage = lazy(() => import("./pages/ai-engineering/AiEngineeringSkillsPage"));
+const GtmPage = lazy(() => import("./pages/gtm/GtmPage"));
+const PowIndexPage = lazy(() => import("./pages/pow/PowIndexPage"));
+const FdePowPage = lazy(() => import("./pages/pow/FdePowPage"));
+const FdeRelayPage = lazy(() => import("./pages/pow/FdeRelayPage"));
+const ProductManagementPowPage = lazy(() => import("./pages/pow/ProductManagementPowPage"));
+const MlEngineerPowPage = lazy(() => import("./pages/pow/MlEngineerPowPage"));
+const AiResearchEngineeringPowPage = lazy(() => import("./pages/pow/AiResearchEngineeringPowPage"));
+const BenchmarkEngineeringPage = lazy(() => import("./pages/pow/BenchmarkEngineeringPage"));
+const FoundingEngineerPowPage = lazy(() => import("./pages/pow/FoundingEngineerPowPage"));
+const DevopsPowPage = lazy(() => import("./pages/pow/DevopsPowPage"));
+const CloudEngineerPowPage = lazy(() => import("./pages/pow/CloudEngineerPowPage"));
+const AgenticPowPage = lazy(() => import("./pages/pow/AgenticPowPage"));
+const RevopsPowPage = lazy(() => import("./pages/pow/RevopsPowPage"));
+const AiDataScientistPowPage = lazy(() => import("./pages/pow/AiDataScientistPowPage"));
+const DomainAboutPage = lazy(() => import("./pages/pow/DomainAboutPage"));
+const DomainSkillsPage = lazy(() => import("./pages/pow/DomainSkillsPage"));
+const DomainProjectsPage = lazy(() => import("./pages/pow/DomainProjectsPage"));
+const KnowledgeUniversePage = lazy(() => import("./pages/universes/KnowledgeUniversePage"));
+const UniverseAboutPage = lazy(() => import("./pages/universes/UniverseAboutPage"));
+const UniverseTopicsPage = lazy(() => import("./pages/universes/UniverseTopicsPage"));
+const UniverseProjectsPage = lazy(() => import("./pages/universes/UniverseProjectsPage"));
+const NotFoundPage = lazy(() => import("./pages/main/NotFoundPage"));
+
+/** Redirects `/pow/:slug` alias paths for knowledge universes to canonical `/pov/:slug`. */
+function PowToPovRedirect({ slug }: { slug: string }) {
+  return <Navigate to={`/pov/${slug}`} replace />;
+}
 
 /** Suspense placeholder shown while a lazy page chunk loads. */
 function PageFallback() {
@@ -160,6 +173,25 @@ export function AppRoutes() {
             })}
           </Route>
 
+          {/* Personal Knowledge Universe microsites (`/pov/*`) — own navbar/footer,
+              Home + About + Topics & Reading + Notes & Projects satellites. */}
+          <Route element={<KnowledgeUniverseLayout />}>
+            {knowledgeUniverses.map((u) => {
+              const base = u.path.replace(/^\//, "");
+              return (
+                <Fragment key={u.slug}>
+                  <Route
+                    path={base}
+                    element={<KnowledgeUniversePage forcedSlug={u.slug} />}
+                  />
+                  <Route path={`${base}/about`} element={<UniverseAboutPage />} />
+                  <Route path={`${base}/topics`} element={<UniverseTopicsPage />} />
+                  <Route path={`${base}/projects`} element={<UniverseProjectsPage />} />
+                </Fragment>
+              );
+            })}
+          </Route>
+
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
             <Route path="who-is-ayush" element={<WhoIsAyushPage />} />
@@ -177,6 +209,8 @@ export function AppRoutes() {
             <Route path="writing/:slug" element={<WritingDetailPage />} />
             <Route path="notes" element={<NotesPage />} />
             <Route path="notes/:slug" element={<NoteDetailPage />} />
+            <Route path="gallery" element={<GalleryPage />} />
+            <Route path="gallery/manage" element={<GalleryManagePage />} />
             <Route path="now" element={<NowPage />} />
             <Route path="ideas" element={<IdeasPage />} />
             <Route path="principles" element={<PrinciplesPage />} />
@@ -198,6 +232,14 @@ export function AppRoutes() {
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="gtm" element={<GtmPage />} />
             <Route path="pow" element={<PowIndexPage />} />
+            <Route path="pov" element={<Navigate to="/pow" replace />} />
+            {knowledgeUniverses.map((u) => (
+              <Route
+                key={`alias-${u.slug}`}
+                path={`pow/${u.slug}`}
+                element={<PowToPovRedirect slug={u.slug} />}
+              />
+            ))}
             <Route path="fde" element={<Navigate to="/pow/fde" replace />} />
             <Route path="software-engineering" element={<DomainPage />} />
             <Route path="software-services" element={<DomainPage />} />

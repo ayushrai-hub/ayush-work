@@ -9,7 +9,7 @@
  * - Proof-of-work pages import `PowNav` or the default export.
  */
 import { NavLink } from "react-router-dom";
-import { powMenu } from "../../content/powPages";
+import { powMenu } from "../../content/pow/powPages";
 
 /** Series links shared by the proof-of-work pages. */
 export function PowNav() {

@@ -103,6 +103,11 @@ import {
   writing,
 } from "../../content";
 import type { PolicySection, Product } from "../../content";
+import { galleryCategories } from "../../content/portfolio/gallery";
+import {
+  knowledgeUniverses,
+  renderKnowledgeUniverseMarkdown,
+} from "../../content/universes/knowledgeUniverses";
 import { canonicalUrl } from "../canonical";
 import { yearLabel } from "../format";
 import {
@@ -971,7 +976,35 @@ function buildPages(): AgentPage[] {
     doc(howIWork.path, howIWork.title, howIWork.description, renderHowIWorkBody()),
   );
 
+  pages.push(
+    doc(
+      "/gallery",
+      "Gallery",
+      "Personal visual archive: life moments, conferences, communities, people, awards, and behind-the-scenes work.",
+      [
+        "A visual archive documenting life moments, conferences, communities, people, awards, and behind-the-scenes builds.",
+        "",
+        "## Categories",
+        "",
+        ...galleryCategories.map(
+          (c) => `- **${c.number}. ${c.label}** (\`public${c.assetDir}\`): ${c.description}`,
+        ),
+      ].join("\n"),
+    ),
+  );
+
   pages.push(doc(POW_PATH, powIndexTitle, powIndexDescription, renderPowIndexBody()));
+
+  for (const universe of knowledgeUniverses) {
+    pages.push(
+      doc(
+        universe.path,
+        universe.title,
+        universe.tagline,
+        renderKnowledgeUniverseMarkdown(universe),
+      ),
+    );
+  }
 
   pages.push(
     doc(fdePortfolio.path, fdePortfolio.title, fdePortfolio.description, renderFdeBody()),

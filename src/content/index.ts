@@ -21,14 +21,14 @@
  * - Re-exports all of types.ts plus `PolicySection` from policies.ts.
  */
 
-export * from "./types";
+export * from "./core/types";
 
-export { siteMeta, formatUpdated, pageUpdatedAt } from "./siteMeta";
-export { person } from "./person";
-export { now } from "./now";
-export { work, selectedWork, getWorkBySlug } from "./work";
-export { relatedRecordLinks } from "./relatedRecords";
-export type { RelatedRecordLink } from "./relatedRecords";
+export { siteMeta, formatUpdated, pageUpdatedAt } from "./core/siteMeta";
+export { person } from "./core/person";
+export { now } from "./portfolio/now";
+export { work, selectedWork, getWorkBySlug } from "./portfolio/work";
+export { relatedRecordLinks } from "./core/relatedRecords";
+export type { RelatedRecordLink } from "./core/relatedRecords";
 export {
   products,
   getProductBySlug,
@@ -36,7 +36,7 @@ export {
   otherProductsByCategory,
   productCategoryLabels,
   productStageLabels,
-} from "./products";
+} from "./portfolio/products";
 export {
   projects,
   activeProjects,
@@ -45,36 +45,36 @@ export {
   projectsByCategory,
   projectCategoryLabels,
   projectTypeLabels,
-} from "./projects";
+} from "./portfolio/projects";
 export {
   research,
   researchAwardsNeedsConfirmation,
   researchFundingNeedsConfirmation,
   getResearchBySlug,
-} from "./research";
-export { experience } from "./experience";
-export { practice } from "./practice";
-export { education } from "./education";
-export { leadership, leadershipNeedsConfirmation } from "./leadership";
+} from "./portfolio/research";
+export { experience } from "./portfolio/experience";
+export { practice } from "./core/practice";
+export { education } from "./portfolio/education";
+export { leadership, leadershipNeedsConfirmation } from "./portfolio/leadership";
 export {
   recognition,
   featuredRecognition,
   archivedRecognition,
-} from "./recognition";
-export { ideas } from "./ideas";
-export { principles } from "./principles";
-export { timeline } from "./timeline";
-export { writing, onSiteWriting } from "./writing";
-export { notes } from "./notes";
-export { uses } from "./uses";
+} from "./portfolio/recognition";
+export { ideas } from "./portfolio/ideas";
+export { principles } from "./portfolio/principles";
+export { timeline } from "./portfolio/timeline";
+export { writing, onSiteWriting } from "./portfolio/writing";
+export { notes } from "./portfolio/notes";
+export { uses } from "./portfolio/uses";
 export {
   elsewhere,
   elsewhereProfiles,
   primaryElsewhere,
   archivedElsewhere,
-} from "./elsewhere";
-export { archive } from "./archive";
-export { capabilities } from "./capabilities";
+} from "./portfolio/elsewhere";
+export { archive } from "./portfolio/archive";
+export { capabilities } from "./core/capabilities";
 export {
   domains,
   childDomains,
@@ -83,7 +83,7 @@ export {
   getDomainByPath,
   homeDomains,
   renderDomainBody,
-} from "./domains";
+} from "./domains/domains";
 export {
   aiEngineeringHome,
   aiEngineeringAbout,
@@ -99,25 +99,25 @@ export {
   aiEngSkillDepthLabels,
   aiEngWorkflow,
   aiEngToolGroups,
-} from "./aiEngineeringHome";
+} from "./domains/aiEngineeringHome";
 export type {
   AiEngStat,
   AiEngDomainCard,
   AiEngProjectCard,
   AiEngSkillRow,
-} from "./aiEngineeringHome";
+} from "./domains/aiEngineeringHome";
 export {
   aiEngineeringExperience,
   aiExpEducation,
   openaiRlhfShowcaseCard,
   renderAiEngineeringExperienceBody,
-} from "./aiEngineeringExperience";
+} from "./domains/aiEngineeringExperience";
 export type {
   AiExpHighlight,
   AiExpRole,
   AiExpThemeCard,
   AiExpCapabilityGroup,
-} from "./aiEngineeringExperience";
+} from "./domains/aiEngineeringExperience";
 export type {
   DomainAgentAccess,
   DomainBenchmarkRow,
@@ -130,7 +130,7 @@ export type {
   DomainStat,
   DomainWalkthrough,
   EvidenceLevel,
-} from "./domains";
+} from "./domains/domains";
 export {
   gtmPortfolio,
   gtmEvidenceLabels,
@@ -140,13 +140,13 @@ export {
   loomEmbedUrl,
   videoEmbedUrl,
   renderGtmBody,
-} from "./gtm";
+} from "./domains/gtm";
 export {
   homeGtm,
   toolLogoUrl,
   homeFeaturedProofs,
   getLoomSlot,
-} from "./homeGtm";
+} from "./domains/homeGtm";
 export type {
   GtmWorkflowStage,
   GtmToolItem,
@@ -156,7 +156,7 @@ export type {
   FeaturedProjectImage,
   FeaturedProjectMeta,
   FeaturedProjectCard,
-} from "./homeGtm";
+} from "./domains/homeGtm";
 export {
   getWorkflowBySlug,
   workflowDocuments,
@@ -176,29 +176,29 @@ export {
   powIndexTitle,
   powIndexDescription,
   renderPowIndexBody,
-} from "./powPages";
-export type { PowPageLink, PowMenuLink } from "./powPages";
+} from "./pow/powPages";
+export type { PowPageLink, PowMenuLink } from "./pow/powPages";
 export {
   engineeringDomains,
   powMicrositeDomains,
   getDomainByPathname,
   domainSwitcherLinks,
-} from "./engineeringDomains";
+} from "./domains/engineeringDomains";
 export type {
   EngineeringDomain,
   DomainNavItem,
   DomainLayoutKind,
-} from "./engineeringDomains";
+} from "./domains/engineeringDomains";
 export {
   domainPortfolios,
   getDomainPortfolio,
   renderDomainPortfolioMarkdown,
-} from "./domainPortfolios";
+} from "./domains/domainPortfolios";
 export type {
   DomainPortfolio,
   DomainProjectEntry,
   DomainCardEntry,
-} from "./domainPortfolios";
+} from "./domains/domainPortfolios";
 export {
   fromDomainProject,
   fromFeaturedProof,
@@ -208,13 +208,13 @@ export {
   fromGtmProof,
   resolveWorkflowSlug,
   toneForIndex,
-} from "./universalProject";
-export type { UniversalProjectCard } from "./universalProject";
+} from "./core/universalProject";
+export type { UniversalProjectCard } from "./core/universalProject";
 export {
   foundingEngineer,
   foundingCases,
   renderFoundingEngineerBody,
-} from "./foundingEngineer";
+} from "./pow/foundingEngineer";
 export {
   CLOUD_ENGINEER_PATH,
   cloudEngineerDescription,
@@ -223,8 +223,8 @@ export {
   cloudCaseStudies,
   cloudRoadmap,
   renderCloudEngineerBody,
-} from "./cloudEngineerPow";
-export type { CloudEvidence } from "./cloudEngineerPow";
+} from "./pow/cloudEngineerPow";
+export type { CloudEvidence } from "./pow/cloudEngineerPow";
 export {
   DEVOPS_PATH,
   devopsDescription,
@@ -234,12 +234,12 @@ export {
   devopsLimits,
   deliveryFindings,
   renderDevopsBody,
-} from "./devopsPow";
+} from "./pow/devopsPow";
 export {
   PRODUCT_MANAGEMENT_PATH,
   productManagementDescription,
   renderProductManagementBody,
-} from "./productManagementPow";
+} from "./pow/productManagementPow";
 export {
   AGENTIC_PATH,
   agenticPow,
@@ -252,26 +252,26 @@ export {
   agenticRoadmap,
   agenticRelatedWork,
   renderAgenticPowBody,
-} from "./agenticPow";
+} from "./pow/agenticPow";
 export {
   ML_ENGINEER_PATH,
   ML_HEADLINE,
   mlEngineerDescription,
   renderMlEngineerBody,
-} from "./mlEngineerPow";
+} from "./pow/mlEngineerPow";
 export {
   AI_RESEARCH_PATH,
   aiResearchDescription,
   aiResearchTitle,
   renderAiResearchBody,
-} from "./aiResearchPow";
+} from "./pow/aiResearchPow";
 export {
   AI_DATA_SCIENTIST_PATH,
   aiDataScientistCases,
   aiDataScientistDescription,
   aiDataScientistProfiles,
   renderAiDataScientistBody,
-} from "./aiDataScientist";
+} from "./pow/aiDataScientist";
 export {
   benchmarkPage,
   benchmarkPrinciples,
@@ -282,7 +282,7 @@ export {
   auditFixtureTasks,
   demonstrationRun,
   renderBenchmarkBody,
-} from "./benchmarkEngineering";
+} from "./pow/benchmarkEngineering";
 export type {
   GtmAgentWorkflow,
   GtmCapabilityRow,
@@ -299,7 +299,7 @@ export type {
   GtmSkillStackRow,
   GtmStudyTopic,
   GtmThesisPillar,
-} from "./gtm";
+} from "./domains/gtm";
 export {
   FDE_PATH,
   FDE_RELAY_PATH,
@@ -325,7 +325,7 @@ export {
   fdeStages,
   renderFdeBody,
   renderFdeRelayBody,
-} from "./fde";
+} from "./pow/fde";
 export type {
   FdeAccount,
   FdeDecision,
@@ -349,26 +349,26 @@ export type {
   FdeStageKind,
   FdeTechSkillRow,
   ResolvedFdeProject,
-} from "./fde";
+} from "./pow/fde";
 export {
   REVOPS_PATH,
   REVOPS_TITLE,
   REVOPS_DESCRIPTION,
   renderRevopsBody,
-} from "./revopsPow";
-export { privacySections, contactSections } from "./policies";
-export type { PolicySection } from "./policies";
-export { recordVisuals, getRecordVisuals } from "./visuals";
-export type { VisualArtifact, RecordVisuals } from "./visuals";
+} from "./pow/revopsPow";
+export { privacySections, contactSections } from "./core/policies";
+export type { PolicySection } from "./core/policies";
+export { recordVisuals, getRecordVisuals } from "./core/visuals";
+export type { VisualArtifact, RecordVisuals } from "./core/visuals";
 export {
   HOW_I_WORK_PATH,
   howIWork,
   renderHowIWorkBody,
-} from "./howIWork";
+} from "./portfolio/howIWork";
 export type {
   LearningStep,
   LiveWorkVideo,
   ReadingHabit,
   WorkingTrait,
-} from "./howIWork";
-export { searchIndex, buildSearchIndex } from "./searchIndex";
+} from "./portfolio/howIWork";
+export { searchIndex, buildSearchIndex } from "./core/searchIndex";

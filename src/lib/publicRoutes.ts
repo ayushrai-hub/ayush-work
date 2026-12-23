@@ -11,19 +11,28 @@
  * - src/__tests__/domainSurfaces.test.tsx.
  * - src/content/{domains,notes,products,research,work,writing}.ts.
  */
-import { domains } from "../content/domains";
-import { powMicrositeDomains } from "../content/engineeringDomains";
-import { notes } from "../content/notes";
-import { products } from "../content/products";
-import { research } from "../content/research";
-import { work } from "../content/work";
-import { writing } from "../content/writing";
+import { domains } from "../content/domains/domains";
+import { powMicrositeDomains } from "../content/domains/engineeringDomains";
+import { knowledgeUniverses } from "../content/universes/knowledgeUniverses";
+import { notes } from "../content/portfolio/notes";
+import { products } from "../content/portfolio/products";
+import { research } from "../content/portfolio/research";
+import { work } from "../content/portfolio/work";
+import { writing } from "../content/portfolio/writing";
 
 /** About / Skills / Projects satellites for every POW microsite. */
 const POW_SATELLITE_PAGES = powMicrositeDomains.flatMap((domain) => [
   `${domain.homePath}/about`,
   `${domain.homePath}/skills`,
   `${domain.homePath}/projects`,
+]);
+
+/** About / Topics / Projects satellites for every Knowledge Universe microsite (`/pov/*`). */
+const KNOWLEDGE_UNIVERSE_PAGES = knowledgeUniverses.flatMap((u) => [
+  u.path,
+  `${u.path}/about`,
+  `${u.path}/topics`,
+  `${u.path}/projects`,
 ]);
 
 /** Hand-maintained indexable top-level pages routed in src/App.tsx (`/design-system` is added in prerenderRoutes). */
@@ -38,6 +47,7 @@ const STATIC_PAGES = [
   "/research",
   "/writing",
   "/notes",
+  "/gallery",
   "/now",
   "/ideas",
   "/principles",
@@ -74,6 +84,7 @@ const STATIC_PAGES = [
   "/pow/cloud-engineer",
   "/pow/ml-engineer",
   "/pow/ai-data-scientist",
+  ...KNOWLEDGE_UNIVERSE_PAGES,
   ...POW_SATELLITE_PAGES,
 ];
 

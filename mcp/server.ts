@@ -13,7 +13,7 @@
  */
 import { pathToFileURL } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { createPortfolioMcpServer } from "../src/lib/agent/mcpServer.ts";
+import { createPortfolioMcpServer } from "../src/lib/agent/mcpServer";
 
 export { createPortfolioMcpServer };
 

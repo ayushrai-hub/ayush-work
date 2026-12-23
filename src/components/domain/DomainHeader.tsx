@@ -12,9 +12,10 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
-import { type EngineeringDomain } from "../../content/engineeringDomains";
+import { type EngineeringDomain } from "../../content/domains/engineeringDomains";
 import { person } from "../../content";
-import { POW_PATH } from "../../content/powPages";
+import { POW_PATH } from "../../content/pow/powPages";
+import PowPageIcon from "../pow/PowPageIcon";
 
 /** Props: search opener from DomainMicrositeLayout. */
 interface DomainHeaderProps {
@@ -87,17 +88,20 @@ export default function DomainHeader({ onOpenSearch, domain }: DomainHeaderProps
       <div className="site-shell flex h-14 items-center justify-between gap-4 md:h-16">
         <Link
           to={domain.homePath}
-          className="shrink-0 font-display text-sm font-semibold tracking-tight text-ink sm:text-base"
+          className="inline-flex shrink-0 items-center gap-2 font-display text-sm font-semibold tracking-tight text-ink sm:text-base"
         >
-          <span className="uppercase">{brandLeft ?? domain.short}</span>
-          {brandRight ? (
-            <>
-              <span className="mx-1.5 text-ink-faint" aria-hidden="true">
-                /
-              </span>
-              <span className="uppercase text-ink-muted">{brandRight}</span>
-            </>
-          ) : null}
+          <PowPageIcon to={domain.homePath} className="h-4 w-4 shrink-0 text-ink-faint" />
+          <span>
+            <span className="uppercase">{brandLeft ?? domain.short}</span>
+            {brandRight ? (
+              <>
+                <span className="mx-1.5 text-ink-faint" aria-hidden="true">
+                  /
+                </span>
+                <span className="uppercase text-ink-muted">{brandRight}</span>
+              </>
+            ) : null}
+          </span>
         </Link>
 
         <nav

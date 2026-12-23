@@ -9,8 +9,8 @@
  * - domainPortfolios; DomainCardGrid; DomainWorkflowExplorer
  */
 import { Link } from "react-router-dom";
-import { getDomainPortfolio } from "../../content/domainPortfolios";
-import type { EngineeringDomain } from "../../content/engineeringDomains";
+import { getDomainPortfolio } from "../../content/domains/domainPortfolios";
+import type { EngineeringDomain } from "../../content/domains/engineeringDomains";
 import { asDomainKey, toneBandClass, toneFor } from "../editorial/domainSurfaces";
 import DomainCardGrid from "./DomainCardGrid";
 import DomainWorkflowExplorer from "./DomainWorkflowExplorer";

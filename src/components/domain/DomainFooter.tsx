@@ -13,8 +13,8 @@ import { formatUpdated, person, siteMeta } from "../../content";
 import {
   domainSwitcherLinks,
   type EngineeringDomain,
-} from "../../content/engineeringDomains";
-import { POW_PATH } from "../../content/powPages";
+} from "../../content/domains/engineeringDomains";
+import { POW_PATH } from "../../content/pow/powPages";
 
 const copyrightYear = siteMeta.siteUpdatedAt.slice(0, 4);
 

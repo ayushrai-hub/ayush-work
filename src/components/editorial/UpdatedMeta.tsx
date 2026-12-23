@@ -8,7 +8,7 @@
  * - Rendered by PageHeader (when `updated` is set) and directly by HomePage
  * - content/siteMeta: formatUpdated
  */
-import { formatUpdated } from "../../content/siteMeta";
+import { formatUpdated } from "../../content/core/siteMeta";
 
 /** Props for UpdatedMeta. `date` is an ISO date string (YYYY-MM-DD). */
 interface UpdatedMetaProps {

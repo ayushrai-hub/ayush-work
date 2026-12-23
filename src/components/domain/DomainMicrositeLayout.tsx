@@ -23,7 +23,7 @@ import DomainHomeExtras from "./DomainHomeExtras";
 import {
   getDomainByPathname,
   type EngineeringDomain,
-} from "../../content/engineeringDomains";
+} from "../../content/domains/engineeringDomains";
 
 /** Fallback when a /pow/* path is not in the registry. */
 const FALLBACK_DOMAIN: EngineeringDomain = {

@@ -16,7 +16,7 @@ import {
   nonGoals,
   roadmap,
   roadmapTriggers,
-} from "../../content/productManagementPow";
+} from "../../content/pow/productManagementPow";
 import { BulletList, StatusMark, TabSet } from "./PmChrome";
 
 /** Selectable chain from the user problem through a proposed release. The design is marked proposed. */

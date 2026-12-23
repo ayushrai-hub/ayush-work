@@ -36,6 +36,7 @@ export interface VisualSlotProps {
 /** Map common aspect utilities onto MediaFrame presets. */
 function resolveAspect(aspectClassName: string): MediaFrameAspect {
   if (aspectClassName.includes("16/9") || aspectClassName.includes("video")) return "video";
+  if (aspectClassName.includes("4/5") || aspectClassName.includes("portrait")) return "auto";
   if (aspectClassName.includes("16/10")) return "wide";
   return "wide";
 }
@@ -68,7 +69,11 @@ export default function VisualSlot({
             <img
               src={src}
               alt={alt}
-              className="media-frame__image h-full w-full object-contain object-top"
+              className={
+                aspect === "auto"
+                  ? `media-frame__image w-full object-cover object-[50%_20%] ${aspectClassName}`
+                  : "media-frame__image h-full w-full object-contain object-top"
+              }
               loading="lazy"
               decoding="async"
             />

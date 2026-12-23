@@ -12,7 +12,7 @@
  */
 import { person, selectedWork } from "../content";
 import type { Product, WorkItem } from "../content";
-import { getDomainByPath } from "../content/domains";
+import { getDomainByPath } from "../content/domains/domains";
 import { canonicalUrl, personId, websiteId } from "./canonical";
 
 /** Makes a site-relative path absolute against `person.siteUrl`; absolute URLs pass through. */

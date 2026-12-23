@@ -19,7 +19,7 @@ import {
   syntheticSegments,
   syntheticStepRatio,
   syntheticWindows,
-} from "../../content/productManagementPow";
+} from "../../content/pow/productManagementPow";
 import { BulletList, StatusMark, TabSet } from "./PmChrome";
 
 /** Selectable metric definitions. The group label keeps the north star from looking adopted. */

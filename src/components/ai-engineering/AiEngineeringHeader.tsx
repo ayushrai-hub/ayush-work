@@ -16,7 +16,7 @@ import { useTheme } from "../../contexts/ThemeContext";
 import {
   aiEngineeringNav,
   aiEngineeringUtilityNav,
-} from "../../content/aiEngineeringHome";
+} from "../../content/domains/aiEngineeringHome";
 import { person } from "../../content";
 
 /** Props: search opener owned by AiEngineeringLayout. */

@@ -20,37 +20,55 @@
  */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { ChevronDown, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
-import { POW_PATH, powMenu } from "../../content/powPages";
+import { POW_PATH, powMenu } from "../../content/pow/powPages";
+import {
+  knowledgeUniverses,
+  knowledgeUniversesByCategory,
+} from "../../content/universes/knowledgeUniverses";
+import UniverseIcon from "../knowledge/UniverseIcon";
+import PowPageIcon from "../pow/PowPageIcon";
 
-/** Links shown inline in the desktop header; also listed first in the mobile menu. */
+/** Links shown inline in the desktop header; streamlined for visual clarity. */
 const PRIMARY_NAV = [
   { to: "/gtm", label: "GTM" },
   { to: "/ai-engineering", label: "AI Engineering" },
-  { to: "/skills-and-tools", label: "Skills & tools" },
-  { to: "/who-is-ayush", label: "Who is Ayush" },
   { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },
-  { to: "/explore-projects", label: "Projects" },
   { to: "/about", label: "About" },
 ] as const;
 
-/** Links in the desktop "More" dropdown; listed after the POW roles in the mobile menu. */
-const SECONDARY_NAV = [
-  { to: "/research", label: "Research" },
-  { to: "/writing", label: "Writing" },
-  { to: "/gtm-revops", label: "GTM & RevOps" },
-  { to: "/software-engineering", label: "Software" },
-  { to: "/experience", label: "Experience" },
-  { to: "/open-source", label: "Open source" },
-  { to: "/now", label: "Now" },
-  { to: "/ideas", label: "Ideas" },
-  { to: "/timeline", label: "Timeline" },
-  { to: "/how-i-work", label: "How I work" },
-  { to: "/principles", label: "Principles" },
-  { to: "/elsewhere", label: "Elsewhere" },
-  { to: "/contact", label: "Contact" },
+/** Grouped links in the desktop "More" dropdown and mobile menu. */
+const MORE_GROUPS = [
+  {
+    label: "Archive & Media",
+    items: [
+      { to: "/gallery", label: "Gallery" },
+      { to: "/explore-projects", label: "Projects" },
+      { to: "/research", label: "Research" },
+      { to: "/writing", label: "Writing" },
+      { to: "/notes", label: "Notes" },
+      { to: "/timeline", label: "Timeline" },
+    ],
+  },
+  {
+    label: "Profile & Info",
+    items: [
+      { to: "/who-is-ayush", label: "Who is Ayush" },
+      { to: "/skills-and-tools", label: "Skills & tools" },
+      { to: "/experience", label: "Experience" },
+      { to: "/gtm-revops", label: "GTM & RevOps" },
+      { to: "/software-engineering", label: "Software" },
+      { to: "/open-source", label: "Open source" },
+      { to: "/now", label: "Now" },
+      { to: "/ideas", label: "Ideas" },
+      { to: "/how-i-work", label: "How I work" },
+      { to: "/principles", label: "Principles" },
+      { to: "/elsewhere", label: "Elsewhere" },
+      { to: "/contact", label: "Contact" },
+    ],
+  },
 ] as const;
 
 /**
@@ -68,7 +86,7 @@ function PowMenu({ onOpen }: { onOpen: () => void }) {
     location.pathname.startsWith(`${POW_PATH}/`) ||
     location.pathname === "/gtm";
 
-  /** Opens the role list and asks the header to close More. Ignored while Escape is returning focus. */
+  /** Opens the role list and asks the header to close other menus. Ignored while Escape is returning focus. */
   const show = () => {
     if (suppressOpen.current) return;
     setOpen(true);
@@ -120,24 +138,150 @@ function PowMenu({ onOpen }: { onOpen: () => void }) {
       </NavLink>
       {open && (
         <div id={panelId} className="absolute left-0 top-full z-50 pt-2">
-          <div className="nav-panel max-h-[min(32rem,70vh)] min-w-[20rem] overflow-y-auto rounded-sm border border-rule bg-paper-elevated py-2 shadow-sm">
+          <div className="nav-panel max-h-[min(36rem,78vh)] w-[22rem] overflow-y-auto rounded-sm border border-rule bg-paper-elevated py-2 shadow-md">
+            <p className="px-4 pb-1 pt-1 font-mono text-[0.65rem] uppercase tracking-wider text-ink-muted">
+              Proof-of-Work Spaces
+            </p>
             {powMenu.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-baseline gap-3 px-4 py-2 text-sm ${
-                    isActive ? "text-ink bg-accent-soft/50" : "text-ink-muted hover:bg-paper hover:text-ink"
+                  `flex items-center gap-2.5 px-4 py-2 text-sm ${
+                    isActive ? "text-ink bg-accent-soft/50 font-medium" : "text-ink-muted hover:bg-paper hover:text-ink"
                   }`
                 }
               >
-                <span className="w-16 shrink-0 font-mono text-xs text-ink-faint" aria-hidden="true">
+                <PowPageIcon to={item.to} className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+                <span className="w-16 shrink-0 font-mono text-xs text-ink-muted" aria-hidden="true">
                   {item.short}
                 </span>
-                <span>{item.label}</span>
+                <span className="truncate">{item.label}</span>
               </NavLink>
             ))}
+            <div className="mt-1.5 border-t border-rule px-4 pt-2 pb-1">
+              <Link
+                to={POW_PATH}
+                onClick={() => setOpen(false)}
+                className="font-mono text-xs text-ink hover:underline"
+              >
+                Explore all POW &amp; universes →
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Desktop "Others" dropdown for the 13 Knowledge Universes (`/pov/*`).
+ * Opens on hover, focus, or click; closes on pointer leave, blur, outside click, or Escape.
+ */
+function OthersMenu({ onOpen }: { onOpen: () => void }) {
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const suppressOpen = useRef(false);
+  const panelId = useId();
+  const groupedUniverses = knowledgeUniversesByCategory();
+  const onOthers = location.pathname.startsWith("/pov/");
+
+  /** Opens the dropdown and asks the header to close other menus. */
+  const show = () => {
+    if (suppressOpen.current) return;
+    setOpen(true);
+    onOpen();
+  };
+
+  /** Closes the dropdown and returns focus to the Others trigger button. */
+  const hideFromKeyboard = useCallback(() => {
+    suppressOpen.current = true;
+    setOpen(false);
+    rootRef.current?.querySelector("button")?.focus();
+    suppressOpen.current = false;
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      hideFromKeyboard();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, hideFromKeyboard]);
+
+  return (
+    <div
+      ref={rootRef}
+      className="relative"
+      role="group"
+      aria-label="Others"
+      onMouseEnter={show}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={(event) => {
+        const trigger = rootRef.current?.querySelector("button");
+        if (event.target instanceof HTMLButtonElement && event.target === trigger) show();
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => {
+          if (open) setOpen(false);
+          else show();
+        }}
+        className={`nav-link inline-flex items-center gap-1 text-sm ${
+          onOthers ? "text-ink" : "text-ink-muted hover:text-ink"
+        }`}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+      >
+        <span>Others</span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 text-ink-faint transition-transform ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <div id={panelId} className="absolute right-0 top-full z-50 pt-2">
+          <div className="nav-panel max-h-[min(36rem,78vh)] w-[min(36rem,90vw)] overflow-y-auto rounded-sm border border-rule bg-paper-elevated p-4 shadow-md">
+            <div className="grid gap-5 sm:grid-cols-2">
+              {groupedUniverses.map(({ category, universes }) => (
+                <div key={category.id}>
+                  <p className="px-2 pb-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-ink-muted">
+                    {category.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {universes.map((u) => (
+                      <NavLink
+                        key={u.slug}
+                        to={u.path}
+                        onClick={() => setOpen(false)}
+                        className={({ isActive }) =>
+                          `flex items-center gap-2.5 rounded-sm px-2 py-1.5 text-sm ${
+                            isActive
+                              ? "bg-accent-soft/50 font-medium text-ink"
+                              : "text-ink-muted hover:bg-paper hover:text-ink"
+                          }`
+                        }
+                      >
+                        <UniverseIcon
+                          icon={u.icon}
+                          className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+                        />
+                        <span className="truncate">{u.title}</span>
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -251,7 +395,9 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
             </NavLink>
           ))}
 
-          <PowMenu key={`${location.pathname}-${powEpoch}`} onOpen={closeMore} />
+          <PowMenu key={`pow-${location.pathname}-${powEpoch}`} onOpen={closeMore} />
+
+          <OthersMenu key={`others-${location.pathname}-${powEpoch}`} onOpen={closeMore} />
 
           <details
             ref={moreRef}
@@ -260,25 +406,37 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
               if (event.currentTarget.open) setPowEpoch((epoch) => epoch + 1);
             }}
           >
-            <summary className="nav-link list-none cursor-pointer text-sm text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
-              More
+            <summary className="nav-link inline-flex list-none cursor-pointer items-center gap-1 text-sm text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+              <span>More</span>
+              <ChevronDown className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
             </summary>
-            <div className="nav-panel absolute right-0 top-full mt-2 min-w-[11rem] rounded-sm border border-rule bg-paper-elevated py-2 shadow-sm">
-              {SECONDARY_NAV.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `block px-4 py-2 text-sm ${
-                      isActive
-                        ? "text-ink bg-accent-soft/50"
-                        : "text-ink-muted hover:bg-paper hover:text-ink"
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+            <div className="nav-panel absolute right-0 top-full mt-2 w-[19rem] rounded-sm border border-rule bg-paper-elevated p-3 shadow-md">
+              <div className="grid grid-cols-2 gap-3">
+                {MORE_GROUPS.map((group) => (
+                  <div key={group.label}>
+                    <p className="px-2 pb-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-ink-muted">
+                      {group.label}
+                    </p>
+                    <div className="space-y-0.5">
+                      {group.items.map((item) => (
+                        <NavLink
+                          key={item.to}
+                          to={item.to}
+                          className={({ isActive }) =>
+                            `block rounded-sm px-2 py-1.5 text-sm ${
+                              isActive
+                                ? "bg-accent-soft/50 font-medium text-ink"
+                                : "text-ink-muted hover:bg-paper hover:text-ink"
+                            }`
+                          }
+                        >
+                          {item.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </details>
         </nav>
@@ -369,28 +527,72 @@ export default function SiteHeader({ onOpenSearch }: SiteHeaderProps) {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `rounded-sm py-2 pl-6 pr-2 text-base ${
+                  `flex items-center gap-2 rounded-sm py-2 pl-6 pr-2 text-base ${
                     isActive ? "text-ink bg-accent-soft/40" : "text-ink-muted"
                   }`
                 }
                 onClick={() => setMobileOpen(false)}
               >
-                {item.label}
+                <PowPageIcon to={item.to} className="h-3.5 w-3.5 shrink-0 text-ink-faint" />
+                <span>{item.label}</span>
               </NavLink>
             ))}
-            {SECONDARY_NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `rounded-sm px-2 py-2.5 text-base ${
-                    isActive ? "text-ink bg-accent-soft/40" : "text-ink-muted"
-                  }`
-                }
-                onClick={() => setMobileOpen(false)}
-              >
-                {item.label}
-              </NavLink>
+            <details className="px-2">
+              <summary className="cursor-pointer list-none rounded-sm py-2.5 text-base font-medium text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+                <span className="inline-flex items-center gap-2">
+                  <span>Others</span>
+                  <span className="font-mono text-xs text-ink-faint">
+                    ({knowledgeUniverses.length})
+                  </span>
+                </span>
+              </summary>
+              <div className="mt-1 space-y-3 pb-2 pl-3">
+                {knowledgeUniversesByCategory().map(({ category, universes }) => (
+                  <div key={category.id}>
+                    <p className="px-2 pb-1 font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
+                      {category.label}
+                    </p>
+                    <div className="flex flex-col gap-0.5">
+                      {universes.map((u) => (
+                        <NavLink
+                          key={u.slug}
+                          to={u.path}
+                          className={({ isActive }) =>
+                            `flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm ${
+                              isActive ? "bg-accent-soft/40 text-ink" : "text-ink-muted"
+                            }`
+                          }
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          <UniverseIcon icon={u.icon} className="h-3.5 w-3.5 shrink-0 text-ink-faint" />
+                          <span>{u.title}</span>
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </details>
+            {MORE_GROUPS.map((group) => (
+              <div key={group.label} className="mt-2 border-t border-rule pt-2">
+                <p className="px-2 pb-1 font-mono text-[0.65rem] uppercase tracking-wider text-ink-muted">
+                  {group.label}
+                </p>
+                {group.items.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `block rounded-sm px-2 py-2 text-base ${
+                        isActive ? "text-ink bg-accent-soft/40" : "text-ink-muted"
+                      }`
+                    }
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
             ))}
             <button
               type="button"

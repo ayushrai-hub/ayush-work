@@ -10,7 +10,7 @@
  * - GtmArchitecture / AiSystemArchitecture (visual reference; not replaced here)
  */
 import { useId, useState, type ReactNode } from "react";
-import type { GtmWorkflowStage } from "../../content/homeGtm";
+import type { GtmWorkflowStage } from "../../content/domains/homeGtm";
 import { toneBandClass, type SurfaceTone } from "../editorial/domainSurfaces";
 
 /** Props for the shared workflow explorer. */

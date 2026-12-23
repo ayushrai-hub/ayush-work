@@ -11,7 +11,7 @@
  * - `agentMode.ts`, `mcpCard.ts`, `apiCatalog.ts`, `surfaces.ts`, `vitePlugin.ts`, and `mcpHttp.ts`.
  * - Depends only on `person` from src/content.
  */
-import { person } from "../../content/person";
+import { person } from "../../content/core/person";
 
 /** Same schema URL as the portfolio card in mcpCard.ts. Duplicated so the two files do not import each other. */
 const DOCS_CARD_SCHEMA = "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json";

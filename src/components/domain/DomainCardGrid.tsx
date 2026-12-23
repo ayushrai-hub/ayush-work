@@ -7,7 +7,7 @@
  * - AiEngineeringHomePage (visual reference; not replaced)
  */
 import { Link } from "react-router-dom";
-import type { DomainCardEntry } from "../../content/domainPortfolios";
+import type { DomainCardEntry } from "../../content/domains/domainPortfolios";
 import { toneBandClass, type SurfaceTone } from "../editorial/domainSurfaces";
 
 /** Props for the pastel card grid. */

@@ -17,7 +17,7 @@ import {
   discoveryGroups,
   frameworkStages,
   journeySteps,
-} from "../../content/productManagementPow";
+} from "../../content/pow/productManagementPow";
 import { BulletList, StatusMark, TabSet } from "./PmChrome";
 
 /** Interactive six-stage product framework. Selecting a stage shows its question, decisions, and failure. */

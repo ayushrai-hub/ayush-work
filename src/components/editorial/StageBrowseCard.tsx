@@ -19,6 +19,8 @@ export interface StageBrowseCardProps {
   /** External URL (opens in a new tab). */
   externalHref?: string;
   meta?: string[];
+  /** Optional subtle icon rendered beside the meta row. */
+  icon?: ReactNode;
   /** `.gtm-stage--*` tone class (without the base `gtm-stage`). */
   tone?: string;
   /** Extra actions under the summary. */
@@ -35,6 +37,7 @@ export default function StageBrowseCard({
   href,
   externalHref,
   meta = [],
+  icon,
   tone = "gtm-stage--slate",
   actions,
   showOpenAction = true,
@@ -80,8 +83,9 @@ export default function StageBrowseCard({
       id={id}
       className={`gtm-stage ${tone} flex h-full flex-col border p-5 md:p-6`}
     >
-      {meta.length > 0 && (
-        <p className="font-mono text-xs text-ink-faint">
+      {(meta.length > 0 || icon) && (
+        <p className="flex items-center gap-1.5 font-mono text-xs text-ink-faint">
+          {icon}
           {meta.map((part, index) => (
             <span key={`${part}-${index}`}>
               {index > 0 ? <span aria-hidden="true"> · </span> : null}

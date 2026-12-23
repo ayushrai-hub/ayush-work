@@ -11,7 +11,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import { NotebookSection, StatusMark } from "../PmChrome";
-import { ML_CASE_STUDIES } from "../../../content/mlEngineerPow";
+import { ML_CASE_STUDIES } from "../../../content/pow/mlEngineerPow";
 import {
   ARCHITECTURE,
   BASE_TELEMETRY,

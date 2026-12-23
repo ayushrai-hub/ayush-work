@@ -28,7 +28,7 @@ import {
   securityTopics,
   sloNote,
   troubleshootingScenarios,
-} from "../../../content/cloudEngineerPow";
+} from "../../../content/pow/cloudEngineerPow";
 import {
   costPreset,
   deployScenarios,

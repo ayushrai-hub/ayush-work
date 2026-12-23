@@ -9,7 +9,7 @@
  * - src/__tests__/domainSurfaces.test.tsx.
  * - src/content/person.ts (siteUrl).
  */
-import { person } from "../content/person";
+import { person } from "../content/core/person";
 
 /**
  * Absolute canonical URL. Non-root pages use a trailing slash, matching the prerendered

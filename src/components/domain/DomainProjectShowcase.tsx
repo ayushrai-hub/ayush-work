@@ -7,8 +7,8 @@
  * Connects to:
  * - DomainProjectsPage; fromDomainProject; UniversalProjectShowcase
  */
-import type { DomainProjectEntry } from "../../content/domainPortfolios";
-import { fromDomainProject } from "../../content/universalProject";
+import type { DomainProjectEntry } from "../../content/domains/domainPortfolios";
+import { fromDomainProject } from "../../content/core/universalProject";
 import UniversalProjectShowcase from "./UniversalProjectShowcase";
 
 /** Props for the domain showcase list. */

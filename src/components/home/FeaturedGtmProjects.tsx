@@ -10,7 +10,7 @@
  */
 import { Link } from "react-router-dom";
 import { homeFeaturedProofs } from "../../content";
-import { fromFeaturedProof } from "../../content/universalProject";
+import { fromFeaturedProof } from "../../content/core/universalProject";
 import UniversalProjectShowcase from "../domain/UniversalProjectShowcase";
 
 /** Featured GTM systems on the homepage. */

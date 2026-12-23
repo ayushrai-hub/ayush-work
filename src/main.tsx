@@ -19,9 +19,9 @@ import { createRoot } from "react-dom/client";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { HelmetProvider } from "react-helmet-async";
-import GTMProvider from "./components/layout/GTMProvider.tsx";
-import { ThemeProvider } from "./contexts/ThemeContext.tsx";
-import App from "./App.tsx";
+import GTMProvider from "./components/layout/GTMProvider";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import App from "./App";
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(

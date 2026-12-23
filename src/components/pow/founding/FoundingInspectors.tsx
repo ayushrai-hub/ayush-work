@@ -16,7 +16,7 @@ import {
   syntheticIncident,
   testingGuide,
   timelineStages,
-} from "../../../content/foundingEngineer";
+} from "../../../content/pow/foundingEngineer";
 
 /** Reference timeline. Selecting a stage shows its tasks. */
 export function EngineeringTimeline() {

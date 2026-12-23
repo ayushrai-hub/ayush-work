@@ -36,9 +36,9 @@ export interface PortraitFrameProps {
 export default function PortraitFrame({
   src,
   alt,
-  width = 448,
-  height = 560,
-  imgClassName = "aspect-[4/5] w-full object-cover object-top",
+  width = 736,
+  height = 920,
+  imgClassName = "aspect-[4/5] w-full object-cover object-[50%_20%]",
   loading = "lazy",
   caption,
   className = "",

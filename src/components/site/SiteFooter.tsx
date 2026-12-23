@@ -12,7 +12,7 @@
  */
 import { Link } from "react-router-dom";
 import { formatUpdated, person, siteMeta } from "../../content";
-import { POW_PATH } from "../../content/powPages";
+import { POW_PATH } from "../../content/pow/powPages";
 
 /** Internal or external footer destination. */
 type FooterLink =

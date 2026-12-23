@@ -12,9 +12,9 @@
  */
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import type { UniversalProjectCard } from "../../content/universalProject";
-import { resolveWorkflowSlug, toneForIndex } from "../../content/universalProject";
-import { getLoomSlot } from "../../content/homeGtm";
+import type { UniversalProjectCard } from "../../content/core/universalProject";
+import { resolveWorkflowSlug, toneForIndex } from "../../content/core/universalProject";
+import { getLoomSlot } from "../../content/domains/homeGtm";
 import { getWorkflowBySlug } from "../../content/workflows/registry";
 import MediaFrame from "../editorial/MediaFrame";
 import MediaLightbox from "../editorial/MediaLightbox";
