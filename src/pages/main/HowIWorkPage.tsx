@@ -38,6 +38,7 @@ export default function HowIWorkPage() {
           title={howIWork.title}
           dek={howIWork.dek}
           updated={pageUpdatedAt("how-i-work")}
+          tone="blue"
         />
 
         <ReadingSurface variant="neutral" rail flush className="mt-8">

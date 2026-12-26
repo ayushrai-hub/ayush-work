@@ -20,10 +20,33 @@
  * - lib/platform: shortcutLabel
  * - src/__tests__/searchDialog.test.tsx and e2e/site.spec.ts (keyboard checks)
  */
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { searchPortfolio } from "../../lib/agent/search";
+import { SEARCH_TYPES, normalizeQuery, searchPortfolio } from "../../lib/agent/search";
 import { shortcutLabel } from "../../lib/platform";
+
+/** Highlights query tokens inside text for scannable search results. */
+function highlightMatches(text: string, query: string): ReactNode {
+  const normalized = normalizeQuery(query);
+  if (!normalized) return text;
+  const tokens = Array.from(
+    new Set(normalized.split(" ").filter((token) => token.length >= 2)),
+  );
+  if (tokens.length === 0) return text;
+  const escaped = tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const regex = new RegExp(`(${escaped.join("|")})`, "gi");
+  const parts = text.split(regex);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="rounded-sm bg-accent-soft px-0.5 text-ink">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
 
 /** Props for SearchDialog; the parent owns the open state. */
 interface SearchDialogProps {
@@ -34,6 +57,7 @@ interface SearchDialogProps {
 /** Search modal; returns null while closed. */
 export default function SearchDialog({ open, onClose }: SearchDialogProps) {
   const [query, setQuery] = useState("");
+  const [selectedType, setSelectedType] = useState<string>("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -46,6 +70,7 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
   useEffect(() => {
     if (!open) {
       setQuery("");
+      setSelectedType("");
       return;
     }
     returnFocusRef.current = document.activeElement as HTMLElement | null;
@@ -63,11 +88,14 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
     };
   }, [open, onClose]);
 
-  const results = useMemo(() => searchPortfolio(query), [query]);
+  const results = useMemo(
+    () => searchPortfolio(query, selectedType ? { type: selectedType } : {}),
+    [query, selectedType],
+  );
 
   useEffect(() => {
     setActive(0);
-  }, [query]);
+  }, [query, selectedType]);
 
   useEffect(() => {
     if (!open || results.length === 0) return;
@@ -104,7 +132,9 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
   function trapTab(e: KeyboardEvent<HTMLDivElement>) {
     if (e.key !== "Tab" || !dialogRef.current) return;
     const focusable = Array.from(
-      dialogRef.current.querySelectorAll<HTMLElement>("input, button, [href]:not([tabindex='-1'])"),
+      dialogRef.current.querySelectorAll<HTMLElement>(
+        "input, button:not([tabindex='-1']), [href]:not([tabindex='-1'])",
+      ),
     );
     if (focusable.length === 0) return;
     const first = focusable[0];
@@ -162,6 +192,41 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
             Close
           </button>
         </div>
+        <div
+          className="flex flex-wrap items-center gap-1.5 border-b border-rule px-4 py-2"
+          role="group"
+          aria-label="Filter results by type"
+        >
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={() => setSelectedType("")}
+            aria-pressed={selectedType === ""}
+            className={`rounded-sm border px-2 py-0.5 font-mono text-[0.68rem] transition-colors ${
+              selectedType === ""
+                ? "border-accent bg-accent-soft text-ink font-medium"
+                : "border-rule text-ink-muted hover:text-ink"
+            }`}
+          >
+            all
+          </button>
+          {SEARCH_TYPES.map((type) => (
+            <button
+              key={type}
+              type="button"
+              tabIndex={-1}
+              onClick={() => setSelectedType(type)}
+              aria-pressed={selectedType === type}
+              className={`rounded-sm border px-2 py-0.5 font-mono text-[0.68rem] transition-colors ${
+                selectedType === type
+                  ? "border-accent bg-accent-soft text-ink font-medium"
+                  : "border-rule text-ink-muted hover:text-ink"
+              }`}
+            >
+              {type}
+            </button>
+          ))}
+        </div>
         {hasResults && (
         <ul id={listId} className="max-h-[50vh] overflow-y-auto py-2" role="listbox" aria-label="Results">
           {results.map((item, index) => (
@@ -176,12 +241,14 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
                 onClick={onClose}
                 className={`block px-4 py-3 ${index === active ? "bg-accent-soft/40" : "hover:bg-accent-soft/40"}`}
               >
-                <span className="font-medium text-ink">{item.title}</span>
+                <span className="font-medium text-ink">
+                  {highlightMatches(item.title, query)}
+                </span>
                 <span className="mt-0.5 block text-xs text-ink-faint">
                   {item.type}
                 </span>
                 <span className="mt-1 block text-sm text-ink-muted line-clamp-2">
-                  {item.summary}
+                  {highlightMatches(item.summary, query)}
                 </span>
               </Link>
             </li>
@@ -193,11 +260,18 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
             No matches.
           </p>
         )}
-        <div className="border-t border-rule px-4 py-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-faint">
-          <span>↑↓ to choose</span>
-          <span>Enter to open</span>
-          <span>Esc to close</span>
-          <span>/ or {shortcutLabel("K")} to open</span>
+        <div className="border-t border-rule px-4 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-ink-faint">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <span>↑↓ to choose</span>
+            <span>Enter to open</span>
+            <span>Esc to close</span>
+            <span>/ or {shortcutLabel("K")} to open</span>
+          </div>
+          {hasResults && (
+            <span className="font-mono text-[0.68rem]">
+              {results.length} {results.length === 1 ? "result" : "results"}
+            </span>
+          )}
         </div>
       </div>
     </div>

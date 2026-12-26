@@ -14,6 +14,7 @@
 import { domains } from "../content/domains/domains";
 import { powMicrositeDomains } from "../content/domains/engineeringDomains";
 import { knowledgeUniverses } from "../content/universes/knowledgeUniverses";
+import { initialRlProjects, RL_ENV_BASE_PATH, rlEnvStaticRoutes } from "../content/rl-env";
 import { notes } from "../content/portfolio/notes";
 import { products } from "../content/portfolio/products";
 import { research } from "../content/portfolio/research";
@@ -65,12 +66,14 @@ const STATIC_PAGES = [
   "/ai-engineering/about",
   "/ai-engineering/experience",
   "/ai-engineering/skills",
+  ...rlEnvStaticRoutes,
   "/resume",
   "/developers",
   "/pricing",
   "/sandbox",
   "/privacy",
   "/gtm",
+  "/gtm-knowledge-map",
   "/pow",
   "/pow/fde",
   "/pow/fde/relay",
@@ -100,6 +103,7 @@ export function sitemapRoutes(): string[] {
       .map((item) => `/products/${item.slug}/log`),
     ...research.map((item) => `/research/${item.slug}`),
     ...notes.map((item) => `/notes/${item.slug}`),
+    ...initialRlProjects.map((item) => `${RL_ENV_BASE_PATH}/projects/${item.slug}`),
   ];
 }
 

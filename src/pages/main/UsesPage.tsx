@@ -48,6 +48,7 @@ export default function UsesPage() {
           label="Uses"
           title="Tools"
           dek="Honest tooling from the known stack. Todo-marked items still need confirmation."
+          tone="slate"
         />
         <div className="space-y-12">
           {grouped.map((group) => (

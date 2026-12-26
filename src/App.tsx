@@ -26,12 +26,14 @@ import {
 } from "react-router-dom";
 import { Fragment } from "react";
 import SiteLayout from "./components/site/SiteLayout";
-import AiEngineeringLayout from "./components/ai-engineering/AiEngineeringLayout";
-import DomainMicrositeLayout from "./components/domain/DomainMicrositeLayout";
-import KnowledgeUniverseLayout from "./components/knowledge/KnowledgeUniverseLayout";
 import { powMicrositeDomains } from "./content/domains/engineeringDomains";
 import { knowledgeUniverses } from "./content/universes/knowledgeUniverses";
 import { initGA } from "./lib/analytics";
+
+const AiEngineeringLayout = lazy(() => import("./components/ai-engineering/AiEngineeringLayout"));
+const DomainMicrositeLayout = lazy(() => import("./components/domain/DomainMicrositeLayout"));
+const KnowledgeUniverseLayout = lazy(() => import("./components/knowledge/KnowledgeUniverseLayout"));
+const RlEnvLayout = lazy(() => import("./components/rl-env/RlEnvLayout"));
 
 const HomePage = lazy(() => import("./pages/main/HomePage"));
 const WhoIsAyushPage = lazy(() => import("./pages/main/WhoIsAyushPage"));
@@ -78,6 +80,7 @@ const AiEngineeringExperiencePage = lazy(
 );
 const AiEngineeringSkillsPage = lazy(() => import("./pages/ai-engineering/AiEngineeringSkillsPage"));
 const GtmPage = lazy(() => import("./pages/gtm/GtmPage"));
+const GtmKnowledgeMapPage = lazy(() => import("./pages/gtm/GtmKnowledgeMapPage"));
 const PowIndexPage = lazy(() => import("./pages/pow/PowIndexPage"));
 const FdePowPage = lazy(() => import("./pages/pow/FdePowPage"));
 const FdeRelayPage = lazy(() => import("./pages/pow/FdeRelayPage"));
@@ -98,6 +101,17 @@ const KnowledgeUniversePage = lazy(() => import("./pages/universes/KnowledgeUniv
 const UniverseAboutPage = lazy(() => import("./pages/universes/UniverseAboutPage"));
 const UniverseTopicsPage = lazy(() => import("./pages/universes/UniverseTopicsPage"));
 const UniverseProjectsPage = lazy(() => import("./pages/universes/UniverseProjectsPage"));
+const RlEnvOverviewPage = lazy(() => import("./pages/rl-env/RlEnvOverviewPage"));
+const RlEnvStagesPage = lazy(() => import("./pages/rl-env/RlEnvStagesPage"));
+const RlEnvSkillsPage = lazy(() => import("./pages/rl-env/RlEnvSkillsPage"));
+const RlEnvToolsPage = lazy(() => import("./pages/rl-env/RlEnvToolsPage"));
+const RlEnvProjectsPage = lazy(() => import("./pages/rl-env/RlEnvProjectsPage"));
+const RlEnvProjectDetailPage = lazy(() => import("./pages/rl-env/RlEnvProjectDetailPage"));
+const RlEnvWorkflowsPage = lazy(() => import("./pages/rl-env/RlEnvWorkflowsPage"));
+const RlEnvRoadmapPage = lazy(() => import("./pages/rl-env/RlEnvRoadmapPage"));
+const RlEnvWorkspacePage = lazy(() => import("./pages/rl-env/RlEnvWorkspacePage"));
+const RlEnvCareerPage = lazy(() => import("./pages/rl-env/RlEnvCareerPage"));
+const RlEnvNotesPage = lazy(() => import("./pages/rl-env/RlEnvNotesPage"));
 const NotFoundPage = lazy(() => import("./pages/main/NotFoundPage"));
 
 /** Redirects `/pow/:slug` alias paths for knowledge universes to canonical `/pov/:slug`. */
@@ -122,6 +136,21 @@ export function AppRoutes() {
   return (
       <Suspense fallback={<PageFallback />}>
         <Routes>
+          {/* Independent RL Environment Engineer microsite — dedicated command center chrome */}
+          <Route path="rl-environment-engineer" element={<RlEnvLayout />}>
+            <Route index element={<RlEnvOverviewPage />} />
+            <Route path="stages" element={<RlEnvStagesPage />} />
+            <Route path="skills" element={<RlEnvSkillsPage />} />
+            <Route path="tools" element={<RlEnvToolsPage />} />
+            <Route path="projects" element={<RlEnvProjectsPage />} />
+            <Route path="projects/:slug" element={<RlEnvProjectDetailPage />} />
+            <Route path="workflows" element={<RlEnvWorkflowsPage />} />
+            <Route path="roadmap" element={<RlEnvRoadmapPage />} />
+            <Route path="workspace" element={<RlEnvWorkspacePage />} />
+            <Route path="career" element={<RlEnvCareerPage />} />
+            <Route path="notes" element={<RlEnvNotesPage />} />
+          </Route>
+
           {/* Independent AI Engineering microsite — unchanged dedicated chrome */}
           <Route path="ai-engineering" element={<AiEngineeringLayout />}>
             <Route index element={<AiEngineeringHomePage />} />
@@ -231,7 +260,12 @@ export function AppRoutes() {
             <Route path="sandbox" element={<SandboxPage />} />
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="gtm" element={<GtmPage />} />
+            <Route path="gtm-knowledge-map" element={<GtmKnowledgeMapPage />} />
             <Route path="pow" element={<PowIndexPage />} />
+            <Route
+              path="pow/rl-environment-engineer"
+              element={<Navigate to="/rl-environment-engineer" replace />}
+            />
             <Route path="pov" element={<Navigate to="/pow" replace />} />
             {knowledgeUniverses.map((u) => (
               <Route

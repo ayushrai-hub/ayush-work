@@ -47,9 +47,10 @@ export default function AiEngineeringExperiencePage() {
             label={page.eyebrow}
             title={page.title}
             dek={page.dek}
+            tone="blue"
           />
 
-          <ReadingSurface variant="neutral" rail flush className="mt-6">
+          <ReadingSurface variant="blue" rail flush className="mt-6">
             <p className="max-w-measure text-base leading-relaxed text-ink-muted">
               {page.positioning}
             </p>
@@ -60,18 +61,28 @@ export default function AiEngineeringExperiencePage() {
               Verified professional highlights
             </h2>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {page.highlights.map((item) => (
-                <li
-                  key={item.label}
-                  className="gtm-stage gtm-stage--slate border p-4"
-                >
-                  <p className="font-display text-2xl text-ink">{item.value}</p>
-                  <p className="mt-1 text-sm font-medium text-ink">{item.label}</p>
-                  <p className="mt-2 font-mono text-[0.65rem] leading-relaxed text-ink-faint">
-                    {item.attribution}
-                  </p>
-                </li>
-              ))}
+              {page.highlights.map((item, index) => {
+                const highlightTones = [
+                  "gtm-stage--discovery",
+                  "gtm-stage--intel",
+                  "gtm-stage--measure",
+                  "gtm-stage--business",
+                  "gtm-stage--outbound",
+                  "gtm-stage--slate",
+                ] as const;
+                return (
+                  <li
+                    key={item.label}
+                    className={`gtm-stage ${highlightTones[index % highlightTones.length]} border p-4`}
+                  >
+                    <p className="font-display text-2xl text-ink">{item.value}</p>
+                    <p className="mt-1 text-sm font-medium text-ink">{item.label}</p>
+                    <p className="mt-2 font-mono text-[0.65rem] leading-relaxed text-ink-muted">
+                      {item.attribution}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
@@ -191,8 +202,8 @@ export default function AiEngineeringExperiencePage() {
           </section>
 
           <section className="mt-16" aria-labelledby="ai-exp-proof-heading">
-            <SectionHeading title="Proof of engineering work" />
-            <ReadingSurface variant="neutral" flush className="mt-3">
+            <SectionHeading title="Proof of engineering work" tone="violet" />
+            <ReadingSurface variant="violet" rail flush className="mt-3">
               <p className="max-w-measure text-sm text-ink-muted">
                 Canonical public archive for coding evaluation and preference-shaped tasks.
                 Figures below are repository-stated; this is not a reward-model trainer or
@@ -211,7 +222,7 @@ export default function AiEngineeringExperiencePage() {
           </section>
 
           <section className="mt-16" aria-labelledby="ai-exp-education-heading">
-            <SectionHeading title="Education" />
+            <SectionHeading title="Education" tone="amber" />
             <div className="gtm-stage gtm-stage--business mt-6 max-w-xl border p-5">
               <h3 className="font-display text-xl text-ink">{edu.institution}</h3>
               <p className="mt-2 text-sm text-ink-muted">
@@ -225,39 +236,49 @@ export default function AiEngineeringExperiencePage() {
           </section>
 
           <section className="mt-16" aria-labelledby="ai-exp-caps-heading">
-            <SectionHeading title="Engineering capabilities" />
-            <ReadingSurface variant="neutral" flush className="mt-3">
+            <SectionHeading title="Engineering capabilities" tone="blue" />
+            <ReadingSurface variant="blue" rail flush className="mt-3">
               <p className="max-w-measure text-sm text-ink-muted">
                 Categories map to the{" "}
-                <Link to="/ai-engineering/skills" className="btn-action">
+                <Link to="/ai-engineering/skills" className="btn-action btn-architecture">
                   Skills &amp; Tools
                 </Link>{" "}
                 directory. Depth and evidence stay on that page and the data dossier.
               </p>
             </ReadingSurface>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {page.capabilityGroups.map((group) => (
-                <li
-                  key={group.title}
-                  className="gtm-stage gtm-stage--slate border p-5"
-                >
-                  <h3 className="font-display text-lg text-ink">
-                    <Link
-                      to="/ai-engineering/skills"
-                      className="transition-colors hover:text-accent"
-                    >
-                      {group.title}
-                    </Link>
-                  </h3>
-                  <ul className="mt-3 flex flex-wrap gap-2" aria-label={group.title}>
-                    {group.items.map((item) => (
-                      <li key={item} className="featured-case__tag">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
+              {page.capabilityGroups.map((group, index) => {
+                const capTones = [
+                  "gtm-stage--discovery",
+                  "gtm-stage--intel",
+                  "gtm-stage--measure",
+                  "gtm-stage--business",
+                  "gtm-stage--outbound",
+                  "gtm-stage--slate",
+                ] as const;
+                return (
+                  <li
+                    key={group.title}
+                    className={`gtm-stage ${capTones[index % capTones.length]} border p-5`}
+                  >
+                    <h3 className="font-display text-lg text-ink">
+                      <Link
+                        to="/ai-engineering/skills"
+                        className="transition-colors hover:text-accent"
+                      >
+                        {group.title}
+                      </Link>
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-2" aria-label={group.title}>
+                      {group.items.map((item) => (
+                        <li key={item} className="featured-case__tag">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 

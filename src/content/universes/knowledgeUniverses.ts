@@ -554,6 +554,7 @@ export const knowledgeUniverses: readonly KnowledgeUniverse[] = [
     ],
     relatedSlugs: ["inference-engineering", "ai-infrastructure", "ai-governance"],
     relatedSiteLinks: [
+      { label: "RL Environment Engineer", to: "/rl-environment-engineer", note: "RL environment engineering command center, stages, benchmarks, and RLVR projects." },
       { label: "AI Benchmark POW", to: "/pow/ai-benchmark", note: "Interactive EVALFORGE demonstration." },
       { label: "AI Engineering Home", to: "/ai-engineering", note: "Hiring-focused AI engineering universe." },
       { label: "Agentic AI POW", to: "/pow/agentic-ai", note: "Deterministic agent-control lab." },

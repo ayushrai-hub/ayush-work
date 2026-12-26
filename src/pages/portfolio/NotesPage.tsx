@@ -28,6 +28,7 @@ export default function NotesPage() {
           label="Notes"
           title="Short form"
           dek="Learning, observation, process, reflection, grounded in real work."
+          tone="amber"
         />
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {notes.map((n, index) => (

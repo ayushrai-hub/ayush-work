@@ -58,6 +58,7 @@ const MORE_GROUPS = [
       { to: "/who-is-ayush", label: "Who is Ayush" },
       { to: "/skills-and-tools", label: "Skills & tools" },
       { to: "/experience", label: "Experience" },
+      { to: "/gtm-knowledge-map", label: "GTM knowledge map" },
       { to: "/gtm-revops", label: "GTM & RevOps" },
       { to: "/software-engineering", label: "Software" },
       { to: "/open-source", label: "Open source" },

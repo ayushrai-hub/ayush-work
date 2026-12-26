@@ -164,8 +164,9 @@
     @apply max-w-measure text-ink;
     font-size: var(--type-body);
     line-height: var(--leading-body);
-    border: 1px solid var(--border-neutral);
-    background: color-mix(in srgb, var(--surface-neutral) 92%, var(--surface-primary));
+    border: 1px solid var(--border-green);
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--accent-primary) 42%, transparent);
+    background: color-mix(in srgb, var(--surface-green) 58%, var(--surface-primary));
     padding: var(--surface-pad) var(--surface-pad-x);
   }
 
@@ -191,8 +192,9 @@
    */
   .copy-block {
     max-width: var(--measure, 40rem);
-    border: 1px solid var(--border-neutral);
-    background: color-mix(in srgb, var(--surface-neutral) 92%, var(--surface-primary));
+    border: 1px solid var(--border-blue);
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent-blue) 52%, transparent);
+    background: color-mix(in srgb, var(--surface-blue) 62%, var(--surface-primary));
     padding: var(--surface-pad) var(--surface-pad-x);
     color: var(--text-secondary);
     font-size: var(--type-body);
@@ -701,9 +703,15 @@
   }
 
   .nav-link:hover::after,
-  .nav-link:focus-visible::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    background: var(--accent);
+  }
+
   .nav-link[aria-current="page"]::after {
     transform: scaleX(1);
+    height: 2px;
+    background: var(--accent);
   }
 
   .nav-panel {
@@ -1511,9 +1519,9 @@
     display: inline-flex;
     align-items: center;
     padding: 0.28rem 0.55rem;
-    border: 1px solid color-mix(in srgb, var(--ink) 16%, var(--rule));
+    border: 1px solid color-mix(in srgb, var(--featured-case-accent, var(--accent-primary)) 34%, var(--rule));
     border-radius: 0.125rem;
-    background: color-mix(in srgb, var(--bg-elevated) 92%, var(--ink) 2%);
+    background: color-mix(in srgb, var(--featured-case-accent, var(--accent-primary)) 10%, var(--bg-elevated));
     color: var(--ink);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.65rem;
@@ -1566,29 +1574,81 @@
     }
   }
 
-  /* --- Editorial footer --- */
+  /* --- Editorial footer (colored per universe/domain in light + dark mode) --- */
 
   .site-footer {
+    --footer-accent: var(--accent-primary);
+    --footer-surface: var(--surface-green);
+    --footer-border: var(--border-green);
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-top: 1px solid color-mix(in srgb, var(--accent) 42%, var(--rule));
+    border-top: 1px solid color-mix(in srgb, var(--footer-accent) 48%, var(--footer-border));
+    box-shadow: inset 0 3px 0 color-mix(in srgb, var(--footer-accent) 62%, transparent);
     background:
       radial-gradient(
-        120% 75% at 10% -5%,
-        color-mix(in srgb, var(--accent) 22%, transparent),
-        transparent 55%
+        120% 80% at 10% -5%,
+        color-mix(in srgb, var(--footer-accent) 26%, transparent),
+        transparent 58%
       ),
       radial-gradient(
-        90% 70% at 95% 105%,
-        color-mix(in srgb, var(--accent) 10%, transparent),
-        transparent 50%
+        90% 75% at 95% 105%,
+        color-mix(in srgb, var(--footer-accent) 16%, transparent),
+        transparent 52%
       ),
       linear-gradient(
         180deg,
-        color-mix(in srgb, var(--accent-soft) 55%, var(--bg-elevated)) 0%,
-        color-mix(in srgb, var(--bg) 78%, var(--accent) 8%) 100%
+        color-mix(in srgb, var(--footer-surface) 88%, var(--surface-primary)) 0%,
+        color-mix(in srgb, var(--footer-surface) 64%, var(--page-bg)) 100%
       );
+  }
+
+  .site-footer--green {
+    --footer-accent: var(--accent-primary);
+    --footer-surface: var(--surface-green);
+    --footer-border: var(--border-green);
+  }
+
+  .site-footer--teal {
+    --footer-accent: var(--stage-intel);
+    --footer-surface: var(--surface-green);
+    --footer-border: var(--border-green);
+  }
+
+  .site-footer--blue {
+    --footer-accent: var(--accent-blue);
+    --footer-surface: var(--surface-blue);
+    --footer-border: var(--border-blue);
+  }
+
+  .site-footer--violet {
+    --footer-accent: var(--stage-measure);
+    --footer-surface: var(--surface-violet);
+    --footer-border: var(--border-violet);
+  }
+
+  .site-footer--warm {
+    --footer-accent: var(--stage-business);
+    --footer-surface: var(--surface-warm);
+    --footer-border: var(--border-warm);
+  }
+
+  .site-footer--amber {
+    --footer-accent: var(--stage-business);
+    --footer-surface: var(--surface-amber);
+    --footer-border: var(--border-amber);
+  }
+
+  .site-footer--rose {
+    --footer-accent: var(--accent-rose);
+    --footer-surface: var(--surface-rose);
+    --footer-border: var(--border-rose);
+  }
+
+  .site-footer--slate {
+    --footer-accent: var(--accent-blue);
+    --footer-surface: var(--surface-slate);
+    --footer-border: var(--border-slate);
   }
 
   /* Soft vignette + quieter local dots so the footer separates from main content. */
@@ -1605,8 +1665,8 @@
       ),
       radial-gradient(
         circle at center,
-        color-mix(in srgb, var(--accent) 18%, var(--ink) 8%) 0,
-        color-mix(in srgb, var(--accent) 18%, var(--ink) 8%) 0.65px,
+        color-mix(in srgb, var(--footer-accent) 22%, var(--ink) 8%) 0,
+        color-mix(in srgb, var(--footer-accent) 22%, var(--ink) 8%) 0.65px,
         transparent 1px
       );
     background-size: auto, 18px 18px;
@@ -1875,11 +1935,11 @@
    * / tailwind safelist (Tailwind purges unused @layer selectors from content scan).
    */
   .reading-surface--neutral {
-    --reading-fill: var(--surface-neutral);
-    --reading-border: var(--border-neutral);
-    --reading-accent: var(--stage-slate);
-    border-color: var(--border-neutral);
-    background: color-mix(in srgb, var(--surface-neutral) 92%, var(--surface-primary));
+    --reading-fill: var(--surface-green);
+    --reading-border: var(--border-green);
+    --reading-accent: var(--accent-primary);
+    border-color: color-mix(in srgb, var(--border-green) 78%, var(--border-neutral));
+    background: color-mix(in srgb, var(--surface-green) 42%, var(--surface-primary));
   }
 
   .reading-surface--warm {
@@ -1945,8 +2005,9 @@
   .tech-meta {
     display: grid;
     gap: 0.75rem 1.25rem;
-    border: 1px solid var(--border-neutral);
-    background: color-mix(in srgb, var(--surface-neutral) 88%, var(--surface-primary));
+    border: 1px solid var(--border-slate);
+    border-top: 2px solid color-mix(in srgb, var(--accent-blue) 58%, var(--border-slate));
+    background: color-mix(in srgb, var(--surface-slate) 88%, var(--surface-primary));
     padding: var(--surface-pad) var(--surface-pad-x);
   }
 
@@ -1958,6 +2019,7 @@
 
   .tech-meta__item dt {
     @apply label mb-1;
+    color: var(--accent-blue);
   }
 
   .tech-meta__item dd {
@@ -1989,6 +2051,7 @@
     position: relative;
     padding: var(--surface-pad) var(--surface-pad-x) var(--surface-pad) 2.75rem;
     border: 1px solid var(--border-blue);
+    border-left: 3px solid color-mix(in srgb, var(--stage-discovery) 62%, var(--border-blue));
     background: color-mix(in srgb, var(--surface-blue) 88%, var(--surface-primary));
     color: var(--text-secondary);
     font-size: var(--type-small);
@@ -2003,8 +2066,9 @@
     top: 0.9rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.7rem;
+    font-weight: 600;
     letter-spacing: 0.04em;
-    color: var(--text-muted);
+    color: var(--stage-discovery);
   }
 
   .skip-link {

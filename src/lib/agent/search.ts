@@ -44,13 +44,21 @@ export function clampLimit(value: number | undefined, fallback: number): number 
   return Math.min(SEARCH_MAX_LIMIT, Math.max(1, Math.trunc(value)));
 }
 
-/**
- * Lexical score only. This is not semantic or model-based search.
- * Exact title, then title substring, then tag or type, then summary.
- * Ties keep the original content order.
- * Scores are 100, 80, 50, 20, or 0 (no match). `query` must already be normalized.
- */
-export function lexicalScore(item: SearchItem, query: string): number {
+/** Common technical abbreviations mapped to canonical terms for lexical fallback. */
+const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  k8s: ["kubernetes"],
+  rag: ["retrieval"],
+  rlhf: ["evaluation", "rlhf"],
+  revops: ["revenue operations", "revops"],
+  fde: ["forward deployed", "fde"],
+  pm: ["product management"],
+  ml: ["machine learning"],
+  rl: ["reinforcement learning", "rl environment"],
+  llm: ["language model", "ai engineering"],
+};
+
+/** Direct lexical score for a single normalized query string. */
+function directLexicalScore(item: SearchItem, query: string): number {
   const title = item.title.toLowerCase();
   const summary = item.summary.toLowerCase();
   const tags = item.tags.join(" ").toLowerCase();
@@ -58,7 +66,34 @@ export function lexicalScore(item: SearchItem, query: string): number {
   if (title === query) return 100;
   if (title.includes(query)) return 80;
   if (type === query || tags.includes(query)) return 50;
-  if (`${title} ${summary} ${type} ${tags}`.includes(query)) return 20;
+  const combined = `${title} ${summary} ${type} ${tags}`;
+  if (combined.includes(query)) return 20;
+
+  // Multi-word queries: match when every token appears across the record's fields.
+  const tokens = query.split(" ").filter((token) => token.length > 0);
+  if (tokens.length > 1) {
+    if (tokens.every((token) => title.includes(token))) return 35;
+    if (tokens.every((token) => combined.includes(token))) return 25;
+  }
+  return 0;
+}
+
+/**
+ * Lexical score only. This is not semantic or model-based search.
+ * Exact title (100), title phrase (80), tag or type phrase (50), all tokens in title (35),
+ * all tokens across title/tags/type/summary (25), then full phrase in summary (20).
+ * Falls back to canonical alias expansion (scaled to 15) when a known abbreviation has no direct hit.
+ * Ties keep the original content order. `query` must already be normalized.
+ */
+export function lexicalScore(item: SearchItem, query: string): number {
+  const direct = directLexicalScore(item, query);
+  if (direct > 0) return direct;
+
+  const aliases = SEARCH_ALIASES[query];
+  if (!aliases) return 0;
+  for (const alias of aliases) {
+    if (directLexicalScore(item, alias) > 0) return 15;
+  }
   return 0;
 }
 

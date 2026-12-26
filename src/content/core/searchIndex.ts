@@ -34,9 +34,15 @@ import { notes } from "../portfolio/notes";
 import { writing } from "../portfolio/writing";
 import { elsewhereProfiles } from "../portfolio/elsewhere";
 import { knowledgeUniverses } from "../universes/knowledgeUniverses";
+import { rlEnvMeta, rlEnvNavItems } from "../rl-env";
 import { capabilities } from "./capabilities";
 import { domains } from "../domains/domains";
 import { gtmPortfolio } from "../domains/gtm";
+import {
+  GTM_KNOWLEDGE_MAP_PATH,
+  gtmKnowledgeDomains,
+  gtmKnowledgeMapMeta,
+} from "../domains/gtmKnowledgeMap";
 import { POW_PATH, powIndexDescription, powIndexTitle } from "../pow/powPages";
 import { fdePortfolio, fdePow } from "../pow/fde";
 import { productManagementDescription } from "../pow/productManagementPow";
@@ -311,6 +317,22 @@ export function buildSearchIndex(): SearchItem[] {
   });
 
   items.push({
+    id: "page:gtm-knowledge-map",
+    title: gtmKnowledgeMapMeta.title,
+    type: "capability",
+    summary: gtmKnowledgeMapMeta.description,
+    href: GTM_KNOWLEDGE_MAP_PATH,
+    tags: [
+      "gtm",
+      "knowledge map",
+      ...gtmKnowledgeDomains.flatMap((domain) => [
+        domain.title.toLowerCase(),
+        ...domain.topics.map((topic) => topic.toLowerCase()),
+      ]),
+    ],
+  });
+
+  items.push({
     id: "page:skills-and-tools",
     title: "Skills and tools",
     type: "capability",
@@ -365,6 +387,27 @@ export function buildSearchIndex(): SearchItem[] {
     summary: "Skills and technologies for AI engineering with project evidence and honest depth labels.",
     href: "/ai-engineering/skills",
     tags: ["ai", "skills", "python", "fastapi", "mcp"],
+  });
+
+  items.push({
+    id: "page:rl-environment-engineer",
+    title: rlEnvMeta.name,
+    type: "capability",
+    summary: rlEnvMeta.tagline,
+    href: rlEnvMeta.path,
+    tags: [
+      "rl",
+      "reinforcement-learning",
+      "environment",
+      "gymnasium",
+      "ppo",
+      "grpo",
+      "rlvr",
+      "ray",
+      "benchmarks",
+      "agent-environments",
+      ...rlEnvNavItems.map((n) => n.label.toLowerCase()),
+    ],
   });
 
   for (const universe of knowledgeUniverses) {

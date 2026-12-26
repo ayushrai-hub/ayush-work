@@ -19,6 +19,7 @@
  */
 import { getProductBySlug } from "../portfolio/products";
 import { getProjectBySlug } from "../portfolio/projects";
+import { renderGtmKnowledgeMapBody } from "./gtmKnowledgeMap";
 
 /** How strong the evidence behind a proof is. */
 export type GtmEvidence = "live" | "local" | "synthetic";
@@ -941,7 +942,7 @@ export function loomEmbedUrl(url: string): string {
   return url.replace("loom.com/share/", "loom.com/embed/");
 }
 
-/** Converts a Loom, YouTube (watch/short/shorts/embed), or Vimeo URL into an iframe-safe embed URL. */
+/** Converts a Loom, YouTube (watch/short/shorts/embed), Vimeo, or Google Drive URL into an iframe-safe embed URL. */
 export function videoEmbedUrl(url: string): string {
   const trimmed = url.trim();
   if (trimmed.includes("loom.com/share/")) {
@@ -956,6 +957,10 @@ export function videoEmbedUrl(url: string): string {
   const vimeo = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vimeo?.[1]) {
     return `https://player.vimeo.com/video/${vimeo[1]}`;
+  }
+  const driveFile = trimmed.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if (driveFile?.[1]) {
+    return `https://drive.google.com/file/d/${driveFile[1]}/preview`;
   }
   return loomEmbedUrl(trimmed);
 }
@@ -1103,6 +1108,10 @@ export function renderGtmBody(): string {
     "Eight domains. The systems table is the work you can open.",
     "",
     skillTable,
+    "",
+    "## The GTM knowledge map",
+    "",
+    renderGtmKnowledgeMapBody("##"),
     "",
     "## GTM systems",
     "",

@@ -204,10 +204,10 @@ describe("SiteHeader POW menu", () => {
 
 /** Agent view head tags. */
 describe("AgentView", () => {
-  it("sets a Markdown title and a canonical to the human page, with or without a trailing slash", () => {
+  it("sets a Markdown title and a canonical to the human page, with or without a trailing slash", async () => {
     for (const path of ["/about?agent=1", "/about/?agent=1"]) {
       const { unmount } = renderSite(path);
-      expect(screen.getByRole("heading", { name: "Agent view" })).toBeInTheDocument();
+      expect(await screen.findByRole("heading", { name: "Agent view" })).toBeInTheDocument();
       expect(document.querySelector("title")?.textContent).toBe(
         `${getAgentPage("/about")?.title} (Markdown) · Ayush Rai`,
       );

@@ -33,6 +33,8 @@ export interface VideoEmbedProps {
   thumbnailSrc?: string;
   /** When true and `url` is set, the player is on the page instead of behind a click. */
   inline?: boolean;
+  /** When true with `inline` and `thumbnailSrc`, show the thumbnail poster until clicked, then play inline. */
+  posterBeforePlay?: boolean;
   /** Extra classes on the outer wrapper. */
   className?: string;
 }
@@ -47,33 +49,67 @@ export default function VideoEmbed({
   slot = "walkthrough-video",
   thumbnailSrc,
   inline = false,
+  posterBeforePlay = false,
   className = "",
 }: VideoEmbedProps) {
   const [open, setOpen] = useState(false);
+  const [inlinePlaying, setInlinePlaying] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const outer = ["mt-4 max-w-3xl", className].filter(Boolean).join(" ");
 
   if (url && inline) {
+    const isLoom = /loom\.com/i.test(url);
     return (
       <figure className={outer}>
-        <MediaFrame aspect="video">
-          <iframe
-            src={videoEmbedUrl(url)}
-            title={title}
-            className="absolute inset-0 h-full w-full border-0"
-            allow="fullscreen; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            loading="lazy"
-          />
-        </MediaFrame>
+        {posterBeforePlay && thumbnailSrc && !inlinePlaying ? (
+          <MediaFrame aspect="video" interactive>
+            <button
+              type="button"
+              className="group relative block h-full w-full"
+              onClick={() => setInlinePlaying(true)}
+              aria-label={`Play video: ${title}`}
+            >
+              <img
+                src={thumbnailSrc}
+                alt={title}
+                width={791}
+                height={443}
+                loading="lazy"
+                decoding="async"
+                className="media-frame__image h-full w-full object-cover object-center"
+              />
+              <span className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-ink/10 transition-colors group-hover:bg-ink/25">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-paper/80 bg-paper/95 text-accent shadow-sm transition-transform group-hover:scale-105">
+                  <PlayIcon />
+                </span>
+                <span className="rounded-sm bg-paper/95 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wide text-ink">
+                  Play video
+                </span>
+              </span>
+            </button>
+          </MediaFrame>
+        ) : (
+          <MediaFrame aspect="video">
+            <iframe
+              src={videoEmbedUrl(url)}
+              title={title}
+              className="absolute inset-0 h-full w-full border-0"
+              allow="fullscreen; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+            />
+          </MediaFrame>
+        )}
         {caption && (
           <figcaption className="mt-2 font-mono text-xs text-ink-faint">{caption}</figcaption>
         )}
-        <p className="mt-2">
-          <a href={url} className="link-accent text-sm" target="_blank" rel="noopener noreferrer">
-            Watch on Loom
-          </a>
-        </p>
+        {isLoom && (
+          <p className="mt-2">
+            <a href={url} className="link-accent text-sm" target="_blank" rel="noopener noreferrer">
+              Watch on Loom
+            </a>
+          </p>
+        )}
       </figure>
     );
   }

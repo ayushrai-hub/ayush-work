@@ -19,7 +19,21 @@ import UniverseDiagram from "../../components/knowledge/UniverseDiagram";
 import ContactCta from "../../components/site/ContactCta";
 import PageSEO from "../../components/site/PageSEO";
 import { person } from "../../content";
-import { getKnowledgeUniverse } from "../../content/universes/knowledgeUniverses";
+import {
+  getKnowledgeUniverse,
+  type UniverseTone,
+} from "../../content/universes/knowledgeUniverses";
+import type { ReadingSurfaceVariant } from "../../components/editorial/ReadingSurface";
+
+const UNIVERSE_HEADER_TONE: Record<UniverseTone, ReadingSurfaceVariant> = {
+  discovery: "blue",
+  intel: "violet",
+  agents: "green",
+  outbound: "warm",
+  business: "amber",
+  measure: "rose",
+  slate: "slate",
+};
 
 /** Extract universe slug from `/pov/<slug>/topics`. */
 function slugFromPath(pathname: string): string {
@@ -72,6 +86,7 @@ export default function UniverseTopicsPage() {
               title="Topics & Reading"
               dek={`${universe.coreTopics.length} subdomains · ${totalTopics} core topics · ${universe.readingList.length} curated references.`}
               updated={universe.updatedAt}
+              tone={UNIVERSE_HEADER_TONE[universe.tone]}
             />
             <p className="mt-4 text-sm text-ink-muted">
               Universe home:{" "}

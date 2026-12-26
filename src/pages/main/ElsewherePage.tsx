@@ -55,6 +55,7 @@ export default function ElsewherePage() {
           label="Elsewhere"
           title="Elsewhere on the internet"
           dek="Identity map: primary first, the rest by category."
+          tone="slate"
         />
 
         <section className="mb-10">

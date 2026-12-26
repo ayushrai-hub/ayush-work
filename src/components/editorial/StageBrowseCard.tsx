@@ -7,6 +7,7 @@
  * - ResearchPage, WritingPage, NotesPage, IdeasPage, PowIndexPage, TimelinePage,
  *   EducationPage, LeadershipPage, RecognitionPage, ElsewherePage, ArchivePage, UsesPage, NowPage
  */
+/* eslint-disable react-refresh/only-export-components -- co-exports pure toneByIndex helper beside the component */
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 

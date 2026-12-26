@@ -142,6 +142,20 @@ export {
   renderGtmBody,
 } from "./domains/gtm";
 export {
+  GTM_KNOWLEDGE_MAP_PATH,
+  gtmKnowledgeMapMeta,
+  gtmKnowledgePhases,
+  gtmKnowledgeDomains,
+  renderGtmKnowledgeMapBody,
+} from "./domains/gtmKnowledgeMap";
+export type {
+  GtmKnowledgeTone,
+  GtmKnowledgePhaseId,
+  GtmKnowledgeIconKey,
+  GtmKnowledgePhase,
+  GtmKnowledgeDomain,
+} from "./domains/gtmKnowledgeMap";
+export {
   homeGtm,
   toolLogoUrl,
   homeFeaturedProofs,

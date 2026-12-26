@@ -30,6 +30,7 @@ export default function ResumePage() {
           label="Resume"
           title="Summary export"
           dek="A short on-site digest of the roles and education already published here."
+          tone="blue"
         />
 
         <Prose className="mb-10">

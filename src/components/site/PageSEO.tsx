@@ -22,6 +22,7 @@ import { defaultSEO } from "../../constants/seo";
 import { canonicalUrl, personId, websiteId } from "../../lib/canonical";
 import {
   absoluteUrl,
+  breadcrumbListNode,
   personNode,
   selectedWorkListNode,
   softwareServicesFaqNode,
@@ -86,6 +87,11 @@ export default function PageSEO({
       }
     : null;
 
+  const breadcrumbJsonLd =
+    !personSchema && !noIndex && path !== "/" && path !== ""
+      ? breadcrumbListNode(path, title)
+      : null;
+
   return (
     <Helmet>
       <title>{pageTitle}</title>
@@ -117,22 +123,29 @@ export default function PageSEO({
       )}
       {noIndex && <meta name="robots" content="noindex, follow" />}
 
+      <meta property="og:site_name" content={person.name} />
+      <meta property="og:locale" content="en_US" />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={canonical} />
       {ogImage && <meta property="og:image" content={ogImage} />}
+      {ogImage && <meta property="og:image:alt" content={pageTitle} />}
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={description} />
       {ogImage && <meta name="twitter:image" content={ogImage} />}
+      {ogImage && <meta name="twitter:image:alt" content={pageTitle} />}
 
       {jsonLd && (
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       )}
       {extraJsonLd && (
         <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>
+      )}
+      {breadcrumbJsonLd && (
+        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       )}
     </Helmet>
   );

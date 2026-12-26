@@ -10,7 +10,13 @@
  * - src/components/site/PageSEO.tsx (home graph), src/pages/ProductDetailPage.tsx (product node).
  * - src/lib/agent/schemaFeed.ts (JSONL feed). Depends on src/content and src/lib/canonical.ts.
  */
-import { person, selectedWork } from "../content";
+import {
+  GTM_KNOWLEDGE_MAP_PATH,
+  gtmKnowledgeDomains,
+  gtmKnowledgeMapMeta,
+  person,
+  selectedWork,
+} from "../content";
 import type { Product, WorkItem } from "../content";
 import { getDomainByPath } from "../content/domains/domains";
 import { canonicalUrl, personId, websiteId } from "./canonical";
@@ -148,6 +154,103 @@ export function selectedWorkListNode() {
       "@type": "ListItem",
       position: index + 1,
       item: workNode(item),
+    })),
+  };
+}
+
+/**
+ * Builds a schema.org BreadcrumbList for any non-root route path.
+ * Uses human-readable segment labels and the page title for the final crumb.
+ */
+export function breadcrumbListNode(path: string, pageTitle?: string) {
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  if (!clean) return null;
+  const segments = clean.split("/");
+  const segmentLabels: Record<string, string> = {
+    gtm: "GTM Engineering",
+    "gtm-knowledge-map": "The GTM Knowledge Map",
+    "gtm-revops": "GTM & RevOps",
+    "ai-engineering": "AI Engineering",
+    "rl-environment-engineer": "RL Environment Engineer",
+    "software-engineering": "Software Engineering",
+    "software-services": "Software Services",
+    "open-source": "Open Source",
+    "skills-and-tools": "Skills & Tools",
+    "how-i-work": "How I Work",
+    "who-is-ayush": "Who is Ayush?",
+    "explore-projects": "Explore Projects",
+    pow: "Proof of Work",
+    pov: "Knowledge Universes",
+    fde: "Forward Deployed Engineering",
+    work: "Work",
+    products: "Products",
+    projects: "Projects",
+    research: "Research",
+    writing: "Writing",
+    notes: "Notes",
+    gallery: "Gallery",
+  };
+  const formatSegment = (segment: string) =>
+    segmentLabels[segment] ??
+    segment
+      .split("-")
+      .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ""))
+      .join(" ");
+
+  const items = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: canonicalUrl("/"),
+    },
+    ...segments.map((segment, index) => {
+      const partialPath = `/${segments.slice(0, index + 1).join("/")}`;
+      const isLast = index === segments.length - 1;
+      return {
+        "@type": "ListItem",
+        position: index + 2,
+        name: isLast && pageTitle ? pageTitle : formatSegment(segment),
+        item: canonicalUrl(partialPath),
+      };
+    }),
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl(`/${clean}`)}#breadcrumb`,
+    itemListElement: items,
+  };
+}
+
+/**
+ * Structured schema.org ItemList for the 12-domain GTM Knowledge Map.
+ * Shared by `/gtm-knowledge-map` JSON-LD and `/feeds/portfolio.jsonl`.
+ */
+export function gtmKnowledgeMapNode() {
+  const url = canonicalUrl(GTM_KNOWLEDGE_MAP_PATH);
+  return {
+    "@type": "ItemList",
+    "@id": `${url}#knowledge-map`,
+    name: gtmKnowledgeMapMeta.title,
+    description: gtmKnowledgeMapMeta.description,
+    url,
+    numberOfItems: gtmKnowledgeDomains.length,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    author: { "@id": personId() },
+    itemListElement: gtmKnowledgeDomains.map((domain, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "DefinedTerm",
+        "@id": `${url}#gtm-map-${domain.slug}`,
+        termCode: domain.number,
+        name: domain.title,
+        description: `${domain.summary} Topics: ${domain.topics.join(", ")}.`,
+        url: `${url}#gtm-map-${domain.slug}`,
+        inDefinedTermSet: `${url}#knowledge-map`,
+      },
     })),
   };
 }

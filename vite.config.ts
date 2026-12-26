@@ -58,10 +58,20 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: {
     rollupOptions: {
       output: isSsrBuild ? {} : {
-        manualChunks: {
-          router: ['react-router-dom'],
-          vendor: ['react', 'react-dom'],
-          ui: ['lucide-react', 'react-helmet-async'],
+        manualChunks(id) {
+          if (id.includes('node_modules/@xyflow')) return 'flow-vendor';
+          if (id.includes('node_modules/react-router')) return 'router';
+          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/') || id.includes('node_modules/scheduler')) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/lucide-react') || id.includes('node_modules/react-helmet-async')) {
+            return 'ui';
+          }
+          if (id.includes('/src/content/universes/')) return 'content-universes';
+          if (id.includes('/src/content/rl-env/')) return 'content-rl-env';
+          if (id.includes('/src/content/domains/')) return 'content-domains';
+          if (id.includes('/src/content/pow/')) return 'content-pow';
+          return undefined;
         },
       },
     },

@@ -47,12 +47,32 @@ export default function AiEngineeringHomePage() {
       <article>
         <div className="site-shell page-section pt-16 md:pt-24">
           <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
-            <div className="hero-copy border border-rule bg-paper-elevated p-6 sm:p-8 md:p-10">
-              <p className="font-mono text-xs tracking-wide text-ink-faint">{home.eyebrow}</p>
+            <div
+              className="hero-copy border p-6 sm:p-8 md:p-10"
+              style={{
+                borderColor: "var(--border-blue)",
+                borderTopWidth: "3px",
+                borderTopColor: "var(--stage-discovery)",
+                backgroundColor: "color-mix(in srgb, var(--surface-blue) 48%, var(--surface-primary))",
+              }}
+            >
+              <p
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-wide"
+                style={{ color: "var(--accent-blue)" }}
+              >
+                <span
+                  className="inline-block h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: "var(--stage-discovery)" }}
+                  aria-hidden="true"
+                />
+                <span>{home.eyebrow}</span>
+              </p>
               <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl md:text-7xl">
                 {home.title}
               </h1>
-              <p className="mt-4 font-mono text-sm text-ink-muted">{home.roleLine}</p>
+              <p className="mt-4 font-mono text-sm" style={{ color: "var(--accent-blue)" }}>
+                {home.roleLine}
+              </p>
               <p className="mt-8 max-w-measure font-display text-2xl leading-snug text-ink md:text-3xl">
                 {home.headline}
               </p>
@@ -61,24 +81,24 @@ export default function AiEngineeringHomePage() {
                 <p>{home.supporting}</p>
               </Prose>
               <div className="mt-8 flex flex-wrap gap-2">
-                <a href="#ai-projects" className="btn-primary">
+                <a href="#ai-projects" className="btn-primary btn-ai">
                   View projects
                 </a>
-                <Link to="/ai-engineering/skills" className="btn-secondary">
+                <Link to="/ai-engineering/skills" className="btn-secondary btn-architecture">
                   Technical skills
                 </Link>
-                <Link to="/ai-engineering/about" className="btn-secondary">
+                <Link to="/ai-engineering/about" className="btn-secondary btn-who">
                   About me
                 </Link>
                 <a
                   href={person.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary"
+                  className="btn-secondary btn-github"
                 >
                   Resume ↗
                 </a>
-                <Link to="/contact" className="btn-secondary">
+                <Link to="/contact" className="btn-secondary btn-contact">
                   Contact me
                 </Link>
               </div>
@@ -97,18 +117,26 @@ export default function AiEngineeringHomePage() {
           </section>
 
           <section className="mt-16">
-            <SectionHeading title="Engineering at a glance" />
+            <SectionHeading title="Engineering at a glance" tone="blue" />
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {aiEngStats.map((stat) => (
-                <li
-                  key={stat.label}
-                  className="border border-rule bg-paper-elevated p-4"
-                >
-                  <p className="font-display text-2xl text-ink">{stat.value}</p>
-                  <p className="mt-1 font-mono text-xs text-ink-faint">{stat.label}</p>
-                  <p className="mt-2 text-sm text-ink-muted">{stat.context}</p>
-                </li>
-              ))}
+              {aiEngStats.map((stat, index) => {
+                const statTones = [
+                  "gtm-stage--discovery",
+                  "gtm-stage--intel",
+                  "gtm-stage--measure",
+                  "gtm-stage--business",
+                ] as const;
+                return (
+                  <li
+                    key={stat.label}
+                    className={`gtm-stage ${statTones[index % statTones.length]} border p-4`}
+                  >
+                    <p className="font-display text-2xl text-ink">{stat.value}</p>
+                    <p className="mt-1 font-mono text-xs text-ink-muted">{stat.label}</p>
+                    <p className="mt-2 text-sm text-ink-muted">{stat.context}</p>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
@@ -116,8 +144,9 @@ export default function AiEngineeringHomePage() {
             <SectionHeading
               title="Who I am as an AI engineer"
               link={{ to: "/ai-engineering/about", label: "Full about" }}
+              tone="blue"
             />
-            <ReadingSurface variant="neutral" rail flush>
+            <ReadingSurface variant="blue" rail flush>
               <Prose>
                 <p>
                   Background in software engineering and AI evaluation. SDE / AI Engineer at FoCDoT;
@@ -173,29 +202,44 @@ export default function AiEngineeringHomePage() {
           </section>
 
           <section className="mt-16">
-            <SectionHeading title="AI engineering experience" />
+            <SectionHeading title="AI engineering experience" tone="blue" />
             <ol className="space-y-6">
-              {aiEngExperience.map((role) => (
-                <li key={role.slug} className="border border-rule bg-paper-elevated p-5">
-                  <h3 className="font-display text-xl text-ink">
-                    {role.organization} — {role.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs text-ink-faint">
-                    {role.start} → {role.end} · {role.location}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{role.narrative}</p>
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-muted">
-                    {role.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
+              {aiEngExperience.map((role, index) => {
+                const expTone = index % 2 === 0 ? "gtm-stage--discovery" : "gtm-stage--intel";
+                return (
+                  <li key={role.slug} className={`gtm-stage ${expTone} border p-5`}>
+                    <h3 className="font-display text-xl text-ink">
+                      {role.organization} — {role.title}
+                    </h3>
+                    <p className="mt-1 font-mono text-xs text-ink-muted">
+                      {role.start} → {role.end} · {role.location}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-muted">{role.narrative}</p>
+                    <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-muted">
+                      {role.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
             </ol>
           </section>
 
-          <section className="mt-16 border border-rule bg-paper-elevated p-6 sm:p-8" aria-labelledby="ai-philosophy-heading">
-            <p className="font-mono text-xs uppercase tracking-wide text-ink-faint">
+          <section
+            className="mt-16 border p-6 sm:p-8"
+            style={{
+              borderColor: "var(--border-violet)",
+              borderLeftWidth: "3px",
+              borderLeftColor: "var(--stage-measure)",
+              backgroundColor: "color-mix(in srgb, var(--surface-violet) 72%, var(--surface-primary))",
+            }}
+            aria-labelledby="ai-philosophy-heading"
+          >
+            <p
+              className="font-mono text-xs uppercase tracking-wide"
+              style={{ color: "var(--stage-measure)" }}
+            >
               Engineering philosophy
             </p>
             <h2
@@ -206,7 +250,11 @@ export default function AiEngineeringHomePage() {
             </h2>
             <ul className="mt-6 grid gap-3 md:grid-cols-2">
               {home.philosophyPoints.map((point) => (
-                <li key={point} className="border border-rule bg-paper px-4 py-3 text-sm text-ink-muted">
+                <li
+                  key={point}
+                  className="border bg-paper-elevated px-4 py-3 text-sm text-ink-muted"
+                  style={{ borderColor: "var(--border-violet)" }}
+                >
                   {point}
                 </li>
               ))}
@@ -296,7 +344,7 @@ export default function AiEngineeringHomePage() {
                 href={person.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-primary btn-ai"
               >
                 View resume ↗
               </a>
@@ -304,7 +352,7 @@ export default function AiEngineeringHomePage() {
                 href={person.primaryProfiles.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
+                className="btn-secondary btn-github"
               >
                 GitHub ↗
               </a>
@@ -312,11 +360,11 @@ export default function AiEngineeringHomePage() {
                 href={person.primaryProfiles.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
+                className="btn-secondary btn-linkedin"
               >
                 LinkedIn ↗
               </a>
-              <Link to="/contact" className="btn-secondary">
+              <Link to="/contact" className="btn-secondary btn-contact">
                 Contact me
               </Link>
             </div>

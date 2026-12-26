@@ -7,6 +7,27 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3f2f0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var resolved =
+          saved === "dark"
+            ? "dark"
+            : saved === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : "light";
+        var root = document.documentElement;
+        root.classList.remove("light", "dark");
+        root.classList.add(resolved);
+        root.setAttribute("data-mode", resolved);
+      } catch (_) {}
+    })();
+  </script>
   <title>Ayush Rai · GTM × Revenue Systems × Agentic AI</title>
   <meta name="description"
     content="Ayush Rai (ayushrai.site): GTM engineer building intelligent revenue systems for research, qualification, enrichment, and human-gated outbound. Software and AI evaluation sit underneath the work." />
@@ -23,37 +44,56 @@
   <link rel="describedby" href="/AGENTS.md" type="text/markdown" title="Agent guide" />
   <link rel="describedby" href="/SKILL.md" type="text/markdown" title="Portfolio discovery skill" />
 
+  <meta property="og:site_name" content="Ayush Rai" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Ayush Rai · GTM × Revenue Systems × Agentic AI" />
   <meta property="og:description"
     content="GTM engineer building intelligent revenue systems for research, qualification, enrichment, and human-gated outbound." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.ayushrai.site/" />
   <meta property="og:image" content="https://www.ayushrai.site/ayush-portrait.jpg" />
+  <meta property="og:image:alt" content="Ayush Rai — GTM Engineer & AI Systems Builder" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ayush Rai · GTM × Revenue Systems × Agentic AI" />
   <meta name="twitter:description"
     content="GTM engineer building intelligent revenue systems for research, qualification, enrichment, and human-gated outbound." />
+  <meta name="twitter:image" content="https://www.ayushrai.site/ayush-portrait.jpg" />
+  <meta name="twitter:image:alt" content="Ayush Rai — GTM Engineer & AI Systems Builder" />
 
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NJZ5ZBX4');</script>
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VBS0YJ07R8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){window.dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-VBS0YJ07R8');
+    window.addEventListener('load', function () {
+      var gtm = document.createElement('script');
+      gtm.async = true;
+      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NJZ5ZBX4';
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      document.head.appendChild(gtm);
+
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VBS0YJ07R8';
+      document.head.appendChild(ga);
+    }, { once: true });
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
-    rel="stylesheet">
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    >
+  </noscript>
 </head>
 
 <body>

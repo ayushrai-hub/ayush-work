@@ -43,6 +43,8 @@ export function buildAgentModeDocument() {
     },
     pages: {
       home: `${base}/`,
+      gtm: `${base}/gtm/`,
+      gtmKnowledgeMap: `${base}/gtm-knowledge-map/`,
       about: `${base}/about/`,
       work: `${base}/work/`,
       products: `${base}/products/`,
@@ -52,6 +54,8 @@ export function buildAgentModeDocument() {
     },
     markdown: {
       home: `${base}/index.md`,
+      gtm: `${base}/gtm.md`,
+      gtmKnowledgeMap: `${base}/gtm-knowledge-map.md`,
       about: `${base}/about.md`,
       developers: `${base}/developers.md`,
       auth: `${base}/auth.md`,

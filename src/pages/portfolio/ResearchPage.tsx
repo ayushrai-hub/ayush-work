@@ -28,6 +28,7 @@ export default function ResearchPage() {
           label="Research"
           title="Investigations"
           dek="Status is Note, Investigation, or Experiment. Treat claims cautiously."
+          tone="violet"
         />
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {research.map((r, index) => (

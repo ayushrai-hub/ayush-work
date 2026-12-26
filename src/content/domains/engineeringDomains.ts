@@ -50,7 +50,7 @@ function powUniverseChildren(
 }
 
 /** Layout chrome used for this domain. */
-export type DomainLayoutKind = "main-site" | "ai-microsite" | "pow-microsite";
+export type DomainLayoutKind = "main-site" | "ai-microsite" | "rl-microsite" | "pow-microsite";
 
 /** One engineering domain universe. */
 export interface EngineeringDomain {
@@ -128,6 +128,41 @@ export const engineeringDomains: readonly EngineeringDomain[] = [
     toneClass: "gtm-stage--intel",
     contentStatus:
       "Complete AiEngineeringLayout microsite. Untouched by DomainMicrositeLayout.",
+  },
+  {
+    id: "rl-environment-engineer",
+    short: "RL Env",
+    label: "RL Environment Engineer",
+    homePath: "/rl-environment-engineer",
+    layout: "rl-microsite",
+    brand: "Ayush Rai / RL Environment Engineer",
+    note: "Personal RL environment engineering command center: 7 stages, skills, tools, projects lab, workflows, 24-week roadmap, daily workspace, career readiness, and notes.",
+    nav: [
+      { to: "/rl-environment-engineer", label: "Overview", end: true },
+      { to: "/rl-environment-engineer/stages", label: "Stages" },
+      { to: "/rl-environment-engineer/skills", label: "Skills" },
+      { to: "/rl-environment-engineer/tools", label: "Tools" },
+      { to: "/rl-environment-engineer/projects", label: "Projects" },
+      { to: "/rl-environment-engineer/workflows", label: "Workflows" },
+      { to: "/rl-environment-engineer/roadmap", label: "Roadmap" },
+      { to: "/rl-environment-engineer/workspace", label: "Daily" },
+      { to: "/rl-environment-engineer/career", label: "Career" },
+      { to: "/rl-environment-engineer/notes", label: "Notes" },
+    ],
+    childPaths: [
+      "/rl-environment-engineer/stages",
+      "/rl-environment-engineer/skills",
+      "/rl-environment-engineer/tools",
+      "/rl-environment-engineer/projects",
+      "/rl-environment-engineer/workflows",
+      "/rl-environment-engineer/roadmap",
+      "/rl-environment-engineer/workspace",
+      "/rl-environment-engineer/career",
+      "/rl-environment-engineer/notes",
+    ],
+    toneClass: "gtm-stage--measure",
+    contentStatus:
+      "Complete RlEnvLayout microsite with localStorage persistence. Untouched by DomainMicrositeLayout.",
   },
   {
     id: "fde",

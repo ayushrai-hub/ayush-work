@@ -42,6 +42,7 @@ export default function RecognitionPage() {
           label="Recognition"
           title="Certificates & awards"
           dek="Featured first. Older items are in the archive below, no vanity strip."
+          tone="amber"
         />
 
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">

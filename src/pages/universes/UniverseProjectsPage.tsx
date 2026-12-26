@@ -21,7 +21,19 @@ import { person } from "../../content";
 import {
   EPISTEMIC_LABELS,
   getKnowledgeUniverse,
+  type UniverseTone,
 } from "../../content/universes/knowledgeUniverses";
+import type { ReadingSurfaceVariant } from "../../components/editorial/ReadingSurface";
+
+const UNIVERSE_HEADER_TONE: Record<UniverseTone, ReadingSurfaceVariant> = {
+  discovery: "blue",
+  intel: "violet",
+  agents: "green",
+  outbound: "warm",
+  business: "amber",
+  measure: "rose",
+  slate: "slate",
+};
 
 /** Extract universe slug from `/pov/<slug>/projects`. */
 function slugFromPath(pathname: string): string {
@@ -53,6 +65,7 @@ export default function UniverseProjectsPage() {
               title="Notes, Projects & Deep Dives"
               dek={`${universe.researchNotes.length} notes · ${universe.projectsAndExperiments.length} projects & experiments · ${universe.deepDives.length} deep dives.`}
               updated={universe.updatedAt}
+              tone={UNIVERSE_HEADER_TONE[universe.tone]}
             />
             <p className="mt-4 text-sm text-ink-muted">
               Universe home:{" "}

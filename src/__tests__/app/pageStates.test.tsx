@@ -127,8 +127,9 @@ describe("AgentView controls", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     setClipboard(writeText);
     renderAt("/about?agent=1");
+    const copyBtn = await screen.findByRole("button", { name: "Copy" });
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+      fireEvent.click(copyBtn);
     });
     expect(writeText).toHaveBeenCalledWith(markdown);
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
@@ -140,8 +141,9 @@ describe("AgentView controls", () => {
     const execCommand = vi.fn().mockReturnValue(true);
     Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
     renderAt("/about?agent=1");
+    const copyBtn = await screen.findByRole("button", { name: "Copy" });
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+      fireEvent.click(copyBtn);
     });
     expect(execCommand).toHaveBeenCalledWith("copy");
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
@@ -151,8 +153,9 @@ describe("AgentView controls", () => {
   it("selects the Markdown and names the shortcut when no copy method works", async () => {
     Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn().mockReturnValue(false) });
     renderAt("/about?agent=1");
+    const copyBtn = await screen.findByRole("button", { name: "Copy" });
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+      fireEvent.click(copyBtn);
     });
     expect(screen.getByRole("button", { name: /^Selected\. Press / })).toBeInTheDocument();
     expect(screen.getByText("Clipboard unavailable. The markdown text is selected.")).toBeInTheDocument();
@@ -160,7 +163,7 @@ describe("AgentView controls", () => {
     expect(document.querySelector("textarea[readonly]")).toBeNull();
   });
 
-  it("downloads the Markdown as the page's .md file", () => {
+  it("downloads the Markdown as the page's .md file", async () => {
     const createObjectURL = vi.fn().mockReturnValue("blob:about");
     Object.defineProperty(URL, "createObjectURL", { configurable: true, value: createObjectURL });
     Object.defineProperty(URL, "revokeObjectURL", { configurable: true, value: vi.fn() });
@@ -169,7 +172,7 @@ describe("AgentView controls", () => {
       expect(this.href).toBe("blob:about");
     });
     renderAt("/about?agent=1");
-    fireEvent.click(screen.getByRole("button", { name: "Download" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Download" }));
     expect(click).toHaveBeenCalledTimes(1);
     const blob = createObjectURL.mock.calls[0][0] as Blob;
     expect(blob.type).toBe("text/markdown;charset=utf-8");
@@ -178,7 +181,7 @@ describe("AgentView controls", () => {
 
   it("explains when a path has no Markdown twin and is not indexed", async () => {
     renderAt("/design-system?agent=1");
-    expect(screen.getByRole("heading", { name: "No agent view for this page" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "No agent view for this page" })).toBeInTheDocument();
     const notice = screen.getByText(/does not have a Markdown twin/);
     expect(within(notice).getByRole("link", { name: "llms.txt" })).toHaveAttribute("href", "/llms.txt");
     await waitFor(() => expect(robots()).toBe("noindex, follow"));

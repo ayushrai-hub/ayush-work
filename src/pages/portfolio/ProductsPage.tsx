@@ -38,6 +38,7 @@ export default function ProductsPage() {
           title="Things I build"
           dek="Three flagship products first. Earlier work stays in the catalog. Stages describe what exists, not a percent complete. Each card uses the site-wide Products & Projects presentation."
           updated={pageUpdatedAt("products")}
+          tone="blue"
         />
 
         <section aria-labelledby="featured-products">

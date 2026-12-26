@@ -23,6 +23,10 @@ import {
   experience,
   featuredProducts,
   gtmPortfolio,
+  GTM_KNOWLEDGE_MAP_PATH,
+  gtmKnowledgeDomains,
+  gtmKnowledgeMapMeta,
+  renderGtmKnowledgeMapBody,
   homeFeaturedProofs,
   homeGtm,
   howIWork,
@@ -108,6 +112,12 @@ import {
   knowledgeUniverses,
   renderKnowledgeUniverseMarkdown,
 } from "../../content/universes/knowledgeUniverses";
+import {
+  initialDevelopmentStages,
+  initialRlProjects,
+  rlEnvMeta,
+  rlEnvNavItems,
+} from "../../content/rl-env";
 import { canonicalUrl } from "../canonical";
 import { yearLabel } from "../format";
 import {
@@ -406,6 +416,22 @@ function buildPages(): AgentPage[] {
                 stage.approvalGate ? " (human approval before the next write)" : ""
               }`,
           )
+          .join("\n"),
+        "",
+        `## ${homeGtm.gtm2027Predictions.title}`,
+        "",
+        homeGtm.gtm2027Predictions.lead,
+        "",
+        homeGtm.gtm2027Predictions.closingBet,
+        "",
+        `Video: ${homeGtm.gtm2027Predictions.videoUrl}`,
+        "",
+        `## ${gtmKnowledgeMapMeta.title}`,
+        "",
+        `${gtmKnowledgeMapMeta.subtitle}. ${gtmKnowledgeMapMeta.dek} Full reference: [${gtmKnowledgeMapMeta.title}](${GTM_KNOWLEDGE_MAP_PATH}.md).`,
+        "",
+        gtmKnowledgeDomains
+          .map((domain) => `- **${domain.number} ${domain.title}**: ${domain.summary}`)
           .join("\n"),
         "",
         "## Featured GTM systems",
@@ -973,6 +999,15 @@ function buildPages(): AgentPage[] {
   pages.push(doc("/gtm", "GTM engineering", gtmPortfolio.description, renderGtmBody()));
 
   pages.push(
+    doc(
+      GTM_KNOWLEDGE_MAP_PATH,
+      gtmKnowledgeMapMeta.title,
+      gtmKnowledgeMapMeta.description,
+      renderGtmKnowledgeMapBody(),
+    ),
+  );
+
+  pages.push(
     doc(howIWork.path, howIWork.title, howIWork.description, renderHowIWorkBody()),
   );
 
@@ -994,6 +1029,33 @@ function buildPages(): AgentPage[] {
   );
 
   pages.push(doc(POW_PATH, powIndexTitle, powIndexDescription, renderPowIndexBody()));
+
+  pages.push(
+    doc(
+      rlEnvMeta.path,
+      rlEnvMeta.name,
+      rlEnvMeta.tagline,
+      [
+        rlEnvMeta.description,
+        "",
+        `Long-term career objective: ${rlEnvMeta.careerObjective}`,
+        "",
+        "## Workspace sections",
+        "",
+        ...rlEnvNavItems.map((item) => `- [${item.label}](${item.to})`),
+        "",
+        "## Development stages",
+        "",
+        ...initialDevelopmentStages.map((s) => `- Stage ${s.number}: ${s.title} — ${s.overview}`),
+        "",
+        "## Projects lab",
+        "",
+        ...initialRlProjects.map(
+          (p) => `- [${p.title}](${rlEnvMeta.path}/projects/${p.slug}) (${p.status}): ${p.overview}`,
+        ),
+      ].join("\n"),
+    ),
+  );
 
   for (const universe of knowledgeUniverses) {
     pages.push(
@@ -1336,7 +1398,9 @@ export function renderLlmsTxt(): string {
     `- [How I work](${abs("/how-i-work.md")}): rapid learning approach, reading habits, business and UX instincts, high-agency teamwork, feedback loops, and live work media slots.`,
     `- [Experience](${abs("/experience.md")})`,
     `- [GTM engineering](${abs("/gtm.md")}): revenue data pipelines, scoring, and what is built versus still being learned.`,
+    `- [The GTM knowledge map](${abs("/gtm-knowledge-map.md")}): 12 GTM domains organized from business fundamentals to technical execution.`,
     `- [POW](${abs("/pow.md")}): the proof-of-work pages for the roles this site addresses.`,
+    `- [RL Environment Engineer](${abs("/rl-environment-engineer.md")}): ${rlEnvMeta.tagline}`,
     `- [Forward deployed engineering](${abs("/pow/fde.md")}): FDE skill tables, shipped AI and data systems, experience, and link to the RELAY proof-of-work deep dive.`,
     `- [RELAY proof of work](${abs("/pow/fde/relay.md")}): a personal proof of work for the proposed RELAY customer-operations workflow. Not a customer deployment.`,
     `- [Product management proof of work](${abs("/pow/product-management.md")}): a RevenueRoles case study that separates the live product from hypotheses and unmeasured outcomes.`,

@@ -29,6 +29,7 @@ export default function LeadershipPage() {
           label="Leadership"
           title="Community & extracurriculars"
           dek="Grounded roles only. Inflated claims stay off this page."
+          tone="warm"
         />
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {leadership.map((item, index) => {

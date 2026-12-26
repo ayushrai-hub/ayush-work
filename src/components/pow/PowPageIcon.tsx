@@ -14,6 +14,7 @@ import {
   Bot,
   BrainCircuit,
   Cloud,
+  Cpu,
   Database,
   FlaskConical,
   Gauge,
@@ -42,6 +43,8 @@ export default function PowPageIcon({
       return <TrendingUp className={className} aria-hidden="true" />;
     case "/ai-engineering":
       return <BrainCircuit className={className} aria-hidden="true" />;
+    case "/rl-environment-engineer":
+      return <Cpu className={className} aria-hidden="true" />;
     case "/pow/fde":
       return <Terminal className={className} aria-hidden="true" />;
     case "/pow/product-management":

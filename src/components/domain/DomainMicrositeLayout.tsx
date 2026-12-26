@@ -9,21 +9,23 @@
  * - App.tsx parent for /pow/* role routes (not /pow index)
  * - DomainHeader, DomainFooter, DomainHomeExtras
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useMemo, useState } from "react";
 import { Outlet, useLocation, useSearchParams } from "react-router-dom";
 import ErrorBoundary from "../layout/ErrorBoundary";
 import SkipLink from "../site/SkipLink";
 import SearchDialog from "../site/SearchDialog";
-import AgentView from "../site/AgentView";
 import PortfolioWebMcp from "../site/PortfolioWebMcp";
 import ScrollManager from "../site/ScrollManager";
 import DomainHeader from "./DomainHeader";
 import DomainFooter from "./DomainFooter";
 import DomainHomeExtras from "./DomainHomeExtras";
+import { useSearchShortcuts } from "../../hooks/useSearchShortcuts";
 import {
   getDomainByPathname,
   type EngineeringDomain,
 } from "../../content/domains/engineeringDomains";
+
+const AgentView = lazy(() => import("../site/AgentView"));
 
 /** Fallback when a /pow/* path is not in the registry. */
 const FALLBACK_DOMAIN: EngineeringDomain = {
@@ -60,30 +62,7 @@ export default function DomainMicrositeLayout() {
     domain.id !== "pow-fallback" &&
     pathNorm === domain.homePath;
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const tag = target?.tagName;
-      const editable =
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        tag === "SELECT" ||
-        target?.isContentEditable;
-
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen(true);
-        return;
-      }
-
-      if (e.key === "/" && !editable && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  useSearchShortcuts(openSearch);
 
   return (
     <div className="flex min-h-screen flex-col text-ink">
@@ -93,7 +72,15 @@ export default function DomainMicrositeLayout() {
       <main id="main" className="flex-1">
         <ErrorBoundary resetKey={`${location.pathname}${location.search}`}>
           {agentView ? (
-            <AgentView />
+            <Suspense
+              fallback={
+                <div className="site-shell py-24" role="status" aria-live="polite">
+                  <p className="text-sm text-ink-faint">Loading agent view…</p>
+                </div>
+              }
+            >
+              <AgentView />
+            </Suspense>
           ) : (
             <>
               <Outlet />

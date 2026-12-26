@@ -26,20 +26,23 @@ export default function NotFoundPage() {
         noIndex
       />
       <div className="site-shell page-section min-h-[50vh] flex flex-col justify-center">
-        <h1 className="font-display text-3xl md:text-4xl text-ink">
-          This page does not exist yet.
-        </h1>
-        <p className="mt-2 text-sm text-ink-faint">
-          404 not found
-        </p>
-        <p className="mt-4 text-lg text-ink-muted italic max-w-measure">
-          That happens to ideas too.
-        </p>
-        <p className="mt-8">
-          <Link to="/" className="btn-primary">
-            Go home
-          </Link>
-        </p>
+        <div className="tint-band tint-band--warm max-w-measure">
+          <p className="label text-accent">404 not found</p>
+          <h1 className="mt-2 font-display text-3xl md:text-4xl text-ink">
+            This page does not exist yet.
+          </h1>
+          <p className="mt-4 text-lg text-ink-muted italic">
+            That happens to ideas too.
+          </p>
+          <p className="mt-8 flex flex-wrap gap-3">
+            <Link to="/" className="btn-primary">
+              Go home
+            </Link>
+            <Link to="/pow" className="btn-secondary">
+              Explore all universes
+            </Link>
+          </p>
+        </div>
       </div>
     </>
   );

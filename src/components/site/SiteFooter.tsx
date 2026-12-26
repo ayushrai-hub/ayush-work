@@ -31,6 +31,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
     title: "Work",
     links: [
       { label: "GTM", to: "/gtm" },
+      { label: "GTM Knowledge Map", to: "/gtm-knowledge-map" },
       { label: "GTM & RevOps", to: "/gtm-revops" },
       { label: "Products", to: "/products" },
       { label: "Projects", to: "/projects" },
@@ -128,7 +129,7 @@ function FooterNavLink({ link }: { link: FooterLink }) {
 /** Footer rendered on every route. */
 export default function SiteFooter() {
   return (
-    <footer className="site-footer mt-auto">
+    <footer className="site-footer site-footer--green mt-auto">
       <div className="site-footer__wash" aria-hidden="true" />
       <div className="site-shell site-footer__inner">
         <nav className="site-footer__nav" aria-label="Footer">

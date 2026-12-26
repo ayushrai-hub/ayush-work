@@ -22,6 +22,7 @@ import RoleSelector from "../../components/site/RoleSelector";
 import ContactCta from "../../components/site/ContactCta";
 import AgentTerminal from "../../components/home/AgentTerminal";
 import GtmArchitecture from "../../components/home/GtmArchitecture";
+import GtmKnowledgeMapTeaser from "../../components/home/GtmKnowledgeMapTeaser";
 import ToolsTeaser from "../../components/home/ToolsTeaser";
 import JobIntelShowcase from "../../components/home/JobIntelShowcase";
 import FeaturedGtmProjects from "../../components/home/FeaturedGtmProjects";
@@ -110,6 +111,9 @@ export default function HomePage() {
                   <Link to="/gtm" className="btn btn-gtm">
                     GTM engineering
                   </Link>
+                  <Link to="/gtm-knowledge-map" className="btn btn-gtm">
+                    GTM knowledge map
+                  </Link>
                   <Link to="/ai-engineering" className="btn btn-ai">
                     AI Engineering
                   </Link>
@@ -183,6 +187,77 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section
+        id="gtm-2027"
+        className="site-shell page-section border-t border-rule scroll-mt-20"
+        aria-labelledby="gtm-2027-heading"
+      >
+        <p className="font-mono text-xs tracking-wide text-ink-muted">
+          {homeGtm.gtm2027Predictions.eyebrow}
+        </p>
+        <h2
+          id="gtm-2027-heading"
+          className="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl"
+        >
+          {homeGtm.gtm2027Predictions.title}
+        </h2>
+
+        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="min-w-0">
+            <VideoEmbed
+              url={homeGtm.gtm2027Predictions.videoUrl}
+              title={homeGtm.gtm2027Predictions.videoTitle}
+              thumbnailSrc={homeGtm.gtm2027Predictions.thumbnailSrc}
+              caption={homeGtm.gtm2027Predictions.caption}
+              slot="gtm-2027-predictions"
+              inline
+              posterBeforePlay
+              className="mt-0 max-w-none"
+            />
+            <p className="mt-3 text-xs font-mono text-ink-muted">
+              <a
+                href={homeGtm.gtm2027Predictions.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-action"
+              >
+                Open video in Google Drive ↗
+              </a>
+            </p>
+          </div>
+
+          <ReadingSurface variant="neutral" rail flush>
+            <div className="space-y-4 text-sm leading-relaxed text-ink sm:text-base">
+              <p className="font-medium text-ink">
+                {homeGtm.gtm2027Predictions.lead}
+              </p>
+              {homeGtm.gtm2027Predictions.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)} className="text-ink/90">
+                  {paragraph}
+                </p>
+              ))}
+              <p className="border-t border-rule pt-4 font-display text-lg font-semibold text-ink">
+                {homeGtm.gtm2027Predictions.closingBet}
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs text-ink-muted">
+                <span>Mentioned:</span>
+                {homeGtm.gtm2027Predictions.references.map((ref) => (
+                  <a
+                    key={ref.label}
+                    href={ref.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-action"
+                  >
+                    {ref.label} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+          </ReadingSurface>
+        </div>
+      </section>
+
       <GtmArchitecture />
 
       {architectureLoom && (
@@ -202,6 +277,7 @@ export default function HomePage() {
         </section>
       )}
 
+      <GtmKnowledgeMapTeaser />
       <ToolsTeaser />
       <JobIntelShowcase />
       <FeaturedGtmProjects />

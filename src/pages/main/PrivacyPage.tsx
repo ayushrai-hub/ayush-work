@@ -33,6 +33,7 @@ export default function PrivacyPage() {
           title="Privacy"
           dek="What this site collects, who processes it, and how to ask about it."
           updated={pageUpdatedAt("privacy")}
+          tone="slate"
         />
         {privacySections.map((section) => (
           <section key={section.heading} className="mt-10">

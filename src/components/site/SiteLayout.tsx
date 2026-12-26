@@ -15,16 +15,18 @@
  * - Renders ScrollManager, SkipLink, SiteHeader, SiteFooter, SearchDialog, AgentView,
  *   PortfolioWebMcp, and components/layout/ErrorBoundary
  */
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useState } from "react";
 import { Outlet, useLocation, useSearchParams } from "react-router-dom";
 import ErrorBoundary from "../layout/ErrorBoundary";
 import SkipLink from "./SkipLink";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import SearchDialog from "./SearchDialog";
-import AgentView from "./AgentView";
 import PortfolioWebMcp from "./PortfolioWebMcp";
 import ScrollManager from "./ScrollManager";
+import { useSearchShortcuts } from "../../hooks/useSearchShortcuts";
+
+const AgentView = lazy(() => import("./AgentView"));
 
 /** Layout route component; `searchOpen` is the SearchDialog state, `agentView` mirrors `?agent=1`. */
 export default function SiteLayout() {
@@ -35,30 +37,7 @@ export default function SiteLayout() {
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const tag = target?.tagName;
-      const editable =
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        tag === "SELECT" ||
-        target?.isContentEditable;
-
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen(true);
-        return;
-      }
-
-      if (e.key === "/" && !editable && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  useSearchShortcuts(openSearch);
 
   return (
     <div className="flex min-h-screen flex-col text-ink">
@@ -67,7 +46,19 @@ export default function SiteLayout() {
       <SiteHeader onOpenSearch={openSearch} />
       <main id="main" className="flex-1">
         <ErrorBoundary resetKey={`${location.pathname}${location.search}`}>
-          {agentView ? <AgentView /> : <Outlet />}
+          {agentView ? (
+            <Suspense
+              fallback={
+                <div className="site-shell py-24" role="status" aria-live="polite">
+                  <p className="text-sm text-ink-faint">Loading agent view…</p>
+                </div>
+              }
+            >
+              <AgentView />
+            </Suspense>
+          ) : (
+            <Outlet />
+          )}
         </ErrorBoundary>
       </main>
       <SiteFooter />

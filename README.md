@@ -1,126 +1,106 @@
-# Ayush Rai — AI Engineer × Revenue × GTM
+# Ayush Rai — GTM × Revenue Systems × Agentic AI
 
-Production source for **[www.ayushrai.site](https://www.ayushrai.site)** — the technical portfolio, GTM & revenue systems showcase, interactive proof-of-work (POW) workbenches, REST API, and MCP servers for **Ayush Rai**.
+Production source for **[www.ayushrai.site](https://www.ayushrai.site)** — the personal portfolio, GTM & revenue systems showcase, GTM knowledge map, AI Engineering microsite, RL Environment Engineer workspace, interactive Proof-of-Work (POW) labs, 13 Personal Knowledge Universes (`/pov/*`), REST API, and MCP servers for **Ayush Rai**.
 
-Every public fact lives in `src/content/` as typed TypeScript records. Human HTML pages, Markdown twins (`/*.md`), `llms.txt`, `llms-full.txt`, lexical search (`/api/v1/search`, `/ask`), REST endpoints (`/api/v1/projects`), and MCP servers (`/api/mcp`, `/api/mcp/docs`) read from that single source of truth.
+Every public fact lives in `src/content/` as typed TypeScript records. Human HTML pages, Markdown twins (`/*.md`), `llms.txt`, `llms-full.txt`, lexical search (`/api/v1/search`, `/ask`, on-site command search), REST endpoints (`/api/v1/projects`), Schema Feeds (`/feeds/portfolio.jsonl`), and MCP servers (`/api/mcp`, `/api/mcp/docs`) all read from that single source of truth.
 
 ---
 
-## Positioning & Core Systems
+## Positioning & Universes
 
-**AI Engineer × Revenue × GTM** — building AI systems for evaluation, revenue operations, and deterministic execution where language models propose and tested code decides what is allowed to persist.
+The site is organized as one cohesive portfolio with dedicated spaces that share a single Editorial Ledger design system (`src/tokens.css` + `src/index.css`):
 
-### GTM & Revenue Systems (`/gtm`, `/gtm-revops`, `/pow/revops-engineering`)
-1. **RevenueRoles** ([`ayushrai-hub/RevenueRoles`](https://github.com/ayushrai-hub/RevenueRoles) · [revenueroles.in](https://revenueroles.in)) — ATS job discovery (Greenhouse, Lever, Ashby, RemoteOK) and Python FastAPI classification pipeline that categorizes technical revenue postings (GTM Engineer, RevOps Engineer, Forward Deployed Engineer) by the work described rather than title.
-2. **GTM-Strato (ICP Finder)** ([`ayushrai-hub/GTM-Strato`](https://github.com/ayushrai-hub/GTM-Strato)) — SSRF-hardened company website extractor, NVIDIA Build inference separating `[Website fact]` from `[Hypothesis]`, deterministic 100-point ICP fit scorer, and prospecting filter generator for Apollo.io, LinkedIn Sales Navigator, and Clay.
-3. **Revenue Intelligence Engine** ([`ayushrai-hub/REVENUE-INTELLIGENCE-ENGINE`](https://github.com/ayushrai-hub/REVENUE-INTELLIGENCE-ENGINE) · [revopy.vercel.app](https://revopy.vercel.app)) — Six-stage Python/FastAPI and Next.js GTM pipeline: ICP configuration, 100-point deterministic scoring, buying-signal detection, temperature-0 account research with deterministic fallback, human approval queue, and gated CRM export.
-4. **Relationship Intelligence Engine** ([`ayushrai-hub/RELATIONSHIP-INTELLIGENCE-ENGINE`](https://github.com/ayushrai-hub/RELATIONSHIP-INTELLIGENCE-ENGINE)) — TypeScript/Node and PGlite public-source intelligence pipeline wrapping every extracted field in provenance (`value`, `source`, `sourceUrl`, `retrievedAt`, `confidence`, `verificationStatus`).
-5. **AIworks Lead Research & Qualification Pipeline** ([`ayushrai-hub/leads`](https://github.com/ayushrai-hub/leads)) — Zero-dependency Python qualification CLI + SQLite store enforcing mandatory per-field source URLs, direct-phone rules, pre-run database backups, and cross-run identity deduplication.
-6. **SpiderWeb** ([`ayushrai-hub/spiderWeb`](https://github.com/ayushrai-hub/spiderWeb)) — Next.js, PostgreSQL, and Redis personal relationship graph with two-stage LinkedIn CSV archive detection and entity resolution.
-7. **MailU** ([`ayushrai-hub/Mailu`](https://github.com/ayushrai-hub/Mailu)) — Local FastAPI, React, ChromaDB, and Ollama email intelligence and RAG workspace.
-
-### Flagship Products (`/products`)
-- **The Open Framework** ([`ayushrai-hub/the-open-framework`](https://github.com/ayushrai-hub/the-open-framework)) — Civil-society discovery and consent-scoped verification concept (Vite + React prototype).
-- **AGENYRA** ([`ayushrai-hub/AGENYRA_product`](https://github.com/ayushrai-hub/AGENYRA_product) · [agenyra.space](https://agenyra.space)) — Structured representation layer for AI products (Next.js 16 + Supabase).
-- **MedVoice** ([`ayushrai-hub/MedVoiceERP`](https://github.com/ayushrai-hub/MedVoiceERP)) — Voice-assisted pharmaceutical wholesale billing where speech proposes candidate lines and deterministic code computes GST in integer paise and enforces human confirmation.
+| Space / Universe | Routes | Purpose |
+| --- | --- | --- |
+| **Main Portfolio & GTM** | `/`, `/gtm`, `/gtm-knowledge-map`, `/skills-and-tools`, `/who-is-ayush`, `/how-i-work`, `/about`, `/work`, `/products`, `/projects`, `/gallery`, `/contact` | Primary identity (`GTM × Revenue Systems × Agentic AI`), 12-domain GTM Knowledge Map, GTM architecture, shipped revenue systems, and personal archive. |
+| **AI Engineering Microsite** | `/ai-engineering`, `/ai-engineering/about`, `/ai-engineering/experience`, `/ai-engineering/skills`, plus domain dossiers | Dedicated hiring-focused AI Engineering showcase (LLM evaluation, RLHF, agents, retrieval, human-gated systems). |
+| **RL Environment Engineer** | `/rl-environment-engineer/*` (overview, stages, skills, tools, projects, workflows, roadmap, workspace, career, notes) | Interactive RL environment engineering curriculum, project workspaces, workflows, and reference notes. |
+| **Proof-of-Work Spaces (`/pow`)** | `/pow` index + 11 role microsites (`/pow/revops-engineering`, `/pow/agentic-ai`, `/pow/fde`, `/pow/fde/relay`, `/pow/founding-engineer`, `/pow/product-management`, `/pow/ai-benchmark`, `/pow/ai-research-engineering`, `/pow/ml-engineer`, `/pow/ai-data-scientist`, `/pow/devops-engineer`, `/pow/cloud-engineer`) | Interactive local engineering workbenches (REVFLOW, ORBIT, RELAY, EVALFORGE, BUILDLOG, Insight Lab) with dedicated About/Skills/Projects satellites. |
+| **Personal Knowledge Universes (`/pov/*`)** | 13 topic universes (`finance`, `ai`, `systems`, etc.) with Home, About, Topics, and Projects satellites | Structured personal learning universes accessible via the header **Others** menu. |
+| **Domain Dossiers** | `/gtm-revops`, `/software-engineering`, `/software-services`, `/experience`, `/open-source` | Evidence-backed technical dossiers and service documentation. |
+| **Developers & Agent Surfaces** | `/developers`, `/pricing`, `/sandbox`, `/privacy`, `/design-system` (`noindex`) | OpenAPI 3.1, MCP Server Cards, ARD v0.91, A2A, sandbox API docs, and design tokens specimen. |
 
 ---
 
 ## Tech Stack
 
-- **Frontend**: Vite 7, React 18, TypeScript, React Router v7 (lazy routes), Tailwind CSS with editorial design tokens
-- **SEO & Structured Data**: `react-helmet-async`, Schema.org JSON-LD (`WebSite`, `Person`, `ProfilePage`, `CreativeWork`, `BreadcrumbList`, `Service`, `FAQPage`), Schema Feed (`/feeds/portfolio.jsonl`)
-- **Build & Prerender**: Static SSR prerendering of all 80 public routes (`scripts/prerender.mjs`) + esbuild serverless bundling for Vercel Node ESM (`scripts/bundle-api.mjs`)
+- **Frontend**: Vite 7, React 18, TypeScript, React Router v7 (lazy-loaded pages and microsite layouts), Tailwind CSS with centralized semantic design tokens (`src/tokens.css`)
+- **Design System**: Editorial Ledger (light warm technical-paper & solid charcoal dark mode with synchronous anti-FOUC theme bootstrap in `index.html`, `Source Serif 4`, `Source Sans 3`, `IBM Plex Mono`, per-universe colored footers `.site-footer--*`, `.tint-band--*` / `ReadingSurface` semantic color surfaces on every page, `.gtm-stage` tinted rails, WCAG 2.2 AA contrast & `prefers-reduced-motion` support)
+- **SEO, AEO & GEO**: `react-helmet-async`, canonical URLs, Open Graph & Twitter cards, automatic `BreadcrumbList` JSON-LD on every non-root page, `WebSite`, `Person`, `ProfilePage`, `CreativeWork`, `ItemList`/`DefinedTerm` (GTM Knowledge Map), `Service`, `FAQPage`, Schema Feed (`/feeds/portfolio.jsonl`), `sitemap.xml`, `robots.txt`, and `llms.txt`
+- **Build & Prerender**: Static SSR prerendering of **217 public routes** (`scripts/prerender.mjs`) + esbuild serverless bundling for Vercel Node ESM (`scripts/bundle-api.mjs`)
 - **Edge & Serverless**: Self-contained Vercel Edge Middleware (`middleware.ts`) + serverless API endpoints (`api/*.ts`)
-- **Agent Protocol Layer**: `@modelcontextprotocol/sdk` (Portfolio MCP + Docs MCP over stateless Streamable HTTP and stdio), OpenAPI 3.1 (`/openapi.json`), ARD v0.91 (`/.well-known/ard.json`), RFC 9727 API Catalog (`/.well-known/api-catalog`), WebMCP (`/webmcp.js`)
-- **Telemetry**: `@vercel/analytics` and `@vercel/speed-insights`
-- **Testing**: Vitest + React Testing Library (34 suites, 242 tests, V8 coverage gates) and Playwright Chromium E2E (15 specs)
+- **Agent Protocol Layer**: `@modelcontextprotocol/sdk` (Portfolio MCP + Docs MCP over stateless Streamable HTTP and stdio), OpenAPI 3.1 (`/openapi.json`), ARD v0.91 (`/.well-known/ard.json`), RFC 9727 API Catalog (`/.well-known/api-catalog`), A2A (`/.well-known/agent-card.json`, `POST /api/a2a`), WebMCP (`/webmcp.js`)
+- **Testing**: Vitest + React Testing Library + `jest-axe` (50+ test suites, 313+ tests, V8 coverage gates) and Playwright Chromium E2E (`e2e/`)
 
-Node `^20.19.0 || >=22.12.0` (CI runs on Ubuntu 24.04 with Node 22).
-
----
-
-## Quick Start
-
-```bash
-npm install
-npm run dev          # http://localhost:5173 (serves SPA, /api/*, *.md twins, llms.txt, and .well-known/*)
-```
-
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start Vite dev server with the agent middleware plugin (`src/lib/agent/vitePlugin.ts`). |
-| `npm run build` | Build client bundle, build SSR bundle (`dist-server/`), prerender 80 HTML routes + Markdown twins + OpenAPI + feeds (`scripts/prerender.mjs`), and bundle `api/*.ts` on Vercel (`scripts/bundle-api.mjs`). |
-| `npm run preview` | Preview the production `dist/` directory locally. |
-| `npm run lint` | Run ESLint across the repository (`eslint.config.js`). |
-| `npm run typecheck` | Run TypeScript project references (`tsc -b`). |
-| `npx vitest run` | Run all 34 Vitest unit and integration test suites. |
-| `npm run test:coverage` | Run Vitest with V8 coverage enforcement (`95%` lines/statements, `87%` branches, `91%` functions). |
-| `npm run test:e2e` | Run Playwright Chromium end-to-end tests (`e2e/site.spec.ts`, `e2e/agent-readiness.spec.ts`). |
-| `npm run mcp` | Start the portfolio MCP server over stdio (`mcp/server.ts`). |
+Node `^20.19.0 || >=22.12.0`.
 
 ---
 
-## Repository Architecture
+## Directory Structure
 
 | Path | Responsibility |
 | --- | --- |
-| `src/content/` | Single source of truth for identity (`person.ts`, `practice.ts`), GTM portfolio (`gtm.ts`), products (`products.ts`), case studies (`work.ts`), projects (`projects.ts`), domain dossiers (`domains.ts`), visual artifacts & replacement slots (`visuals.ts`), and interactive POW simulations (`revopsPow.ts`, `agenticPow.ts`, `fde.ts`, `foundingEngineer.ts`, `benchmarkEngineering.ts`, `productManagementPow.ts`, `aiResearchPow.ts`, `mlEngineerPow.ts`, `devopsPow.ts`). |
-| `src/pages/` | Route components lazy-loaded from `src/App.tsx`. |
-| `src/components/editorial/` | Reusable editorial and visual components: `PageHeader`, `SectionHeading`, `Prose`, `WorkRow`, `MetaList`, `MediaFigure`, `MediaGallery`, `VideoEmbed` (Loom/YouTube + replacement slots), `UpdatedMeta`. |
-| `src/components/pow/` & `src/components/orbit/` & `src/components/benchmark/` | Interactive local engineering workbenches (REVFLOW RevOps simulation, ORBIT agent runtime, LLM evaluation benchmark lab, FDE triage, Founding Engineer workbench, Cloud/DevOps/Data Science/ML labs). |
-| `src/components/site/` | Layout shell, navigation (`SiteHeader`, `SiteFooter`), command search (`SearchDialog`), SEO (`PageSEO`), Markdown agent drawer (`AgentViewBar`), audience selector (`RoleSelector`), WebMCP (`PortfolioWebMcp`). |
-| `src/lib/agent/` | Markdown twin generator (`markdown.ts`), lexical search (`search.ts`), REST handlers (`http.ts`), Portfolio MCP (`mcpServer.ts`, `mcpCard.ts`), Docs MCP (`docsMcp.ts`, `docsMcpCard.ts`), OpenAPI (`openapi.ts`), ARD & discovery surfaces (`surfaces.ts`). |
-| `api/` | Serverless endpoints for Vercel/Node: `search.ts`, `projects.ts`, `compare.ts`, `batch.ts`, `ask.ts`, `mcp.ts`, `mcp-card.ts`, `docs-mcp.ts`, `docs-mcp-card.ts`, `api-catalog.ts`, `ai-catalog.ts`, `ard.ts`, `send-email.ts`. |
-| `middleware.ts` | Zero-import Vercel Edge Middleware handling `Accept: text/markdown` content negotiation, `/?mode=agent`, and JSON 404s for unknown `/api/*` paths. |
-| `scripts/prerender.mjs` | Build-time static HTML prerenderer, Markdown twin emitter, `llms.txt` / `llms-full.txt` builder, and `sitemap.xml` generator. |
-| `scripts/bundle-api.mjs` | Bundles `api/*.ts` with esbuild during Vercel builds so Node ESM resolves local imports without runtime module errors. |
+| `src/content/core/` | Identity (`person.ts`, `practice.ts`), freshness (`siteMeta.ts`), search index (`searchIndex.ts`), shared types, visuals, and universal project adapters. |
+| `src/content/domains/` | GTM showcase (`gtm.ts`), 12-domain GTM Knowledge Map (`gtmKnowledgeMap.ts`), homepage GTM data (`homeGtm.ts`), AI Engineering microsite, and domain dossiers. |
+| `src/content/portfolio/` | Products, projects, case studies (`work.ts`), research, writing, notes, gallery, timeline, experience, and `howIWork.ts`. |
+| `src/content/pow/` | Proof-of-Work microsite records and interactive workbench fixtures. |
+| `src/content/rl-env/` | RL Environment Engineer stages, skills, tools, workflows, and projects. |
+| `src/content/universes/` | 13 Personal Knowledge Universes (`/pov/*`). |
+| `src/components/site/` | Global shell (`SiteLayout`, `SiteHeader`, `SiteFooter`), modal search (`SearchDialog`), `PageSEO`, lazy-loaded `AgentView`, `PortfolioWebMcp`. |
+| `src/components/editorial/` | Reusable editorial primitives (`PageHeader`, `SectionHeading`, `ReadingSurface`, `Prose`, `VideoEmbed`, `MediaGallery`, `MediaFrame`, `PortraitFrame`). |
+| `src/components/gtm/` & `src/components/home/` | GTM Knowledge Map (`GtmKnowledgeMap`), GTM Architecture, homepage teasers, featured GTM projects, and agent terminal. |
+| `src/components/pow/`, `ai-engineering/`, `domain/`, `knowledge/`, `rl-env/` | Universe-specific chrome and interactive engineering workbenches. |
+| `src/lib/agent/` | Markdown twin generator (`markdown.ts`), lexical search (`search.ts`), REST handlers (`http.ts`), Portfolio & Docs MCP servers, OpenAPI, Schema Feed (`schemaFeed.ts`), and `agentMode.ts`. |
+| `src/lib/structuredData.ts` | Shared Schema.org JSON-LD builders (`websiteNode`, `personNode`, `breadcrumbListNode`, `gtmKnowledgeMapNode`, `workNode`, `productNode`). |
+| `api/` | Serverless Vercel/Node endpoints (`search`, `projects`, `batch`, `ask`, `mcp`, `mcp-docs`, `a2a`, `agent-auth`, `send-email`, discovery cards). |
+| `scripts/` | Static SSR prerenderer (`prerender.mjs`) and Vercel API bundler (`bundle-api.mjs`). |
 | `packages/cli/` | Zero-dependency Node CLI (`node packages/cli/bin/ayushrai.mjs search gtm`) over `/api/v1`. |
 
 ---
 
-## Public Routes
+## Search & Indexing Architecture
 
-| Route Group | Paths |
-| --- | --- |
-| **Core & GTM** | `/`, `/gtm`, `/about`, `/now`, `/resume`, `/timeline`, `/contact` |
-| **Work, Products & Projects** | `/work`, `/work/:slug`, `/products`, `/products/:slug`, `/products/:slug/log`, `/projects` |
-| **Domain Dossiers** | `/gtm-revops`, `/ai-engineering`, `/ai-engineering/llm-evaluation`, `/ai-engineering/rlhf`, `/ai-engineering/llm-systems`, `/ai-engineering/agents`, `/ai-engineering/rag`, `/software-engineering`, `/software-services`, `/experience`, `/open-source` |
-| **Proof of Work (`/pow`)** | `/pow`, `/pow/revops-engineering`, `/pow/agentic-ai`, `/pow/fde`, `/pow/founding-engineer`, `/pow/product-management`, `/pow/ai-benchmark`, `/pow/ai-research-engineering`, `/pow/ml-engineer`, `/pow/ai-data-scientist`, `/pow/devops-engineer`, `/pow/cloud-engineer` |
-| **Research, Writing & Context** | `/research`, `/research/:slug`, `/writing`, `/writing/:slug`, `/notes`, `/notes/:slug`, `/ideas`, `/principles`, `/uses`, `/education`, `/leadership`, `/recognition`, `/elsewhere`, `/archive`, `/privacy` |
-| **Developers & Specs** | `/developers`, `/design-system` (`noindex`) |
-
-Appending `?agent=1` to any route opens the on-site Markdown Agent View. Appending `.md` (or sending `Accept: text/markdown`) returns the raw Markdown twin.
+- **Single shared index**: `src/content/core/searchIndex.ts` indexes pages, case studies, products, projects, research, notes, writing, capabilities, RL-Env, POW spaces, Knowledge Universes, and all 12 GTM Knowledge Map domains + topics.
+- **Lexical ranking (`src/lib/agent/search.ts`)**: Ranks exact title (100) → title phrase (80) → tag/type phrase (50) → all multi-word tokens in title (35) → all multi-word tokens across fields (25) → summary phrase (20) → canonical alias expansion (15, e.g., `k8s`, `rag`, `rlhf`, `revops`, `fde`, `pm`, `ml`, `rl`, `llm`), preserving content order on ties.
+- **Surfaces**: The same `searchPortfolio` / `searchPayload` engine powers the keyboard-accessible `SearchDialog` (`/` or `⌘K`/`Ctrl+K` with type filter pills and highlighted match terms), `GET /api/v1/search`, `POST /ask`, `POST /api/a2a`, MCP `search_portfolio` / `search_docs`, and WebMCP `search_portfolio_projects`.
 
 ---
 
-## Agent & API Surfaces
+## Performance Strategy
 
-- **Markdown Twins**: Every page has a `<path>.md` twin (e.g., `/index.md`, `/gtm.md`, `/work/gtm-strato.md`).
-- **Discovery Indexes**: `/llms.txt`, `/llms-full.txt`, `/.well-known/ard.json`, `/.well-known/api-catalog`, `/.well-known/ai-catalog.json`, `/openapi.json`, `/AGENTS.md`, `/SKILL.md`, `/?mode=agent`.
-- **REST API (`/api/v1/*` and `/api/sandbox/v1/*`)**:
-  - `GET /api/v1/search?q=<query>&type=<type>&limit=<1..20>`
-  - `GET /api/v1/projects` (cursor-paginated)
-  - `GET /api/v1/projects/{slug}`
-  - `GET /api/v1/compare?slugs=a,b`
-  - `POST /api/v1/batch` (up to 8 read operations per call)
-  - `POST /ask` (NLWeb-shaped lexical search with optional SSE streaming)
-- **MCP Servers**:
-  - **Portfolio MCP (`POST /api/mcp`)**: `list_projects`, `get_project`, `compare_projects`, `search_portfolio` (Server Card at `GET /api/mcp/server-card`).
-  - **Docs MCP (`POST /api/mcp/docs`)**: `list_pages`, `get_page`, `search_docs` (Server Card at `GET /api/mcp/docs/server-card`).
+- **Static SSR prerendering**: All 217 routes ship as complete static HTML with metadata, headings, and JSON-LD before JavaScript hydrates.
+- **Route & layout code-splitting**: All pages, all 4 microsite layouts (`AiEngineeringLayout`, `DomainMicrositeLayout`, `KnowledgeUniverseLayout`, `RlEnvLayout`), and `AgentView` (`?agent=1`) across every layout are lazy-loaded so visitors on `/` do not download unrelated universes or the full Markdown generator. Global search shortcuts (`/` and `⌘K`/`Ctrl+K`) are shared via `src/hooks/useSearchShortcuts.ts`.
+- **Conditional WebMCP loading**: `PortfolioWebMcp` dynamically imports the search tool only when `document.modelContext` or `navigator.modelContext` is present.
+- **Media optimization**: Explicit `width`/`height` dimensions prevent CLS; below-the-fold images lazy-load; video embeds support click-to-play poster thumbnails (`posterBeforePlay`).
+- **Bundle splitting**: `vite.config.ts` splits `react-vendor`, `router`, and `ui` chunks with `cssCodeSplit` and Terser minification.
 
 ---
 
-## Quality Gates & Deployment
-
-Before pushing to `main`, run the full verification pipeline (enforced in `.github/workflows/tests.yml`):
+## Quick Start & Quality Gates
 
 ```bash
-npm run lint
-npm run typecheck
-npm run test:coverage
-npm run build
-npm run test:e2e
+npm install
+npm run dev          # http://localhost:5173 (SPA + /api/* + *.md twins + llms.txt + .well-known/*)
 ```
 
-Merging or pushing to `main` deploys directly to Vercel (`https://www.ayushrai.site`, with `https://ayushrai.site` redirecting permanently to `www`).
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start Vite dev server with the local agent middleware plugin (`src/lib/agent/vitePlugin.ts`). |
+| `npm run build` | Build client bundle, build SSR bundle (`dist-server/`), prerender all 217 routes + Markdown twins + feeds (`scripts/prerender.mjs`), and bundle `api/*.ts` (`scripts/bundle-api.mjs`). |
+| `npm run preview` | Preview the built `dist/` directory locally. |
+| `npm run lint` | Run ESLint across the repository. |
+| `npm run typecheck` | Run TypeScript project references (`tsc -b`). |
+| `npx vitest run` | Run all Vitest unit, integration, and `jest-axe` accessibility suites. |
+| `npm run test:coverage` | Run Vitest with V8 coverage thresholds (`95%` lines/statements, `85%` branches, `90%` functions). |
+| `npm run test:e2e` | Run Playwright Chromium end-to-end tests (`e2e/`). |
+| `npm run mcp` | Start the portfolio MCP server over stdio (`mcp/server.ts`). |
+
+---
+
+## Adding a New Page, Project, or Universe
+
+1. **Add content in `src/content/`** and re-export it from `src/content/index.ts`.
+2. **Add the React page** under `src/pages/` using `PageSEO` (which automatically emits canonical URLs, Open Graph/Twitter cards, `.md` alternates, and `BreadcrumbList` JSON-LD).
+3. **Register the route** in `src/App.tsx` (lazy-loaded) and add its path to `src/lib/publicRoutes.ts` (`STATIC_PAGES` or the relevant generator) so it is prerendered and included in `sitemap.xml`.
+4. **Wire agent & search surfaces**: add a Markdown twin in `src/lib/agent/markdown.ts`, add a search entry in `src/content/core/searchIndex.ts`, and link the page from navigation (`SiteHeader`, `SiteFooter`, or its parent universe index) so it is never orphaned.
+5. **Verify**: run `npm run lint`, `npm run typecheck`, `npx vitest run`, and `npm run build`.

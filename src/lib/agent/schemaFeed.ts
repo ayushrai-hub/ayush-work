@@ -11,7 +11,15 @@
  * - Node builders in src/lib/structuredData.ts. Tested in `agentReadiness.test.ts`.
  */
 import { pageUpdatedAt, person, products, work } from "../../content";
-import { personNode, productNode, softwareServicesFaqNode, softwareServicesNode, websiteNode, workNode } from "../structuredData";
+import {
+  gtmKnowledgeMapNode,
+  personNode,
+  productNode,
+  softwareServicesFaqNode,
+  softwareServicesNode,
+  websiteNode,
+  workNode,
+} from "../structuredData";
 
 export const SCHEMA_MAP_PATH = "/schemamap.xml";
 export const SCHEMA_FEED_PATH = "/feeds/portfolio.jsonl";
@@ -26,6 +34,7 @@ export function renderSchemaFeed(): string {
   const nodes = [
     websiteNode(),
     personNode(),
+    gtmKnowledgeMapNode(),
     softwareServicesNode(),
     softwareServicesFaqNode(),
     ...work.map(workNode),

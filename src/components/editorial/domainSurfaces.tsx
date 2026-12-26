@@ -11,6 +11,7 @@
  * - NotebookSection, local POW Section helpers, DomainCardGrid, DomainWorkflowExplorer
  * - POW pages, DomainPage, PowIndexPage
  */
+/* eslint-disable react-refresh/only-export-components -- co-exports domain tone lookup helpers beside the provider */
 import { createContext, useContext, type ReactNode } from "react";
 
 /** Semantic surface tones. Class names are complete literals so Tailwind keeps them. */

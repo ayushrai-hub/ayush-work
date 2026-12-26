@@ -36,6 +36,7 @@ export default function WritingPage() {
           label="Writing"
           title="Essays & notes"
           dek="Prefer careful sentences over volume. On-site pieces will grow here."
+          tone="warm"
         />
 
         {!hasOnSite && (

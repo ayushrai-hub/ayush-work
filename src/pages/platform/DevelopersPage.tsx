@@ -16,7 +16,9 @@
 import { Link } from "react-router-dom";
 import PageHeader from "../../components/editorial/PageHeader";
 import Prose from "../../components/editorial/Prose";
-import ReadingSurface from "../../components/editorial/ReadingSurface";
+import ReadingSurface, {
+  type ReadingSurfaceVariant,
+} from "../../components/editorial/ReadingSurface";
 import SectionHeading from "../../components/editorial/SectionHeading";
 import PageSEO from "../../components/site/PageSEO";
 import { pageUpdatedAt } from "../../content";
@@ -64,6 +66,8 @@ const RESOURCES = [
   { href: "/developers.md", label: "This page as Markdown" },
 ] as const;
 
+const DEV_TONES: ReadingSurfaceVariant[] = ["blue", "green", "slate", "warm", "violet"];
+
 /** Developers page component. Lazy-loaded by the `developers` route in src/App.tsx. */
 export default function DevelopersPage() {
   return (
@@ -79,11 +83,12 @@ export default function DevelopersPage() {
           title={DEVELOPER_TITLE}
           dek="Read-only REST API and MCP server over the same content records as the website. Free, public, and keyless."
           updated={pageUpdatedAt("developers")}
+          tone="blue"
         />
-        {developerSections().map((section) => (
+        {developerSections().map((section, index) => (
           <section key={section.heading} className="mt-10">
             <SectionHeading title={section.heading} />
-            <ReadingSurface variant="neutral" flush>
+            <ReadingSurface variant={DEV_TONES[index % DEV_TONES.length]} rail flush>
               <Prose>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{withCode(paragraph)}</p>

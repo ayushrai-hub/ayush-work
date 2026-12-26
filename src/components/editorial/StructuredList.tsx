@@ -6,6 +6,7 @@
  * Connects to:
  * - WorkDetailPage thinking/execution when ordered points are detected
  */
+/* eslint-disable react-refresh/only-export-components -- co-exports pure paragraph parsing helpers beside the component */
 /** Props for StructuredList. */
 export interface StructuredListProps {
   items: string[];

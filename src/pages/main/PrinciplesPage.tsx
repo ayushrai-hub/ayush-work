@@ -31,6 +31,7 @@ export default function PrinciplesPage() {
           label="Principles"
           title="How I try to work"
           dek="Statements with practice notes, not posters."
+          tone="warm"
         />
         <ol className="max-w-measure space-y-10">
           {principles.map((p, i) => (

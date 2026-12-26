@@ -18,6 +18,21 @@ import { POW_PATH } from "../../content/pow/powPages";
 
 const copyrightYear = siteMeta.siteUpdatedAt.slice(0, 4);
 
+/** Maps each POW domain id to a colored footer modifier (never plain grey). */
+const DOMAIN_FOOTER_CLASS: Record<string, string> = {
+  fde: "site-footer--blue",
+  "product-management": "site-footer--amber",
+  "devops-engineer": "site-footer--slate",
+  "cloud-engineer": "site-footer--blue",
+  "ai-benchmark": "site-footer--violet",
+  "agentic-ai": "site-footer--violet",
+  "revops-engineering": "site-footer--green",
+  "ai-research-engineering": "site-footer--rose",
+  "founding-engineer": "site-footer--warm",
+  "ml-engineer": "site-footer--blue",
+  "ai-data-scientist": "site-footer--green",
+};
+
 /** Props: active domain config. */
 interface DomainFooterProps {
   domain: EngineeringDomain;
@@ -26,9 +41,10 @@ interface DomainFooterProps {
 /** Domain microsite footer. */
 export default function DomainFooter({ domain }: DomainFooterProps) {
   const switcher = domainSwitcherLinks();
+  const toneClass = DOMAIN_FOOTER_CLASS[domain.id] ?? "site-footer--green";
 
   return (
-    <footer className="site-footer mt-auto">
+    <footer className={`site-footer ${toneClass} mt-auto`}>
       <div className="site-footer__wash" aria-hidden="true" />
       <div className="site-shell site-footer__inner">
         <nav className="site-footer__nav" aria-label={`${domain.label} footer`}>

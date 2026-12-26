@@ -80,28 +80,41 @@ export default function AiEngineeringHeader({
 
   const navClass = (to: string) => {
     const active = isNavActive(to, location.pathname);
-    return `nav-link text-sm ${active ? "text-ink" : "text-ink-muted hover:text-ink"}`;
+    return `nav-link text-sm ${
+      active
+        ? "font-medium text-[var(--accent-blue)]"
+        : "text-ink-muted hover:text-[var(--accent-blue)]"
+    }`;
   };
 
   const mobileNavClass = (to: string) => {
     const active = isNavActive(to, location.pathname);
-    return `block px-3 py-2 text-base ${
-      active ? "bg-accent-soft/50 text-ink" : "text-ink-muted hover:text-ink"
+    return `block border-l-2 px-3 py-2 text-base ${
+      active
+        ? "border-[var(--accent-blue)] bg-[var(--surface-blue)] text-ink"
+        : "border-transparent text-ink-muted hover:text-ink"
     }`;
   };
 
   return (
-    <header className="site-chrome sticky top-0 z-40 backdrop-blur-md">
+    <header
+      className="site-chrome sticky top-0 z-40 backdrop-blur-md"
+      style={{
+        borderBottomColor: "color-mix(in srgb, var(--accent-blue) 36%, var(--border-blue))",
+      }}
+    >
       <div className="site-shell flex h-14 items-center justify-between gap-4 md:h-16">
         <Link
           to="/ai-engineering"
           className="shrink-0 font-display text-sm font-semibold tracking-tight text-ink sm:text-base"
         >
           <span className="uppercase">Ayush Rai</span>
-          <span className="mx-1.5 text-ink-faint" aria-hidden="true">
+          <span className="mx-1.5" style={{ color: "var(--accent-blue)" }} aria-hidden="true">
             /
           </span>
-          <span className="uppercase text-ink-muted">AI Engineering</span>
+          <span className="uppercase" style={{ color: "var(--accent-blue)" }}>
+            AI Engineering
+          </span>
         </Link>
 
         <nav

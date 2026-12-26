@@ -9,20 +9,22 @@
  * - `src/App.tsx` parent route for `/pov/*` universe homes and satellites
  * - `UniverseHeader`, `UniverseFooter`, `SearchDialog`, `AgentView`, `PortfolioWebMcp`
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useMemo, useState } from "react";
 import { Navigate, Outlet, useLocation, useSearchParams } from "react-router-dom";
 import ErrorBoundary from "../layout/ErrorBoundary";
 import SkipLink from "../site/SkipLink";
 import SearchDialog from "../site/SearchDialog";
-import AgentView from "../site/AgentView";
 import PortfolioWebMcp from "../site/PortfolioWebMcp";
 import ScrollManager from "../site/ScrollManager";
 import UniverseHeader from "./UniverseHeader";
 import UniverseFooter from "./UniverseFooter";
+import { useSearchShortcuts } from "../../hooks/useSearchShortcuts";
 import {
   getKnowledgeUniverse,
   type KnowledgeUniverse,
 } from "../../content/universes/knowledgeUniverses";
+
+const AgentView = lazy(() => import("../site/AgentView"));
 
 /** Extract the universe slug from `/pov/<slug>` or `/pov/<slug>/*`. */
 function resolveUniverseFromPath(pathname: string): KnowledgeUniverse | undefined {
@@ -45,30 +47,7 @@ export default function KnowledgeUniverseLayout() {
     [location.pathname],
   );
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const tag = target?.tagName;
-      const editable =
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        tag === "SELECT" ||
-        target?.isContentEditable;
-
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen(true);
-        return;
-      }
-
-      if (e.key === "/" && !editable && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  useSearchShortcuts(openSearch);
 
   if (!universe) {
     return <Navigate to="/pow" replace />;
@@ -81,7 +60,19 @@ export default function KnowledgeUniverseLayout() {
       <UniverseHeader onOpenSearch={openSearch} universe={universe} />
       <main id="main" className="flex-1">
         <ErrorBoundary resetKey={`${location.pathname}${location.search}`}>
-          {agentView ? <AgentView /> : <Outlet />}
+          {agentView ? (
+            <Suspense
+              fallback={
+                <div className="site-shell py-24" role="status" aria-live="polite">
+                  <p className="text-sm text-ink-faint">Loading agent view…</p>
+                </div>
+              }
+            >
+              <AgentView />
+            </Suspense>
+          ) : (
+            <Outlet />
+          )}
         </ErrorBoundary>
       </main>
       <UniverseFooter universe={universe} />

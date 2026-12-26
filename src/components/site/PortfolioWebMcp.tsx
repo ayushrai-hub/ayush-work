@@ -11,7 +11,6 @@
  * - `lib/agent/searchTool` for the React-side search tool (`search_portfolio_projects`).
  */
 import { useEffect } from "react";
-import { executePortfolioSearch, PORTFOLIO_SEARCH_TOOL } from "../../lib/agent/searchTool";
 
 /** Minimal shape of a WebMCP tool definition passed to `registerTool`. */
 interface WebMcpToolDefinition {
@@ -61,29 +60,54 @@ function registerWithModelContext(
   return null;
 }
 
+/** Returns true when the browser exposes a WebMCP modelContext registration API. */
+function hasModelContext(): boolean {
+  return Boolean(
+    (typeof document !== "undefined" &&
+      document.modelContext &&
+      typeof document.modelContext.registerTool === "function") ||
+      (typeof navigator !== "undefined" &&
+        navigator.modelContext &&
+        typeof navigator.modelContext.registerTool === "function"),
+  );
+}
+
 /** Registers search_portfolio_projects when WebMCP exists and `/webmcp.js` has not already run. */
 export default function PortfolioWebMcp() {
   useEffect(() => {
     const flag = window as Window & { __ayushWebMcpRegistered?: boolean };
-    if (flag.__ayushWebMcpRegistered) return;
+    if (flag.__ayushWebMcpRegistered || !hasModelContext()) return;
     const controller = new AbortController();
-    const registration = registerWithModelContext(
-      {
-        name: PORTFOLIO_SEARCH_TOOL.name,
-        description: PORTFOLIO_SEARCH_TOOL.description,
-        inputSchema: PORTFOLIO_SEARCH_TOOL.inputSchema,
-        annotations: PORTFOLIO_SEARCH_TOOL.annotations,
-        execute(args) {
-          return executePortfolioSearch(args);
-        },
-      },
-      { signal: controller.signal },
-    );
-    if (!registration) return;
-    registration.catch((error: unknown) => {
-      console.warn("WebMCP tool registration failed", error);
-    });
-    return () => controller.abort();
+    let cancelled = false;
+
+    void import("../../lib/agent/searchTool")
+      .then(({ executePortfolioSearch, PORTFOLIO_SEARCH_TOOL }) => {
+        if (cancelled) return;
+        const registration = registerWithModelContext(
+          {
+            name: PORTFOLIO_SEARCH_TOOL.name,
+            description: PORTFOLIO_SEARCH_TOOL.description,
+            inputSchema: PORTFOLIO_SEARCH_TOOL.inputSchema,
+            annotations: PORTFOLIO_SEARCH_TOOL.annotations,
+            execute(args) {
+              return executePortfolioSearch(args);
+            },
+          },
+          { signal: controller.signal },
+        );
+        if (!registration) return;
+        return registration;
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          console.warn("WebMCP tool registration failed", error);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, []);
 
   return null;

@@ -29,6 +29,7 @@ export default function EducationPage() {
           label="Education"
           title="Schooling"
           dek="Formal education and selected learning, with dates and grades where applicable."
+          tone="blue"
         />
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {education.map((ed, index) => {

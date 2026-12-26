@@ -40,6 +40,7 @@ export default function SandboxPage() {
           title="Sandbox / test environment"
           dek="Exercise the public REST reads under /api/sandbox/v1/* with an explicit sandbox marker. Same published records. No writes. No separate dataset."
           updated={pageUpdatedAt("developers")}
+          tone="violet"
         />
 
         <ReadingSurface variant="neutral" rail flush className="mt-8">

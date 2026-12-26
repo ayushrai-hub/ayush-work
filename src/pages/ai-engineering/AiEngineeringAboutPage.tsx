@@ -33,10 +33,10 @@ export default function AiEngineeringAboutPage() {
       />
       <article>
         <div className="site-shell page-section">
-          <PageHeader label="AI engineering" title="Ayush Rai" dek={about.dek} />
+          <PageHeader label="AI engineering" title="Ayush Rai" dek={about.dek} tone="blue" />
 
           <section>
-            <SectionHeading title="Introduction" />
+            <SectionHeading title="Introduction" tone="blue" />
             <div className="grid items-start gap-8 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:gap-12">
               {person.portrait && (
                 <PortraitFrame
@@ -50,7 +50,7 @@ export default function AiEngineeringAboutPage() {
                   imgClassName="aspect-[4/5] w-full object-cover object-[50%_20%]"
                 />
               )}
-              <ReadingSurface variant="neutral" rail flush>
+              <ReadingSurface variant="blue" rail flush>
                 <Prose>
                   {about.intro.map((paragraph) => (
                     <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -61,17 +61,17 @@ export default function AiEngineeringAboutPage() {
           </section>
 
           <section className="mt-14">
-            <SectionHeading title="Education" />
+            <SectionHeading title="Education" tone="amber" />
             <ul className="space-y-4">
               {education.map((item) => (
-                <li key={item.slug} className="border border-rule bg-paper-elevated p-4">
+                <li key={item.slug} className="gtm-stage gtm-stage--business border p-4">
                   <h3 className="font-medium text-ink">{item.degree}</h3>
                   <p className="text-sm text-ink-muted">
                     {item.institution}
                     {item.location ? ` · ${item.location}` : ""}
                   </p>
                   {item.grade && (
-                    <p className="mt-1 font-mono text-xs text-ink-faint">{item.grade}</p>
+                    <p className="mt-1 font-mono text-xs text-ink-muted">{item.grade}</p>
                   )}
                 </li>
               ))}
@@ -79,7 +79,7 @@ export default function AiEngineeringAboutPage() {
           </section>
 
           <section className="mt-14">
-            <SectionHeading title="AI engineering journey" />
+            <SectionHeading title="AI engineering journey" tone="violet" />
             <ol className="space-y-4">
               {about.journey.map((step) => (
                 <li key={step.heading}>
@@ -95,15 +95,15 @@ export default function AiEngineeringAboutPage() {
           </section>
 
           <section className="mt-14">
-            <SectionHeading title="Experience" />
+            <SectionHeading title="Experience" tone="green" />
             <ol className="space-y-6">
-              {aiEngExperience.map((role) => (
+              {aiEngExperience.map((role, index) => (
                 <li key={role.slug} id={role.slug} className="scroll-mt-24">
-                  <ReadingSurface variant="neutral" rail flush>
+                  <ReadingSurface variant={index % 2 === 0 ? "green" : "slate"} rail flush>
                     <h3 className="font-display text-xl text-ink">
                       {role.title} · {role.organization}
                     </h3>
-                    <p className="mt-1 font-mono text-xs text-ink-faint">
+                    <p className="mt-1 font-mono text-xs text-ink-muted">
                       {role.start} → {role.end}
                     </p>
                     <p className="mt-3 text-sm text-ink-muted">{role.narrative}</p>
@@ -112,17 +112,25 @@ export default function AiEngineeringAboutPage() {
               ))}
             </ol>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/ai-engineering/experience" className="btn-action">
+              <Link to="/ai-engineering/experience" className="btn-action btn-ai">
                 AI Engineering experience
               </Link>
-              <Link to="/experience" className="btn-action">
+              <Link to="/experience" className="btn-action btn-architecture">
                 Full experience dossier
               </Link>
             </div>
           </section>
 
-          <section className="mt-14 border border-rule bg-paper-elevated p-6">
-            <SectionHeading title="Engineering philosophy" />
+          <section
+            className="mt-14 border p-6"
+            style={{
+              borderColor: "var(--border-violet)",
+              borderLeftWidth: "3px",
+              borderLeftColor: "var(--stage-measure)",
+              backgroundColor: "color-mix(in srgb, var(--surface-violet) 72%, var(--surface-primary))",
+            }}
+          >
+            <SectionHeading title="Engineering philosophy" tone="violet" />
             <p className="max-w-measure font-display text-xl text-ink">
               {aiEngineeringHome.philosophyTitle}
             </p>
@@ -134,21 +142,21 @@ export default function AiEngineeringAboutPage() {
           </section>
 
           <section className="mt-14">
-            <SectionHeading title="Contact" />
-            <ReadingSurface variant="neutral" flush>
+            <SectionHeading title="Contact" tone="rose" />
+            <ReadingSurface variant="rose" rail flush>
               <p className="max-w-measure text-sm text-ink-muted">
                 Open to AI engineering roles focused on evaluation systems, LLM product backends,
                 agent tooling, and retrieval quality. Reach me at {person.email} or the links below.
               </p>
             </ReadingSurface>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/contact" className="btn-primary">
+              <Link to="/contact" className="btn-primary btn-contact">
                 Contact
               </Link>
-              <Link to="/ai-engineering/data" className="btn-secondary">
+              <Link to="/ai-engineering/data" className="btn-secondary btn-ai">
                 Projects & data
               </Link>
-              <Link to="/ai-engineering/skills" className="btn-secondary">
+              <Link to="/ai-engineering/skills" className="btn-secondary btn-architecture">
                 Skills
               </Link>
             </div>

@@ -95,6 +95,30 @@ export const homeGtm = {
     supporting:
       "Software and AI evaluation are the foundation. The work today sits at GTM strategy, revenue operations, data engineering, and agentic automation for outbound and qualification.",
   },
+  gtm2027Predictions: {
+    eyebrow: "Perspective · GTM 2027",
+    title: "My predictions for GTM in 2027",
+    videoUrl: "https://drive.google.com/file/d/1tqXSWXBHic741O22oWhXUfdhCLk-MA_A/view?usp=sharing",
+    videoTitle: "Ayush Rai — Predictions for GTM in 2027",
+    thumbnailSrc: "/images/work/gtm-2027-predictions-thumb.jpg",
+    caption: "Recorded take responding to Clay’s 33 predictions for GTM in 2027.",
+    lead: "Clay recently published 33 predictions for GTM in 2027 from operators and founders across the industry. I wasn’t on the list, so here is my take.",
+    paragraphs: [
+      "The future of GTM is a fusion of precision, software engineering, autonomous agents (such as Grok Bot paired with explicit decision layers like #jev), and human creativity.",
+      "As AI makes outreach effortless, volume stops being an advantage — precision becomes the bar. Teams will increasingly run outbound loops aimed at agents as well as people, yet the final buying decision will still belong to a human. That shifts what matters most: clarity, simplicity, cutting verbosity, giving the right context, and earning real conversations.",
+      "We will automate far more of the execution layer, and reinvest that leverage into what software cannot fake: deep customer understanding, communities, storytelling, content, relationships, and word-of-mouth trust that closes deals before a sequence ever lands.",
+      "The real edge in 2027 won’t be automating everything. It will be knowing what to automate, what to delegate, and where human judgment makes the difference — executed at scale, with depth and precision.",
+    ],
+    closingBet: "More automation. Better judgment. A more human GTM.",
+    references: [
+      { label: "Clay", url: "https://www.linkedin.com/company/grow-with-clay/" },
+      { label: "Grok Bot", url: "https://www.linkedin.com/company/grokbot/" },
+      {
+        label: "#jev",
+        url: "https://www.linkedin.com/search/results/all/?keywords=%23jev&origin=HASH_TAG_FROM_FEED",
+      },
+    ],
+  },
   workflow: [
     {
       id: "business",

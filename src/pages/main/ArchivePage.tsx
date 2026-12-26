@@ -27,6 +27,7 @@ export default function ArchivePage() {
           label="Archive"
           title="Earlier selves"
           dek="Not deleted, de-emphasized. Pointers to older homes and retired claims."
+          tone="slate"
         />
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {archive.map((item, index) => (

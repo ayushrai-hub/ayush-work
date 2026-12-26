@@ -14,8 +14,20 @@ import { POW_PATH } from "../../content/pow/powPages";
 import {
   knowledgeUniverses,
   type KnowledgeUniverse,
+  type UniverseTone,
 } from "../../content/universes/knowledgeUniverses";
 import UniverseIcon from "./UniverseIcon";
+
+/** Maps each Knowledge Universe semantic tone to a colored footer modifier. */
+const UNIVERSE_FOOTER_CLASS: Record<UniverseTone, string> = {
+  discovery: "site-footer--blue",
+  intel: "site-footer--violet",
+  agents: "site-footer--green",
+  outbound: "site-footer--warm",
+  business: "site-footer--amber",
+  measure: "site-footer--rose",
+  slate: "site-footer--slate",
+};
 
 /** Props for UniverseFooter. */
 export interface UniverseFooterProps {
@@ -24,8 +36,9 @@ export interface UniverseFooterProps {
 
 /** Dedicated microsite footer for one Knowledge Universe. */
 export default function UniverseFooter({ universe }: UniverseFooterProps) {
+  const footerTone = UNIVERSE_FOOTER_CLASS[universe.tone] ?? "site-footer--green";
   return (
-    <footer className="site-footer mt-auto">
+    <footer className={`site-footer ${footerTone} mt-auto`}>
       <div className="site-footer__wash" aria-hidden="true" />
       <div className="site-shell site-footer__inner">
         <div className="grid gap-10 md:grid-cols-3">

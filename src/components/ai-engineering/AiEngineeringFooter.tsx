@@ -17,7 +17,7 @@ const copyrightYear = siteMeta.siteUpdatedAt.slice(0, 4);
 /** Microsite footer. */
 export default function AiEngineeringFooter() {
   return (
-    <footer className="site-footer mt-auto">
+    <footer className="site-footer site-footer--blue mt-auto">
       <div className="site-footer__wash" aria-hidden="true" />
       <div className="site-shell site-footer__inner">
         <nav className="site-footer__nav" aria-label="AI Engineering footer">

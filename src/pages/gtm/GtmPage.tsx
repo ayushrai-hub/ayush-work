@@ -26,12 +26,15 @@ import PortraitFrame from "../../components/editorial/PortraitFrame";
 import SectionHeading from "../../components/editorial/SectionHeading";
 import ReadingSurface from "../../components/editorial/ReadingSurface";
 import VideoEmbed from "../../components/editorial/VideoEmbed";
+import GtmKnowledgeMap from "../../components/gtm/GtmKnowledgeMap";
 import { UniversalProjectCardView } from "../../components/domain/UniversalProjectShowcase";
 import {
+  GTM_KNOWLEDGE_MAP_PATH,
   formatUpdated,
   fromGtmProof,
   getRecordVisuals,
   gtmEvidenceLabels,
+  gtmKnowledgeMapMeta,
   gtmPortfolio,
   gtmProofs,
   gtmReadingProgress,
@@ -154,6 +157,9 @@ export default function GtmPage() {
           <a href="#gtm-skill-stack" className="px-2 py-1 text-ink-muted hover:text-ink">
             Skill stack
           </a>
+          <a href="#gtm-knowledge-map" className="px-2 py-1 text-ink-muted hover:text-ink">
+            Knowledge map (12)
+          </a>
           <a href="#gtm-system-index" className="px-2 py-1 text-ink-muted hover:text-ink">
             GTM systems
           </a>
@@ -218,8 +224,21 @@ export default function GtmPage() {
           </div>
         </section>
 
+        <section id="gtm-knowledge-map" className="mt-16 scroll-mt-24">
+          <SectionHeading
+            number="02"
+            title={gtmKnowledgeMapMeta.title}
+            link={{ to: GTM_KNOWLEDGE_MAP_PATH, label: "Open dedicated page" }}
+          />
+          <p className="copy-block copy-block--flush mb-6 text-sm">
+            <strong className="font-medium text-ink">{gtmKnowledgeMapMeta.subtitle}.</strong>{" "}
+            {gtmKnowledgeMapMeta.dek}
+          </p>
+          <GtmKnowledgeMap idPrefix="gtm-page-map" />
+        </section>
+
         <section id="gtm-system-index" className="mt-16 scroll-mt-24">
-          <SectionHeading number="02" title="GTM systems" />
+          <SectionHeading number="03" title="GTM systems" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             The GTM and revenue systems, one line each, with the place to open them.
           </p>
@@ -278,7 +297,7 @@ export default function GtmPage() {
         </section>
 
         <section id="gtm-motions" className="mt-16 scroll-mt-24">
-          <SectionHeading number="03" title="Agentic depth" />
+          <SectionHeading number="04" title="Agentic depth" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             What runs on its own, and the control that stays in code.
           </p>
@@ -327,7 +346,7 @@ export default function GtmPage() {
         </section>
 
         <section id="gtm-vision" className="mt-14 scroll-mt-24">
-          <SectionHeading number="04" title={vision.headline} />
+          <SectionHeading number="05" title={vision.headline} />
           <ReadingSurface variant="warm" rail flush>
             <div className="max-w-measure space-y-4 text-ink-muted leading-relaxed">
               {vision.paragraphs.map((paragraph) => (
@@ -352,7 +371,7 @@ export default function GtmPage() {
         </section>
 
         <section id="gtm-capabilities" className="mt-16 scroll-mt-24">
-          <SectionHeading number="05" title="GTM engineering capabilities" />
+          <SectionHeading number="06" title="GTM engineering capabilities" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             Structured view of my GTM engineering scope across discovery, entity resolution,
             field-level provenance, deterministic 100-point scoring, enrichment waterfalls, bounded
@@ -413,7 +432,7 @@ export default function GtmPage() {
         </section>
 
         <section className="mt-16">
-          <SectionHeading number="06" title="How to read the evidence" />
+          <SectionHeading number="07" title="How to read the evidence" />
           <dl className="copy-block copy-block--flush max-w-measure space-y-3">
             {(Object.keys(gtmEvidenceLabels) as GtmEvidence[]).map((key) => (
               <div key={key} className="flex flex-wrap items-baseline gap-3">
@@ -427,7 +446,7 @@ export default function GtmPage() {
         </section>
 
         <section id="gtm-systems" className="mt-16 scroll-mt-24">
-          <SectionHeading number="07" title="Product and projects" />
+          <SectionHeading number="08" title="Product and projects" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             Seven real GTM, revenue-data, and relationship-intelligence systems from public GitHub
             repositories. Cards use the site-wide Products &amp; Projects presentation; metrics and
@@ -497,7 +516,7 @@ export default function GtmPage() {
 
         <section id="gtm-agents" className="mt-16 scroll-mt-24">
           <SectionHeading
-            number="08"
+            number="09"
             title="Autonomous agents and AI-driven revenue workflows"
             link={{ to: "/pow/agentic-ai", label: "Open ORBIT agent workbench" }}
           />
@@ -564,7 +583,7 @@ export default function GtmPage() {
         </section>
 
         <section id="gtm-layers" className="mt-16 scroll-mt-24">
-          <SectionHeading number="09" title="GTM infrastructure layers: built and missing" />
+          <SectionHeading number="10" title="GTM infrastructure layers: built and missing" />
           <div className="copy-block copy-block--flush max-w-measure divide-y divide-rule">
             {layers.map((layer) => (
               <div key={layer.name} className="py-6 first:pt-0 last:pb-0">
@@ -585,7 +604,7 @@ export default function GtmPage() {
         </section>
 
         <section id="gtm-toolkit" className="mt-16 scroll-mt-24">
-          <SectionHeading number="10" title="What I already know" />
+          <SectionHeading number="11" title="What I already know" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             Levels: {Object.values(gtmSkillLevelLabels).join(" · ")}. A tool counts as in public
             code only when a linked repository uses it.
@@ -631,7 +650,7 @@ export default function GtmPage() {
         </section>
 
         <section id="gtm-lessons" className="mt-16 scroll-mt-24">
-          <SectionHeading number="11" title="Experiments and lessons learned" />
+          <SectionHeading number="12" title="Experiments and lessons learned" />
           <div className="grid gap-6 md:grid-cols-2">
             {lessonsLearned.map((lesson) => (
               <div key={lesson.title} className="border border-rule p-5">
@@ -650,7 +669,7 @@ export default function GtmPage() {
         </section>
 
         <section className="mt-16">
-          <SectionHeading number="12" title="What I am studying now" />
+          <SectionHeading number="13" title="What I am studying now" />
           <p className="copy-block copy-block--flush">{studying.intro}</p>
           <div className="mt-6 grid max-w-4xl gap-x-10 gap-y-6 md:grid-cols-2">
             {studying.topics.map((topic) => (
@@ -667,7 +686,7 @@ export default function GtmPage() {
         </section>
 
         <section className="mt-16">
-          <SectionHeading number="13" title="Resources I am using" />
+          <SectionHeading number="14" title="Resources I am using" />
           <p className="copy-block copy-block--flush mb-6 text-sm">
             {reading.read} of {reading.total} read. {resources.note}
           </p>
@@ -694,7 +713,7 @@ export default function GtmPage() {
         </section>
 
         <section className="mt-16">
-          <SectionHeading number="14" title="What I will build next" />
+          <SectionHeading number="15" title="What I will build next" />
           <ol className="copy-block copy-block--flush max-w-measure list-decimal space-y-2 pl-5 text-ink-muted">
             {nextBuilds.map((item) => (
               <li key={item}>{item}</li>

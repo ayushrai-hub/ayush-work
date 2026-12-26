@@ -28,6 +28,7 @@ export default function IdeasPage() {
           label="Ideas"
           title="In the hopper"
           dek="Derived from real work themes, not startup Mad Libs."
+          tone="violet"
         />
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {ideas.map((idea, index) => {

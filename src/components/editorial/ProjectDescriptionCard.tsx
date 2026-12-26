@@ -9,6 +9,7 @@
  * - ExploreProjectsPage (all three archive sections)
  * - project/product category labels; yearLabel
  */
+/* eslint-disable react-refresh/only-export-components -- co-exports pure card adapters beside the component */
 import { Link } from "react-router-dom";
 import {
   productCategoryLabels,

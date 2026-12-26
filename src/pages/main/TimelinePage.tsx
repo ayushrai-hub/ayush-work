@@ -75,6 +75,7 @@ export default function TimelinePage() {
           label="Timeline"
           title="The long arc"
           dek="Work, builds, and study. The role entries name the company and the job, not a tenure."
+          tone="violet"
         />
         <ul className="mt-8 grid list-none grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {sorted.map((entry, index) => {

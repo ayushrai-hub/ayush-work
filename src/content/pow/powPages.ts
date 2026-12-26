@@ -63,6 +63,8 @@ const POW_NOTES: Record<string, string> = {
     "Revenue data pipelines, scoring, and what is built versus still being learned.",
   "/ai-engineering":
     "AI Engineering microsite: evaluation, agents, retrieval, skills, and evidence dossier.",
+  "/rl-environment-engineer":
+    "RL Environment Engineer command center: 7 stages, skills matrix, tools, projects lab, workflows, 24-week roadmap, daily workbench, career readiness, and technical notes.",
   "/pow/fde":
     "FDE skill tables, shipped AI and data systems, experience, and the RELAY proof-of-work deep dive.",
   "/pow/product-management":
@@ -101,14 +103,22 @@ const aiEngineeringMenuLink: PowPageLink = {
   short: "AI",
 };
 
+/** RL Environment Engineer microsite — dedicated engineering command center universe. */
+const rlEnvMenuLink: PowPageLink = {
+  to: "/rl-environment-engineer",
+  label: "RL environment engineer",
+  short: "RL Env",
+};
+
 /**
  * Roles shown in the header POW menu and on /pow.
- * GTM first, AI Engineering second, then the /pow series pages.
+ * GTM first, AI Engineering second, RL Environment Engineer third, then the /pow series pages.
  * There is no separate “GM Engineering” domain in this codebase (GTM covers that label).
  */
 export const powMenu: readonly PowMenuLink[] = [
   gtmMenuLink,
   aiEngineeringMenuLink,
+  rlEnvMenuLink,
   ...powPages,
 ].map((link) => {
   const note = POW_NOTES[link.to];

@@ -27,8 +27,14 @@ export default function UpdatedMeta({
   const formatted = formatUpdated(date);
   return (
     <p
-      className={`font-mono text-xs text-ink-faint tracking-wide ${className}`.trim()}
+      className={`inline-flex items-center gap-1.5 font-mono text-xs tracking-wide ${className}`.trim()}
+      style={{ color: "var(--stage-intel)" }}
     >
+      <span
+        className="inline-block h-1.5 w-1.5 rounded-full"
+        style={{ backgroundColor: "var(--stage-intel)" }}
+        aria-hidden="true"
+      />
       <time dateTime={date}>
         {label} {formatted}
       </time>
